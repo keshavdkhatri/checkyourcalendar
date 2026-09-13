@@ -6,20 +6,25 @@ import DateCompareGrid from '../components/DateCompareGrid.astro';
 import ObservanceCard from '../components/ObservanceCard.astro';
 import { CalendarRegistry } from '../engines/calendar/registry';
 import { ObservanceEngine } from '../engines/observance/engine';
+import { SUPPORTED_YEARS } from '../config/years';
 
-// Default reference date computed at build time (bounded to 2026 range)
+// Default reference date computed at build time
 const buildDate = new Date();
 let buildYear = buildDate.getFullYear();
 let buildMonth = buildDate.getMonth() + 1;
 let buildDay = buildDate.getDate();
 
-if (buildYear !== 2026) {
-  buildYear = 2026;
-  buildMonth = 8;
-  buildDay = 26;
+if (!SUPPORTED_YEARS.includes(buildYear)) {
+  buildYear = SUPPORTED_YEARS[0];
+  buildMonth = 1;
+  buildDay = 1;
 }
 
 const defaultDate = { year: buildYear, month: buildMonth, day: buildDay };
+const minYear = SUPPORTED_YEARS[0];
+const maxYear = SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1];
+const minDateStr = `${minYear}-01-01`;
+const maxDateStr = `${maxYear}-12-31`;
 
 const jsDate = new Date(defaultDate.year, defaultDate.month - 1, defaultDate.day);
 const todayGregorian = new Intl.DateTimeFormat('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(jsDate);
@@ -79,7 +84,7 @@ const observances = matchedObservances.map(obs => {
             <span class="material-symbols-outlined search-icon">calendar_month</span>
           </button>
 
-          <form class="search-form" id="date-lookup-form" novalidate>
+          <form class="search-form" id="date-lookup-form" novalidate data-min-year={minYear} data-max-year={maxYear}>
             <input
               type="text"
               id="date-lookup-display"
@@ -98,8 +103,8 @@ const observances = matchedObservances.map(obs => {
               id="date-native-picker"
               tabindex="-1"
               aria-hidden="true"
-              min="2026-01-01"
-              max="2026-12-31"
+              min={minDateStr}
+              max={maxDateStr}
               value={`${defaultDate.year}-${String(defaultDate.month).padStart(2, '0')}-${String(defaultDate.day).padStart(2, '0')}`}
               class="native-date-hidden"
             />
@@ -163,28 +168,6 @@ const observances = matchedObservances.map(obs => {
 </Layout>
 
 <script>
-  function parseDisplayToIso(str: string): string | null {
-    const trimmed = str.trim();
-    const match = trimmed.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
-    if (!match) return null;
-    const d = parseInt(match[1], 10);
-    const m = parseInt(match[2], 10);
-    const y = parseInt(match[3], 10);
-
-    if (y !== 2026) return null;
-    if (m < 1 || m > 12) return null;
-
-    const daysInMonth = new Date(2026, m, 0).getDate();
-    if (d < 1 || d > daysInMonth) return null;
-
-    return `2026-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-  }
-
-  function isoToDisplay(iso: string): string {
-    const [y, m, d] = iso.split('-');
-    return `${d}/${m}/${y}`;
-  }
-
   async function initHomepage() {
     const form = document.getElementById('date-lookup-form') as HTMLFormElement | null;
     const displayInput = document.getElementById('date-lookup-display') as HTMLInputElement | null;
@@ -193,17 +176,41 @@ const observances = matchedObservances.map(obs => {
 
     if (!form || !displayInput || !nativePicker) return;
 
+    const minYear = parseInt(form.getAttribute('data-min-year') || '2025', 10);
+    const maxYear = parseInt(form.getAttribute('data-max-year') || '2028', 10);
+
+    function parseDisplayToIso(str: string): string | null {
+      const trimmed = str.trim();
+      const match = trimmed.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
+      if (!match) return null;
+      const d = parseInt(match[1], 10);
+      const m = parseInt(match[2], 10);
+      const y = parseInt(match[3], 10);
+
+      if (y < minYear || y > maxYear) return null;
+      if (m < 1 || m > 12) return null;
+
+      const daysInMonth = new Date(y, m, 0).getDate();
+      if (d < 1 || d > daysInMonth) return null;
+
+      return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function isoToDisplay(iso: string): string {
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
     // 1. Determine local today's date in YYYY-MM-DD
     const now = new Date();
     let year = now.getFullYear();
     let month = now.getMonth() + 1;
     let day = now.getDate();
 
-    // Bound to 2026 since that is the supported static range
-    if (year !== 2026) {
-      year = 2026;
-      month = 8;
-      day = 26;
+    if (year < minYear || year > maxYear) {
+      year = minYear;
+      month = 1;
+      day = 1;
     }
 
     const todayIso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -247,11 +254,7 @@ const observances = matchedObservances.map(obs => {
       // 3. Update the Spotlight section dynamically
       const spotlightText = document.querySelector('.spotlight-text');
       if (spotlightText) {
-        if (todayIso === '2026-08-24') {
-          spotlightText.textContent = `Today marks a unique intersection in celestial timekeeping. The 11th tithi (Ekadashi) in the lunar cycle coincides with the late summer monsoon transition in South Asia, a period historically associated with purification and renewal. The alignment of these multiple calendar systems today highlights the shared human endeavor to track agricultural cycles and spiritual milestones.`;
-        } else {
-          spotlightText.textContent = `Today marks a unique intersection in celestial timekeeping. The alignment of these multiple calendar systems today highlights the shared human endeavor to track solar transitions, lunar cycles, and cultural milestones across traditions.`;
-        }
+        spotlightText.textContent = `Today marks a unique intersection in celestial timekeeping. The alignment of these multiple calendar systems today highlights the shared human endeavor to track solar transitions, lunar cycles, and cultural milestones across traditions.`;
       }
     } catch (err) {
       console.error('Error fetching today\'s date data:', err);
@@ -297,7 +300,7 @@ const observances = matchedObservances.map(obs => {
       if (iso) {
         window.location.href = `/date/${iso}`;
       } else {
-        alert('Please enter a valid date in DD/MM/YYYY format between 01/01/2026 and 31/12/2026 (e.g. 03/09/2026).');
+        alert(`Please enter a valid date in DD/MM/YYYY format between 01/01/${minYear} and 31/12/${maxYear}.`);
       }
     });
   }

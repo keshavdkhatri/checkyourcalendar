@@ -6,7 +6,7 @@ import { ObservanceEngine } from '../../../engines/observance/engine';
 import { useTranslations, formatGregorianDate } from '../../../i18n/utils';
 import { getLocalizedCalendarInfo, toIndicDigits } from '../../../i18n/calendarTranslations';
 import { getLocalizedObservance } from '../../../i18n/observanceTranslations';
-import { SUPPORTED_YEARS } from '../../../config/years';
+import { SUPPORTED_YEARS, BUILD_YEAR } from '../../../config/years';
 import type { Locale } from '../../../i18n/types';
 
 export async function getStaticPaths() {
@@ -116,7 +116,7 @@ const communitiesLabel = lang === 'hi' ? 'समुदाय' : 'સમુદા
                     {occurrences.map(occ => {
                       const dateKey = `${occ.year}-${String(occ.month).padStart(2, '0')}-${String(occ.day).padStart(2, '0')}`;
                       const formattedDate = formatGregorianDate(occ, lang);
-                      const isCurrentYear = occ.year === 2026;
+                      const isCurrentYear = occ.year === BUILD_YEAR;
                       return (
                         <tr class={isCurrentYear ? 'current-year-row' : ''}>
                           <td class="year-cell">

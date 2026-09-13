@@ -9,6 +9,7 @@ import { ObservanceEngine } from '../../engines/observance/engine';
 import { useTranslations, formatGregorianDate, getLocalizedPath } from '../../i18n/utils';
 import { getLocalizedCalendarInfo, formatLocalizedCalendarDate } from '../../i18n/calendarTranslations';
 import { getLocalizedObservance } from '../../i18n/observanceTranslations';
+import { SUPPORTED_YEARS } from '../../config/years';
 import type { Locale } from '../../i18n/types';
 
 export async function getStaticPaths() {
@@ -21,19 +22,23 @@ export async function getStaticPaths() {
 const { lang } = Astro.params as { lang: Locale };
 const t = useTranslations(lang);
 
-// Default reference date computed at build time (bounded to 2026 range)
+// Default reference date computed at build time
 const buildDate = new Date();
 let buildYear = buildDate.getFullYear();
 let buildMonth = buildDate.getMonth() + 1;
 let buildDay = buildDate.getDate();
 
-if (buildYear !== 2026) {
-  buildYear = 2026;
-  buildMonth = 8;
-  buildDay = 26;
+if (!SUPPORTED_YEARS.includes(buildYear)) {
+  buildYear = SUPPORTED_YEARS[0];
+  buildMonth = 1;
+  buildDay = 1;
 }
 
 const defaultDate = { year: buildYear, month: buildMonth, day: buildDay };
+const minYear = SUPPORTED_YEARS[0];
+const maxYear = SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1];
+const minDateStr = `${minYear}-01-01`;
+const maxDateStr = `${maxYear}-12-31`;
 const todayGregorian = formatGregorianDate(defaultDate, lang);
 
 const conversionsMap = CalendarRegistry.convert(defaultDate);
@@ -102,7 +107,7 @@ const pageDesc = lang === 'hi'
             <span class="material-symbols-outlined search-icon">calendar_month</span>
           </button>
 
-          <form class="search-form" id="date-lookup-form" novalidate data-lang={lang}>
+          <form class="search-form" id="date-lookup-form" novalidate data-lang={lang} data-min-year={minYear} data-max-year={maxYear}>
             <input
               type="text"
               id="date-lookup-display"
@@ -121,8 +126,8 @@ const pageDesc = lang === 'hi'
               id="date-native-picker"
               tabindex="-1"
               aria-hidden="true"
-              min="2026-01-01"
-              max="2026-12-31"
+              min={minDateStr}
+              max={maxDateStr}
               value={`${defaultDate.year}-${String(defaultDate.month).padStart(2, '0')}-${String(defaultDate.day).padStart(2, '0')}`}
               class="native-date-hidden"
             />
@@ -187,28 +192,6 @@ const pageDesc = lang === 'hi'
 </Layout>
 
 <script>
-  function parseDisplayToIso(str: string): string | null {
-    const trimmed = str.trim();
-    const match = trimmed.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
-    if (!match) return null;
-    const d = parseInt(match[1], 10);
-    const m = parseInt(match[2], 10);
-    const y = parseInt(match[3], 10);
-
-    if (y !== 2026) return null;
-    if (m < 1 || m > 12) return null;
-
-    const daysInMonth = new Date(2026, m, 0).getDate();
-    if (d < 1 || d > daysInMonth) return null;
-
-    return `2026-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-  }
-
-  function isoToDisplay(iso: string): string {
-    const [y, m, d] = iso.split('-');
-    return `${d}/${m}/${y}`;
-  }
-
   async function initLocalizedHomepage() {
     const form = document.getElementById('date-lookup-form') as HTMLFormElement | null;
     const displayInput = document.getElementById('date-lookup-display') as HTMLInputElement | null;
@@ -217,6 +200,30 @@ const pageDesc = lang === 'hi'
 
     if (!form || !displayInput || !nativePicker) return;
     const pageLang = form.getAttribute('data-lang') || 'hi';
+    const minYear = parseInt(form.getAttribute('data-min-year') || '2025', 10);
+    const maxYear = parseInt(form.getAttribute('data-max-year') || '2028', 10);
+
+    function parseDisplayToIso(str: string): string | null {
+      const trimmed = str.trim();
+      const match = trimmed.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
+      if (!match) return null;
+      const d = parseInt(match[1], 10);
+      const m = parseInt(match[2], 10);
+      const y = parseInt(match[3], 10);
+
+      if (y < minYear || y > maxYear) return null;
+      if (m < 1 || m > 12) return null;
+
+      const daysInMonth = new Date(y, m, 0).getDate();
+      if (d < 1 || d > daysInMonth) return null;
+
+      return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function isoToDisplay(iso: string): string {
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
 
     // 1. Determine local today's date in YYYY-MM-DD
     const now = new Date();
@@ -224,10 +231,10 @@ const pageDesc = lang === 'hi'
     let month = now.getMonth() + 1;
     let day = now.getDate();
 
-    if (year !== 2026) {
-      year = 2026;
-      month = 8;
-      day = 26;
+    if (year < minYear || year > maxYear) {
+      year = minYear;
+      month = 1;
+      day = 1;
     }
 
     const todayIso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -304,8 +311,8 @@ const pageDesc = lang === 'hi'
         window.location.href = `/${pageLang}/date/${iso}`;
       } else {
         alert(pageLang === 'gu' 
-          ? 'કૃપા કરીને 01/01/2026 અને 31/12/2026 વચ્ચે DD/MM/YYYY ફોર્મેટમાં માન્ય તારીખ દાખલ કરો.'
-          : 'कृपया 01/01/2026 और 31/12/2026 के बीच DD/MM/YYYY प्रारूप में मान्य तिथि दर्ज करें.');
+          ? `કૃપા કરીને 01/01/${minYear} અને 31/12/${maxYear} વચ્ચે DD/MM/YYYY ફોર્મેટમાં માન્ય તારીખ દાખલ કરો.`
+          : `कृपया 01/01/${minYear} और 31/12/${maxYear} के बीच DD/MM/YYYY प्रारूप में मान्य तिथि दर्ज करें.`);
       }
     });
   }

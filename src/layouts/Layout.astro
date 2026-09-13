@@ -8,6 +8,7 @@ interface Props {
   canonicalUrl?: string;
   type?: 'website' | 'article';
   lang?: Locale;
+  noindex?: boolean;
 }
 
 const { 
@@ -15,7 +16,8 @@ const {
   description = "Check your calendar — and understand what today means across calendars, cultures, and traditions.", 
   canonicalUrl,
   type = 'website',
-  lang = 'en'
+  lang = 'en',
+  noindex = false
 } = Astro.props;
 
 const resolvedCanonical = canonicalUrl || Astro.url.href;
@@ -39,6 +41,7 @@ const ogLocale = lang === 'hi' ? 'hi_IN' : lang === 'gu' ? 'gu_IN' : 'en_US';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     {lang !== 'en' && <meta name="google" content="notranslate" />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -52,7 +55,7 @@ const ogLocale = lang === 'hi' ? 'hi_IN' : lang === 'gu' ? 'gu_IN' : 'en_US';
     <link rel="canonical" href={resolvedCanonical} />
     
     <!-- Multilingual Hreflang Tags -->
-    {hreflangLinks.map(h => (
+    {!noindex && hreflangLinks.map(h => (
       <link rel="alternate" hreflang={h.lang} href={h.href} />
     ))}
     

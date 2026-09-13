@@ -4,7 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { ObservanceEngine } from '../../engines/observance/engine';
 import { CalendarRegistry } from '../../engines/calendar/registry';
-import { SUPPORTED_YEARS } from '../../config/years';
+import { SUPPORTED_YEARS, BUILD_YEAR } from '../../config/years';
 import { mockStories } from '../../data/mockData';
 
 export async function getStaticPaths() {
@@ -93,7 +93,7 @@ const endYear = SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1];
                         month: 'long',
                         day: 'numeric',
                       }).format(jsDate);
-                      const isCurrentYear = occ.year === 2026;
+                      const isCurrentYear = occ.year === BUILD_YEAR;
                       return (
                         <tr class={isCurrentYear ? 'current-year-row' : ''}>
                           <td class="year-cell">

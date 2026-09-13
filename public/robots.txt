@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /search
+Disallow: /hi/search
+Disallow: /gu/search
 
 Sitemap: https://checkyourcalendar.com/sitemap.xml

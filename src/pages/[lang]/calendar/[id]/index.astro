@@ -7,6 +7,7 @@ import { ObservanceEngine } from '../../../../engines/observance/engine';
 import { useTranslations } from '../../../../i18n/utils';
 import { getLocalizedCalendarInfo, formatLocalizedCalendarDate, toIndicDigits } from '../../../../i18n/calendarTranslations';
 import { getLocalizedObservance } from '../../../../i18n/observanceTranslations';
+import { SUPPORTED_YEARS } from '../../../../config/years';
 import type { Locale } from '../../../../i18n/types';
 
 export async function getStaticPaths() {
@@ -34,10 +35,17 @@ const t = useTranslations(lang);
 const info = getLocalizedCalendarInfo(adapter.id);
 const calName = info ? info.name[lang] : adapter.name;
 
-// Default to September 2026 for the initial calendar overview
-const month = '2026-09';
-const year = 2026;
-const monthNum = 9;
+// Default to current date bounded to SUPPORTED_YEARS for initial calendar overview
+const now = new Date();
+let year = now.getFullYear();
+let monthNum = now.getMonth() + 1;
+
+if (!SUPPORTED_YEARS.includes(year)) {
+  year = SUPPORTED_YEARS[0];
+  monthNum = 1;
+}
+
+const month = `${year}-${String(monthNum).padStart(2, '0')}`;
 
 const localeTag = lang === 'hi' ? 'hi-IN' : 'gu-IN';
 const gregorianMonthName = new Intl.DateTimeFormat(localeTag, { month: 'long' }).format(new Date(year, monthNum - 1, 1));
@@ -124,11 +132,30 @@ if (adapter.id === 'hindu-vikram') {
   }
 }
 
-// Month Navigation
-const prevMonthStr = '2026-08';
-const nextMonthStr = '2026-10';
-const prevMonthName = new Intl.DateTimeFormat(localeTag, { month: 'long' }).format(new Date(2026, 7, 1));
-const nextMonthName = new Intl.DateTimeFormat(localeTag, { month: 'long' }).format(new Date(2026, 9, 1));
+// Month Navigation across SUPPORTED_YEARS
+let prevYear = year;
+let prevMonth = monthNum - 1;
+if (prevMonth < 1) {
+  prevYear -= 1;
+  prevMonth = 12;
+}
+const hasPrevMonth = SUPPORTED_YEARS.includes(prevYear);
+const prevMonthStr = hasPrevMonth ? `${prevYear}-${String(prevMonth).padStart(2, '0')}` : null;
+const prevMonthLabel = hasPrevMonth 
+  ? `${new Intl.DateTimeFormat(localeTag, { month: 'long' }).format(new Date(prevYear, prevMonth - 1, 1))} ${toIndicDigits(prevYear, lang)}`
+  : null;
+
+let nextYear = year;
+let nextMonth = monthNum + 1;
+if (nextMonth > 12) {
+  nextYear += 1;
+  nextMonth = 1;
+}
+const hasNextMonth = SUPPORTED_YEARS.includes(nextYear);
+const nextMonthStr = hasNextMonth ? `${nextYear}-${String(nextMonth).padStart(2, '0')}` : null;
+const nextMonthLabel = hasNextMonth 
+  ? `${new Intl.DateTimeFormat(localeTag, { month: 'long' }).format(new Date(nextYear, nextMonth - 1, 1))} ${toIndicDigits(nextYear, lang)}`
+  : null;
 
 // Available calendars for quick switching
 const allAdapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'gregorian').map(ad => {
@@ -174,17 +201,31 @@ const pageDesc = lang === 'hi'
 
       <!-- Navigation buttons -->
       <div class="month-nav">
-        <a href={`/${lang}/calendar/${adapter.id}/${prevMonthStr}`} class="nav-btn prev-btn" title={prevMonthName}>
-          <span class="material-symbols-outlined icon">arrow_back</span>
-          <span>{prevMonthName}</span>
-        </a>
+        {prevMonthStr ? (
+          <a href={`/${lang}/calendar/${adapter.id}/${prevMonthStr}`} class="nav-btn prev-btn" title={prevMonthLabel || ''}>
+            <span class="material-symbols-outlined icon">arrow_back</span>
+            <span>{prevMonthLabel}</span>
+          </a>
+        ) : (
+          <span class="nav-btn disabled">
+            <span class="material-symbols-outlined icon">arrow_back</span>
+            <span>{lang === 'hi' ? 'पिछला' : 'પાછલું'}</span>
+          </span>
+        )}
 
         <span class="current-month-label">{gregorianMonthName} {toIndicDigits(year, lang)}</span>
 
-        <a href={`/${lang}/calendar/${adapter.id}/${nextMonthStr}`} class="nav-btn next-btn" title={nextMonthName}>
-          <span>{nextMonthName}</span>
-          <span class="material-symbols-outlined icon">arrow_forward</span>
-        </a>
+        {nextMonthStr ? (
+          <a href={`/${lang}/calendar/${adapter.id}/${nextMonthStr}`} class="nav-btn next-btn" title={nextMonthLabel || ''}>
+            <span>{nextMonthLabel}</span>
+            <span class="material-symbols-outlined icon">arrow_forward</span>
+          </a>
+        ) : (
+          <span class="nav-btn disabled">
+            <span>{lang === 'hi' ? 'अगला' : 'આગલું'}</span>
+            <span class="material-symbols-outlined icon">arrow_forward</span>
+          </span>
+        )}
       </div>
     </section>
 

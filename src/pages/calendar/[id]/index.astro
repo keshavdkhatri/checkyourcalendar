@@ -4,6 +4,7 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import { CalendarRegistry } from '../../../engines/calendar/registry';
 import { ObservanceEngine } from '../../../engines/observance/engine';
+import { SUPPORTED_YEARS } from '../../../config/years';
 
 export async function getStaticPaths() {
   const adapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'gregorian');
@@ -19,10 +20,17 @@ if (!adapter) {
   return Astro.redirect('/404');
 }
 
-// Default to September 2026 for the initial calendar overview
-const month = '2026-09';
-const year = 2026;
-const monthNum = 9;
+// Default to current date bounded to SUPPORTED_YEARS for initial calendar overview
+const now = new Date();
+let year = now.getFullYear();
+let monthNum = now.getMonth() + 1;
+
+if (!SUPPORTED_YEARS.includes(year)) {
+  year = SUPPORTED_YEARS[0];
+  monthNum = 1;
+}
+
+const month = `${year}-${String(monthNum).padStart(2, '0')}`;
 
 const monthNames = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -64,11 +72,26 @@ if (firstDayConv.monthName === lastDayConv.monthName) {
   primaryMonthTitle = `${firstDayConv.monthName} – ${lastDayConv.monthName} ${lastDayConv.year} ${lastDayConv.era || ''}`.trim();
 }
 
-// Month Navigation
-const prevMonthStr = '2026-08';
-const nextMonthStr = '2026-10';
-const prevMonthName = 'August';
-const nextMonthName = 'October';
+// Month Navigation across SUPPORTED_YEARS
+let prevYear = year;
+let prevMonth = monthNum - 1;
+if (prevMonth < 1) {
+  prevYear -= 1;
+  prevMonth = 12;
+}
+const hasPrevMonth = SUPPORTED_YEARS.includes(prevYear);
+const prevMonthStr = hasPrevMonth ? `${prevYear}-${String(prevMonth).padStart(2, '0')}` : null;
+const prevMonthName = hasPrevMonth ? `${monthNames[prevMonth - 1]} ${prevYear}` : null;
+
+let nextYear = year;
+let nextMonth = monthNum + 1;
+if (nextMonth > 12) {
+  nextYear += 1;
+  nextMonth = 1;
+}
+const hasNextMonth = SUPPORTED_YEARS.includes(nextYear);
+const nextMonthStr = hasNextMonth ? `${nextYear}-${String(nextMonth).padStart(2, '0')}` : null;
+const nextMonthName = hasNextMonth ? `${monthNames[nextMonth - 1]} ${nextYear}` : null;
 
 // Available calendars for quick switching
 const allAdapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'gregorian');
@@ -97,17 +120,31 @@ const allAdapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'g
 
       <!-- Navigation buttons -->
       <div class="month-nav">
-        <a href={`/calendar/${adapter.id}/${prevMonthStr}`} class="nav-btn prev-btn" title={`Go to ${prevMonthName} 2026`}>
-          <span class="material-symbols-outlined icon">arrow_back</span>
-          <span>{prevMonthName}</span>
-        </a>
+        {prevMonthStr ? (
+          <a href={`/calendar/${adapter.id}/${prevMonthStr}`} class="nav-btn prev-btn" title={`Go to ${prevMonthName}`}>
+            <span class="material-symbols-outlined icon">arrow_back</span>
+            <span>{prevMonthName}</span>
+          </a>
+        ) : (
+          <span class="nav-btn disabled">
+            <span class="material-symbols-outlined icon">arrow_back</span>
+            <span>Prev</span>
+          </span>
+        )}
 
         <span class="current-month-label">{gregorianMonthName} {year}</span>
 
-        <a href={`/calendar/${adapter.id}/${nextMonthStr}`} class="nav-btn next-btn" title={`Go to ${nextMonthName} 2026`}>
-          <span>{nextMonthName}</span>
-          <span class="material-symbols-outlined icon">arrow_forward</span>
-        </a>
+        {nextMonthStr ? (
+          <a href={`/calendar/${adapter.id}/${nextMonthStr}`} class="nav-btn next-btn" title={`Go to ${nextMonthName}`}>
+            <span>{nextMonthName}</span>
+            <span class="material-symbols-outlined icon">arrow_forward</span>
+          </a>
+        ) : (
+          <span class="nav-btn disabled">
+            <span>Next</span>
+            <span class="material-symbols-outlined icon">arrow_forward</span>
+          </span>
+        )}
       </div>
     </section>
 
