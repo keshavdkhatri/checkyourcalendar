@@ -4,6 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { ObservanceEngine } from '../../engines/observance/engine';
 import { CalendarRegistry } from '../../engines/calendar/registry';
+import { SUPPORTED_YEARS } from '../../config/years';
 import { mockStories } from '../../data/mockData';
 
 export async function getStaticPaths() {
@@ -33,6 +34,10 @@ const typeLabel = typeLabelMap[observance.type] || observance.type;
 const adapter = CalendarRegistry.getAdapter(observance.calendar);
 const adapterName = adapter ? adapter.name : observance.calendar;
 const hasValidStory = Boolean(observance.storyRef && mockStories[observance.storyRef]);
+
+const occurrences = ObservanceEngine.getDatesForObservance(observance.id, SUPPORTED_YEARS);
+const startYear = SUPPORTED_YEARS[0];
+const endYear = SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1];
 ---
 
 <Layout title={observance.name} description={observance.shortDescription}>
@@ -62,6 +67,58 @@ const hasValidStory = Boolean(observance.storyRef && mockStories[observance.stor
             <p class="summary-text">{observance.shortDescription}</p>
           </section>
 
+          <!-- Multi-Year Occurrences -->
+          <section class="section-box">
+            <h2 class="section-title">Multi-Year Occurrences ({startYear}–{endYear})</h2>
+            <p class="summary-text occurrences-intro">
+              Gregorian calendar dates for {observance.name} across recent and upcoming years:
+            </p>
+            {occurrences.length > 0 ? (
+              <div class="occurrences-table-wrapper">
+                <table class="occurrences-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Year</th>
+                      <th scope="col">Gregorian Date</th>
+                      <th scope="col">Daily Alignment</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {occurrences.map(occ => {
+                      const dateKey = `${occ.year}-${String(occ.month).padStart(2, '0')}-${String(occ.day).padStart(2, '0')}`;
+                      const jsDate = new Date(occ.year, occ.month - 1, occ.day);
+                      const formattedDate = new Intl.DateTimeFormat('en-US', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                      }).format(jsDate);
+                      const isCurrentYear = occ.year === 2026;
+                      return (
+                        <tr class={isCurrentYear ? 'current-year-row' : ''}>
+                          <td class="year-cell">
+                            <span class={`year-badge ${isCurrentYear ? 'current' : ''}`}>{occ.year}</span>
+                          </td>
+                          <td class="date-cell">
+                            <span class="formatted-date">{formattedDate}</span>
+                          </td>
+                          <td class="action-cell">
+                            <a href={`/date/${dateKey}`} class="occurrence-link" title={`View calendar conversions for ${dateKey}`}>
+                              <span>View Date</span>
+                              <span class="material-symbols-outlined icon">arrow_forward</span>
+                            </a>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p class="summary-text">No occurrence dates calculated for the current supported timeframe.</p>
+            )}
+          </section>
+
           <section class="section-box">
             <h2 class="section-title">Calendar & Timekeeping</h2>
             <div class="calendar-info-box">
@@ -69,10 +126,28 @@ const hasValidStory = Boolean(observance.storyRef && mockStories[observance.stor
                 <span class="info-label">Calendar System</span>
                 <span class="info-val">{adapterName}</span>
               </div>
+              {observance.aliases && observance.aliases.length > 0 && (
+                <div class="info-row">
+                  <span class="info-label">Also Known As</span>
+                  <span class="info-val">{observance.aliases.join(', ')}</span>
+                </div>
+              )}
               <div class="info-row">
                 <span class="info-label">Region celebrated</span>
                 <span class="info-val">{observance.regions.join(', ') || 'Global'}</span>
               </div>
+              {observance.traditions && observance.traditions.length > 0 && (
+                <div class="info-row">
+                  <span class="info-label">Traditions</span>
+                  <span class="info-val">{observance.traditions.join(', ')}</span>
+                </div>
+              )}
+              {observance.communities && observance.communities.length > 0 && (
+                <div class="info-row">
+                  <span class="info-label">Communities</span>
+                  <span class="info-val">{observance.communities.join(', ')}</span>
+                </div>
+              )}
             </div>
           </section>
         </div>
@@ -189,6 +264,84 @@ const hasValidStory = Boolean(observance.storyRef && mockStories[observance.stor
     font-size: 0.9375rem;
     line-height: 1.6;
     color: var(--color-on-background);
+  }
+
+  .occurrences-intro {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .occurrences-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .occurrences-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .occurrences-table th {
+    text-align: left;
+    padding: 8px 12px;
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+    border-bottom: 2px solid var(--color-outline-variant);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .occurrences-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-outline-variant);
+    color: var(--color-on-surface);
+    vertical-align: middle;
+  }
+
+  .occurrences-table tbody tr:hover {
+    background-color: var(--color-surface-dim);
+  }
+
+  .current-year-row {
+    background-color: rgba(139, 74, 63, 0.05);
+    font-weight: 500;
+  }
+
+  .year-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    background-color: var(--color-surface-dim);
+    color: var(--color-on-surface);
+  }
+
+  .year-badge.current {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .formatted-date {
+    font-weight: 500;
+  }
+
+  .occurrence-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .occurrence-link:hover {
+    text-decoration: underline;
+  }
+
+  .occurrence-link .icon {
+    font-size: 0.875rem !important;
   }
 
   .calendar-info-box {

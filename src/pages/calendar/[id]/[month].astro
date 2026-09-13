@@ -4,14 +4,16 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import { CalendarRegistry } from '../../../engines/calendar/registry';
 import { ObservanceEngine } from '../../../engines/observance/engine';
+import { SUPPORTED_YEARS } from '../../../config/years';
 
 export async function getStaticPaths() {
   const adapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'gregorian');
-  const months = [
-    '2026-01', '2026-02', '2026-03', '2026-04',
-    '2026-05', '2026-06', '2026-07', '2026-08',
-    '2026-09', '2026-10', '2026-11', '2026-12'
-  ];
+  const months: string[] = [];
+  for (const year of SUPPORTED_YEARS) {
+    for (let m = 1; m <= 12; m++) {
+      months.push(`${year}-${String(m).padStart(2, '0')}`);
+    }
+  }
 
   const paths = [];
   for (const adapter of adapters) {
@@ -79,11 +81,26 @@ if (firstDayConv.monthName === lastDayConv.monthName) {
   primaryMonthTitle = `${firstDayConv.monthName} – ${lastDayConv.monthName} ${lastDayConv.year} ${lastDayConv.era || ''}`.trim();
 }
 
-// Month Navigation
-const prevMonthStr = monthNum > 1 ? `2026-${String(monthNum - 1).padStart(2, '0')}` : null;
-const nextMonthStr = monthNum < 12 ? `2026-${String(monthNum + 1).padStart(2, '0')}` : null;
-const prevMonthName = monthNum > 1 ? monthNames[monthNum - 2] : null;
-const nextMonthName = monthNum < 12 ? monthNames[monthNum] : null;
+// Month Navigation across SUPPORTED_YEARS
+let prevYear = year;
+let prevMonth = monthNum - 1;
+if (prevMonth < 1) {
+  prevYear -= 1;
+  prevMonth = 12;
+}
+const hasPrevMonth = SUPPORTED_YEARS.includes(prevYear);
+const prevMonthStr = hasPrevMonth ? `${prevYear}-${String(prevMonth).padStart(2, '0')}` : null;
+const prevMonthName = hasPrevMonth ? `${monthNames[prevMonth - 1]} ${prevYear}` : null;
+
+let nextYear = year;
+let nextMonth = monthNum + 1;
+if (nextMonth > 12) {
+  nextYear += 1;
+  nextMonth = 1;
+}
+const hasNextMonth = SUPPORTED_YEARS.includes(nextYear);
+const nextMonthStr = hasNextMonth ? `${nextYear}-${String(nextMonth).padStart(2, '0')}` : null;
+const nextMonthName = hasNextMonth ? `${monthNames[nextMonth - 1]} ${nextYear}` : null;
 
 // Available calendars for quick switching
 const allAdapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'gregorian');
@@ -114,7 +131,7 @@ const allAdapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'g
       <!-- Navigation buttons -->
       <div class="month-nav">
         {prevMonthStr ? (
-          <a href={`/calendar/${adapter.id}/${prevMonthStr}`} class="nav-btn prev-btn" title={`Go to ${prevMonthName} 2026`}>
+          <a href={`/calendar/${adapter.id}/${prevMonthStr}`} class="nav-btn prev-btn" title={`Go to ${prevMonthName}`}>
             <span class="material-symbols-outlined icon">arrow_back</span>
             <span>{prevMonthName}</span>
           </a>
@@ -128,7 +145,7 @@ const allAdapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'g
         <span class="current-month-label">{gregorianMonthName} {year}</span>
 
         {nextMonthStr ? (
-          <a href={`/calendar/${adapter.id}/${nextMonthStr}`} class="nav-btn next-btn" title={`Go to ${nextMonthName} 2026`}>
+          <a href={`/calendar/${adapter.id}/${nextMonthStr}`} class="nav-btn next-btn" title={`Go to ${nextMonthName}`}>
             <span>{nextMonthName}</span>
             <span class="material-symbols-outlined icon">arrow_forward</span>
           </a>

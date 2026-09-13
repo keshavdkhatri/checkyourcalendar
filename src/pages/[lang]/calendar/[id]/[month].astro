@@ -7,15 +7,17 @@ import { ObservanceEngine } from '../../../../engines/observance/engine';
 import { useTranslations } from '../../../../i18n/utils';
 import { getLocalizedCalendarInfo, formatLocalizedCalendarDate, toIndicDigits } from '../../../../i18n/calendarTranslations';
 import { getLocalizedObservance } from '../../../../i18n/observanceTranslations';
+import { SUPPORTED_YEARS } from '../../../../config/years';
 import type { Locale } from '../../../../i18n/types';
 
 export async function getStaticPaths() {
   const adapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'gregorian');
-  const months = [
-    '2026-01', '2026-02', '2026-03', '2026-04',
-    '2026-05', '2026-06', '2026-07', '2026-08',
-    '2026-09', '2026-10', '2026-11', '2026-12'
-  ];
+  const months: string[] = [];
+  for (const year of SUPPORTED_YEARS) {
+    for (let m = 1; m <= 12; m++) {
+      months.push(`${year}-${String(m).padStart(2, '0')}`);
+    }
+  }
   const locales: Locale[] = ['hi', 'gu'];
 
   const paths = [];
@@ -135,11 +137,30 @@ if (adapter.id === 'hindu-vikram') {
   }
 }
 
-// Month Navigation
-const prevMonthStr = monthNum > 1 ? `2026-${String(monthNum - 1).padStart(2, '0')}` : null;
-const nextMonthStr = monthNum < 12 ? `2026-${String(monthNum + 1).padStart(2, '0')}` : null;
-const prevMonthName = monthNum > 1 ? new Intl.DateTimeFormat(localeTag, { month: 'long' }).format(new Date(2026, monthNum - 2, 1)) : null;
-const nextMonthName = monthNum < 12 ? new Intl.DateTimeFormat(localeTag, { month: 'long' }).format(new Date(2026, monthNum, 1)) : null;
+// Month Navigation across SUPPORTED_YEARS
+let prevYear = year;
+let prevMonth = monthNum - 1;
+if (prevMonth < 1) {
+  prevYear -= 1;
+  prevMonth = 12;
+}
+const hasPrevMonth = SUPPORTED_YEARS.includes(prevYear);
+const prevMonthStr = hasPrevMonth ? `${prevYear}-${String(prevMonth).padStart(2, '0')}` : null;
+const prevMonthLabel = hasPrevMonth 
+  ? `${new Intl.DateTimeFormat(localeTag, { month: 'long' }).format(new Date(prevYear, prevMonth - 1, 1))} ${toIndicDigits(prevYear, lang)}`
+  : null;
+
+let nextYear = year;
+let nextMonth = monthNum + 1;
+if (nextMonth > 12) {
+  nextYear += 1;
+  nextMonth = 1;
+}
+const hasNextMonth = SUPPORTED_YEARS.includes(nextYear);
+const nextMonthStr = hasNextMonth ? `${nextYear}-${String(nextMonth).padStart(2, '0')}` : null;
+const nextMonthLabel = hasNextMonth 
+  ? `${new Intl.DateTimeFormat(localeTag, { month: 'long' }).format(new Date(nextYear, nextMonth - 1, 1))} ${toIndicDigits(nextYear, lang)}`
+  : null;
 
 // Available calendars for quick switching
 const allAdapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'gregorian').map(ad => {
@@ -187,9 +208,9 @@ const pageDesc = lang === 'hi'
       <!-- Navigation buttons -->
       <div class="month-nav">
         {prevMonthStr ? (
-          <a href={`/${lang}/calendar/${adapter.id}/${prevMonthStr}`} class="nav-btn prev-btn" title={prevMonthName || ''}>
+          <a href={`/${lang}/calendar/${adapter.id}/${prevMonthStr}`} class="nav-btn prev-btn" title={prevMonthLabel || ''}>
             <span class="material-symbols-outlined icon">arrow_back</span>
-            <span>{prevMonthName}</span>
+            <span>{prevMonthLabel}</span>
           </a>
         ) : (
           <span class="nav-btn disabled">
@@ -201,8 +222,8 @@ const pageDesc = lang === 'hi'
         <span class="current-month-label">{gregorianMonthName} {toIndicDigits(year, lang)}</span>
 
         {nextMonthStr ? (
-          <a href={`/${lang}/calendar/${adapter.id}/${nextMonthStr}`} class="nav-btn next-btn" title={nextMonthName || ''}>
-            <span>{nextMonthName}</span>
+          <a href={`/${lang}/calendar/${adapter.id}/${nextMonthStr}`} class="nav-btn next-btn" title={nextMonthLabel || ''}>
+            <span>{nextMonthLabel}</span>
             <span class="material-symbols-outlined icon">arrow_forward</span>
           </a>
         ) : (

@@ -34,14 +34,24 @@ export interface PanchangInfo {
   sunset: Date;
 }
 
+const panchangCache = new Map<string, PanchangInfo | null>();
+
 export function getPanchangForDate(date: Date): PanchangInfo | null {
+  const cacheKey = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+  if (panchangCache.has(cacheKey)) {
+    return panchangCache.get(cacheKey)!;
+  }
+
   const result = getDailyPanchang(
     date,
     AHMEDABAD_COORDS,
     { timezone: DEFAULT_TIMEZONE, masaSystem: 'amanta' }
   );
 
-  if (!result) return null;
+  if (!result) {
+    panchangCache.set(cacheKey, null);
+    return null;
+  }
 
   // 1. Get the Amanta month information
   const amantaIndex = result.calendar.chandramasa.amantaIndex; // 0 (Chaitra) to 11 (Phalguna)
@@ -89,7 +99,7 @@ export function getPanchangForDate(date: Date): PanchangInfo | null {
 
   const tithiName = activeTithi ? activeTithi.name : 'Pratipada';
 
-  return {
+  const info: PanchangInfo = {
     yearVS,
     monthIndex,
     monthName: rawMonthName,
@@ -99,4 +109,7 @@ export function getPanchangForDate(date: Date): PanchangInfo | null {
     sunrise: result.sun.rise,
     sunset: result.sun.set
   };
+
+  panchangCache.set(cacheKey, info);
+  return info;
 }

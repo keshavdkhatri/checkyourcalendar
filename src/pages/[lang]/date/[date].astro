@@ -9,13 +9,14 @@ import { ObservanceEngine } from '../../../engines/observance/engine';
 import { useTranslations, formatGregorianDate } from '../../../i18n/utils';
 import { getLocalizedCalendarInfo, formatLocalizedCalendarDate } from '../../../i18n/calendarTranslations';
 import { getLocalizedObservance } from '../../../i18n/observanceTranslations';
+import { SUPPORTED_YEARS } from '../../../config/years';
 import type { Locale } from '../../../i18n/types';
 
 export async function getStaticPaths() {
   const paths = [];
   const locales: Locale[] = ['hi', 'gu'];
-  const start = new Date(2026, 0, 1);
-  const end = new Date(2026, 11, 31);
+  const start = new Date(SUPPORTED_YEARS[0], 0, 1);
+  const end = new Date(SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1], 11, 31);
   
   for (const lang of locales) {
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
@@ -73,10 +74,10 @@ const dateObservances = matchedObservances.map(obs => {
 const prevDate = new Date(parsedDate.year, parsedDate.month - 1, parsedDate.day - 1);
 const nextDate = new Date(parsedDate.year, parsedDate.month - 1, parsedDate.day + 1);
 
-const prevDateStr = prevDate.getFullYear() === 2026
+const prevDateStr = SUPPORTED_YEARS.includes(prevDate.getFullYear())
   ? `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}-${String(prevDate.getDate()).padStart(2, '0')}`
   : null;
-const nextDateStr = nextDate.getFullYear() === 2026
+const nextDateStr = SUPPORTED_YEARS.includes(nextDate.getFullYear())
   ? `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, '0')}-${String(nextDate.getDate()).padStart(2, '0')}`
   : null;
 

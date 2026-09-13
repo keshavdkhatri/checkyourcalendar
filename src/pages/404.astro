@@ -8,7 +8,8 @@ import Footer from '../components/Footer.astro';
   <Header />
 
   <main class="container main-content">
-    <section class="error-container">
+    <!-- Default 404 Container -->
+    <section id="default-404-container" class="error-container">
       <span class="material-symbols-outlined error-icon">explore_off</span>
       <h1 class="error-title">Page Not Found</h1>
       <p class="error-description">
@@ -55,10 +56,102 @@ import Footer from '../components/Footer.astro';
         </form>
       </div>
     </section>
+
+    <!-- On-Demand Historical Date Fallback Container -->
+    <section id="historical-date-container" class="historical-container" style="display: none;">
+      <div class="hist-header">
+        <span class="hist-badge">On-Demand Date Calculation</span>
+        <h1 id="hist-date-title" class="hist-title">Date Calculation</h1>
+        <p class="hist-notice">
+          This date falls outside our pre-generated rolling index (2025–2028). We have calculated its multi-calendar alignments on-demand below:
+        </p>
+      </div>
+
+      <div class="hist-grid-wrapper">
+        <h2 class="hist-grid-heading">Calendar Conversions</h2>
+        <div id="hist-conversions-grid" class="hist-grid"></div>
+      </div>
+
+      <div class="hist-actions">
+        <a href="/" class="recovery-btn primary-btn">
+          <span class="material-symbols-outlined">today</span>
+          Return to Today
+        </a>
+        <a href="/calendars" class="recovery-btn">
+          <span class="material-symbols-outlined">calendar_month</span>
+          Explore Calendars
+        </a>
+        <a href="/observances" class="recovery-btn">
+          <span class="material-symbols-outlined">event_note</span>
+          Explore Observances
+        </a>
+      </div>
+    </section>
   </main>
 
   <Footer />
 </Layout>
+
+<script>
+  import { CalendarRegistry } from '../engines/calendar/registry';
+
+  function checkHistoricalDate() {
+    const pathname = window.location.pathname;
+    const match = pathname.match(/^(?:\/(hi|gu))?\/date\/(\d{4})-(\d{1,2})-(\d{1,2})\/?$/);
+    if (!match) return;
+
+    const lang = match[1] || 'en';
+    const y = parseInt(match[2], 10);
+    const m = parseInt(match[3], 10);
+    const d = parseInt(match[4], 10);
+
+    const jsDate = new Date(y, m - 1, d);
+    if (isNaN(jsDate.getTime()) || jsDate.getFullYear() !== y || jsDate.getMonth() !== m - 1 || jsDate.getDate() !== d) {
+      return;
+    }
+
+    const defaultEl = document.getElementById('default-404-container');
+    const histEl = document.getElementById('historical-date-container');
+    const titleEl = document.getElementById('hist-date-title');
+    const gridEl = document.getElementById('hist-conversions-grid');
+
+    if (!defaultEl || !histEl || !titleEl || !gridEl) return;
+
+    const conversions = CalendarRegistry.convert({ year: y, month: m, day: d });
+    const nonGregorian = Object.values(conversions).filter(c => c.calendar !== 'gregorian');
+
+    const localeTag = lang === 'hi' ? 'hi-IN' : lang === 'gu' ? 'gu-IN' : 'en-US';
+    const formattedTitle = new Intl.DateTimeFormat(localeTag, {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    }).format(jsDate);
+
+    titleEl.textContent = formattedTitle;
+
+    gridEl.innerHTML = nonGregorian.map(c => {
+      const adapter = CalendarRegistry.getAdapter(c.calendar);
+      const calName = adapter ? adapter.name : c.calendar;
+      const formatted = adapter ? adapter.format(c) : `${c.year}-${c.month}-${c.day}`;
+      return `
+        <div class="hist-card">
+          <span class="hist-cal-name">${calName}</span>
+          <p class="hist-date-val">${formatted}</p>
+        </div>
+      `;
+    }).join('');
+
+    defaultEl.style.display = 'none';
+    histEl.style.display = 'flex';
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', checkHistoricalDate);
+  } else {
+    checkHistoricalDate();
+  }
+</script>
 
 <style>
   .main-content {
@@ -134,10 +227,12 @@ import Footer from '../components/Footer.astro';
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--color-on-surface);
+    text-decoration: none;
   }
 
   .recovery-btn:hover {
     background-color: var(--color-outline-variant);
+    text-decoration: none;
   }
 
   .recovery-btn.primary-btn {
@@ -211,5 +306,101 @@ import Footer from '../components/Footer.astro';
     .recovery-links {
       grid-template-columns: repeat(2, 1fr);
     }
+  }
+
+  /* Historical Fallback Styles */
+  .historical-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .hist-header {
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: var(--spacing-md);
+    text-align: left;
+  }
+
+  .hist-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .hist-title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    color: var(--color-primary);
+    line-height: 1.2;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .hist-notice {
+    font-size: 0.9375rem;
+    color: var(--color-on-surface-variant);
+    line-height: 1.5;
+  }
+
+  .hist-grid-heading {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--color-on-surface);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .hist-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  @media (min-width: 640px) {
+    .hist-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .hist-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  :global(.hist-card) {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  :global(.hist-cal-name) {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-on-surface-variant);
+  }
+
+  :global(.hist-date-val) {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    line-height: 1.3;
+  }
+
+  .hist-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
   }
 </style>

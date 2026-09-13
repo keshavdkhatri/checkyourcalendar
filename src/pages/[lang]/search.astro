@@ -36,9 +36,9 @@ const searchIndex = [
       description: desc,
       tags: [
         adapter.id,
-        adapter.name.toLowerCase(),
-        title.toLowerCase(),
-        ...(info ? [info.type[lang].toLowerCase()] : [])
+        adapter.name,
+        title,
+        ...(info ? [info.type[lang], info.name.en, info.name.hi, info.name.gu] : [])
       ]
     };
   }),
@@ -49,6 +49,7 @@ const searchIndex = [
     const desc = locObs ? locObs.shortDescription : obs.shortDescription;
     const calName = info ? info.name[lang] : obs.calendar;
     const typeLabel = t.common.observanceTypes[obs.type as keyof typeof t.common.observanceTypes] || obs.type;
+    const aliases = obs.aliases || [];
 
     return {
       id: obs.id,
@@ -62,12 +63,15 @@ const searchIndex = [
       regionName: obs.regions.join(', ') || 'Global',
       tags: [
         obs.id,
-        obs.name.toLowerCase(),
-        title.toLowerCase(),
-        obs.calendar.toLowerCase(),
-        calName.toLowerCase(),
-        ...obs.tags.map(tag => tag.toLowerCase()),
-        ...obs.regions.map(r => r.toLowerCase())
+        obs.name,
+        title,
+        ...aliases,
+        obs.calendar,
+        calName,
+        ...obs.tags,
+        ...obs.regions,
+        ...obs.traditions,
+        ...obs.communities
       ]
     };
   })
@@ -222,6 +226,16 @@ const labels = {
       return;
     }
 
+    function normalizeSearchText(str: string): string {
+      return (str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[-_.,/()]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     function performSearch(rawQuery: string) {
       const q = rawQuery.trim();
       input!.value = q;
@@ -235,8 +249,8 @@ const labels = {
 
       emptyState!.style.display = 'none';
 
-      const qLower = q.toLowerCase();
-      const tokens = qLower.split(/\s+/).filter(Boolean);
+      const qNorm = normalizeSearchText(q);
+      const tokens = qNorm.split(' ').filter(Boolean);
 
       // Check if query matches a date pattern (YYYY-MM-DD)
       const dateRegex = /^(\d{4})-(\d{1,2})-(\d{1,2})$/;
@@ -247,9 +261,9 @@ const labels = {
         const y = parseInt(dateMatch[1], 10);
         const m = parseInt(dateMatch[2], 10);
         const d = parseInt(dateMatch[3], 10);
-        if (y === 2026 && m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+        const jsDate = new Date(y, m - 1, d);
+        if (!isNaN(jsDate.getTime()) && jsDate.getFullYear() === y && jsDate.getMonth() === m - 1 && jsDate.getDate() === d) {
           const dateKey = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-          const jsDate = new Date(y, m - 1, d);
           const localeTag = pageLang === 'gu' ? 'gu-IN' : 'hi-IN';
           const formattedTitle = new Intl.DateTimeFormat(localeTag, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(jsDate);
           const typeLabel = pageLang === 'gu' ? 'તારીખ નિર્દેશાંક' : 'तिथि खोज';
@@ -269,23 +283,26 @@ const labels = {
         }
       }
 
-      // Filter search index
+      // Filter search index using normalized multi-token matching
       const matched = searchIndex.filter(item => {
-        const itemText = (
-          item.title + ' ' +
-          item.description + ' ' +
-          (item.calendarName || '') + ' ' +
-          (item.regionName || '') + ' ' +
-          item.tags.join(' ')
-        ).toLowerCase();
+        const itemRaw = [
+          item.title,
+          item.description,
+          item.calendarName || '',
+          item.regionName || '',
+          ...(item.tags || [])
+        ].join(' ');
+        const itemNorm = normalizeSearchText(itemRaw);
 
-        return tokens.every(token => itemText.includes(token));
+        return tokens.every(token => itemNorm.includes(token));
       });
 
-      // Sort: exact matches first, then calendars, then observances
+      // Sort: exact title matches first, then calendars, then observances
       matched.sort((a, b) => {
-        const aExact = a.title.toLowerCase().includes(qLower) ? 1 : 0;
-        const bExact = b.title.toLowerCase().includes(qLower) ? 1 : 0;
+        const aTitleNorm = normalizeSearchText(a.title);
+        const bTitleNorm = normalizeSearchText(b.title);
+        const aExact = aTitleNorm.includes(qNorm) ? 1 : 0;
+        const bExact = bTitleNorm.includes(qNorm) ? 1 : 0;
         if (aExact !== bExact) return bExact - aExact;
         if (a.type === 'calendar' && b.type !== 'calendar') return -1;
         if (b.type === 'calendar' && a.type !== 'calendar') return 1;

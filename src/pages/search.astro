@@ -4,6 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { CalendarRegistry } from '../engines/calendar/registry';
 import { ObservanceEngine } from '../engines/observance/engine';
+import { getLocalizedCalendarInfo } from '../i18n/calendarTranslations';
+import { getLocalizedObservance } from '../i18n/observanceTranslations';
 
 const allObservances = ObservanceEngine.getAllObservances();
 const allAdapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'gregorian');
@@ -20,28 +22,39 @@ const calendarDescriptions: Record<string, string> = {
 };
 
 const calendarTags: Record<string, string[]> = {
-  'hindu-vikram': ['gujarati', 'hindu', 'vikram', 'samvat', 'panchang', 'tithi', 'india', 'kartak', 'shravan'],
-  'islamic-civil': ['islamic', 'hijri', 'muslim', 'lunar', 'ramadan', 'eid', 'mecca', 'umm al-qura'],
-  'hebrew': ['jewish', 'judaism', 'israel', 'hebrew', 'tishrei', 'nisan', 'yom kippur', 'rosh hashanah'],
-  'persian': ['iran', 'persian', 'solar hijri', 'nowruz', 'jalali', 'farvardin', 'afghanistan'],
-  'indian-saka': ['saka', 'national', 'civil', 'india', 'chaitra', 'gazette'],
-  'chinese': ['chinese', 'china', 'lunisolar', 'lunar', 'spring festival', 'horse', 'nongli', 'zhongqiu', 'duanwu'],
-  'coptic': ['coptic', 'egypt', 'alexandria', 'orthodox', 'martyrs', 'tout', 'kiahk', 'nasie'],
-  'ethiopic': ['ethiopian', 'ethiopia', 'eritrea', 'geez', 'meskerem', 'enkutatash', 'tahsas', 'pagume']
+  'hindu-vikram': ['gujarati', 'hindu', 'vikram', 'samvat', 'panchang', 'tithi', 'india', 'kartak', 'shravan', 'विक्रम', 'संवत', 'ગુજરાતી'],
+  'islamic-civil': ['islamic', 'hijri', 'muslim', 'lunar', 'ramadan', 'eid', 'mecca', 'umm al-qura', 'हिजरी', 'હિજરી'],
+  'hebrew': ['jewish', 'judaism', 'israel', 'hebrew', 'tishrei', 'nisan', 'yom kippur', 'rosh hashanah', 'हिब्रू', 'હિબ્રૂ'],
+  'persian': ['iran', 'persian', 'solar hijri', 'nowruz', 'jalali', 'farvardin', 'afghanistan', 'ईरानी', 'फारसी'],
+  'indian-saka': ['saka', 'national', 'civil', 'india', 'chaitra', 'gazette', 'शक', 'રાષ્ટ્રીય'],
+  'chinese': ['chinese', 'china', 'lunisolar', 'lunar', 'spring festival', 'horse', 'nongli', 'zhongqiu', 'duanwu', 'चीनी', 'ચાઇનીઝ'],
+  'coptic': ['coptic', 'egypt', 'alexandria', 'orthodox', 'martyrs', 'tout', 'kiahk', 'nasie', 'कॉप्टिक', 'કોપ્ટિક'],
+  'ethiopic': ['ethiopian', 'ethiopia', 'eritrea', 'geez', 'meskerem', 'enkutatash', 'tahsas', 'pagume', 'इथियोपियाई', 'ઇથિયોપિક']
 };
 
 const searchIndex = [
-  ...allAdapters.map(adapter => ({
-    id: adapter.id,
-    type: 'calendar',
-    typeLabel: 'Calendar System',
-    title: adapter.name,
-    link: `/calendar/${adapter.id}`,
-    description: calendarDescriptions[adapter.id] || `${adapter.name} calendar system.`,
-    tags: [adapter.id, adapter.name.toLowerCase(), ...(calendarTags[adapter.id] || [])]
-  })),
+  ...allAdapters.map(adapter => {
+    const info = getLocalizedCalendarInfo(adapter.id);
+    return {
+      id: adapter.id,
+      type: 'calendar',
+      typeLabel: 'Calendar System',
+      title: adapter.name,
+      link: `/calendar/${adapter.id}`,
+      description: calendarDescriptions[adapter.id] || `${adapter.name} calendar system.`,
+      tags: [
+        adapter.id,
+        adapter.name,
+        ...(info ? [info.name.hi, info.name.gu, info.type.hi, info.type.gu] : []),
+        ...(calendarTags[adapter.id] || [])
+      ]
+    };
+  }),
   ...allObservances.map(obs => {
     const adapter = CalendarRegistry.getAdapter(obs.calendar);
+    const locHi = getLocalizedObservance(obs.id, 'hi');
+    const locGu = getLocalizedObservance(obs.id, 'gu');
+    const aliases = obs.aliases || [];
     return {
       id: obs.id,
       type: 'observance',
@@ -54,13 +67,16 @@ const searchIndex = [
       regionName: obs.regions.join(', ') || 'Global',
       tags: [
         obs.id,
-        obs.name.toLowerCase(),
-        obs.calendar.toLowerCase(),
-        ...(adapter ? [adapter.name.toLowerCase()] : []),
-        ...obs.tags.map(t => t.toLowerCase()),
-        ...obs.regions.map(r => r.toLowerCase()),
-        ...obs.traditions.map(t => t.toLowerCase()),
-        ...obs.communities.map(c => c.toLowerCase())
+        obs.name,
+        ...(locHi ? [locHi.name, locHi.shortDescription] : []),
+        ...(locGu ? [locGu.name, locGu.shortDescription] : []),
+        ...aliases,
+        obs.calendar,
+        ...(adapter ? [adapter.name] : []),
+        ...obs.tags,
+        ...obs.regions,
+        ...obs.traditions,
+        ...obs.communities
       ]
     };
   })
@@ -186,6 +202,16 @@ const searchIndex = [
       return;
     }
 
+    function normalizeSearchText(str: string): string {
+      return (str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[-_.,/()]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     function performSearch(rawQuery: string) {
       const q = rawQuery.trim();
       input!.value = q;
@@ -199,10 +225,10 @@ const searchIndex = [
 
       emptyState!.style.display = 'none';
 
-      const qLower = q.toLowerCase();
-      const tokens = qLower.split(/\s+/).filter(Boolean);
+      const qNorm = normalizeSearchText(q);
+      const tokens = qNorm.split(' ').filter(Boolean);
 
-      // Check if query matches a date pattern (YYYY-MM-DD or Month Day)
+      // Check if query matches a date pattern (YYYY-MM-DD)
       const dateRegex = /^(\d{4})-(\d{1,2})-(\d{1,2})$/;
       const dateMatch = q.match(dateRegex);
       let dateResultCard = '';
@@ -211,9 +237,9 @@ const searchIndex = [
         const y = parseInt(dateMatch[1], 10);
         const m = parseInt(dateMatch[2], 10);
         const d = parseInt(dateMatch[3], 10);
-        if (y === 2026 && m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+        const jsDate = new Date(y, m - 1, d);
+        if (!isNaN(jsDate.getTime()) && jsDate.getFullYear() === y && jsDate.getMonth() === m - 1 && jsDate.getDate() === d) {
           const dateKey = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-          const jsDate = new Date(y, m - 1, d);
           const formattedTitle = new Intl.DateTimeFormat('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(jsDate);
           
           dateResultCard = `
@@ -228,23 +254,26 @@ const searchIndex = [
         }
       }
 
-      // Filter search index
+      // Filter search index using normalized multi-token matching
       const matched = searchIndex.filter(item => {
-        const itemText = (
-          item.title + ' ' +
-          item.description + ' ' +
-          (item.calendarName || '') + ' ' +
-          (item.regionName || '') + ' ' +
-          item.tags.join(' ')
-        ).toLowerCase();
+        const itemRaw = [
+          item.title,
+          item.description,
+          item.calendarName || '',
+          item.regionName || '',
+          ...(item.tags || [])
+        ].join(' ');
+        const itemNorm = normalizeSearchText(itemRaw);
 
-        return tokens.every(token => itemText.includes(token));
+        return tokens.every(token => itemNorm.includes(token));
       });
 
-      // Sort: exact matches first, then calendars, then observances
+      // Sort: exact title matches first, then calendars, then observances
       matched.sort((a, b) => {
-        const aExact = a.title.toLowerCase().includes(qLower) ? 1 : 0;
-        const bExact = b.title.toLowerCase().includes(qLower) ? 1 : 0;
+        const aTitleNorm = normalizeSearchText(a.title);
+        const bTitleNorm = normalizeSearchText(b.title);
+        const aExact = aTitleNorm.includes(qNorm) ? 1 : 0;
+        const bExact = bTitleNorm.includes(qNorm) ? 1 : 0;
         if (aExact !== bExact) return bExact - aExact;
         if (a.type === 'calendar' && b.type !== 'calendar') return -1;
         if (b.type === 'calendar' && a.type !== 'calendar') return 1;
