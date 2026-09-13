@@ -5,6 +5,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'putrada-ekadashi',
     name: 'Shravan Putrada Ekadashi',
+    aliases: ["putrada ekadashi","shravana putrada ekadashi","pavitra ekadashi","પુત્રદા એકાદશી","पुत्रदा एकादशी"],
     type: ObservanceType.FAST,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -35,6 +36,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'kajari-teej',
     name: 'Kajari Teej',
+    aliases: ["badi teej","kajri teej","kajali teej","satvoon teej","કજરી તીજ","कजरी तीज"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -60,6 +62,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'bol-choth',
     name: 'Bol Choth (Bahula Chaturthi)',
+    aliases: ["bahula chaturthi","bol chauth","બોળ ચોથ","बोल चौथ","बहुला चतुर्थी"],
     type: ObservanceType.FAST,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -85,6 +88,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'nag-panchami',
     name: 'Nag Panchami',
+    aliases: ["naga panchami","nagpanchami","નાગ પંચમી","नाग पंचमी"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -110,6 +114,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'randhan-chhath',
     name: 'Randhan Chhath',
+    aliases: ["randhan chhat","radhan chhat","રાંધણ છઠ","रांधन छठ"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -135,6 +140,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'shitala-satam',
     name: 'Shitala Satam',
+    aliases: ["sheetala satam","shitala saptami","શીતળા સાતમ","शीतला सातम","शीतला सप्तमी"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -164,6 +170,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'janmashtami',
     name: 'Krishna Janmashtami',
+    aliases: ["krishna janmashtami","gokulashtami","shri krishna jayanti","જન્માષ્ટમી","जन्माष्टमी","गोकुलाष्टमी"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -194,6 +201,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'nand-mahotsav',
     name: 'Nand Mahotsav',
+    aliases: ["nandotsav","nand mahotsava","નંદ મહોત્સવ","नंद महोत्सव","नंदोत्सव"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -219,6 +227,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'vaikuntha-ekadashi',
     name: 'Vaikuntha Ekadashi',
+    aliases: ["mukkoti ekadashi","vaikunta ekadasi","વૈકુંઠ એકાદશી","वैकुण्ठ एकादशी"],
     type: ObservanceType.FAST,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -244,6 +253,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'raksha-bandhan',
     name: 'Raksha Bandhan',
+    aliases: ["rakshabandhan","rakhi","saluno","રાખડી","રક્ષાબંધન","रक्षाबंधन","राखी"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -271,6 +281,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'ganesh-chaturthi',
     name: 'Ganesh Chaturthi',
+    aliases: ["vinayaka chaturthi","ganeshotsav","ગણેશ ચતુર્થી","गणेश चतुर्थी","विनायक चतुर्थी"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -298,6 +309,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'samvatsari',
     name: 'Samvatsari (Paryushana Parva)',
+    aliases: ["samvatsari parva","kshamavani","સંવત્સરી","संवत्सरी"],
     type: ObservanceType.HOLY_DAY,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -325,6 +337,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'anant-chaturdashi',
     name: 'Anant Chaturdashi',
+    aliases: ["ananta chaturdashi","anant chaudas","અનંત ચતુર્દશી","अनंत चतुर्दशी"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -352,6 +365,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'navaratri',
     name: 'Sharad Navaratri',
+    aliases: ["sharad navratri","navratri","નવરાત્રી","नवरात्रि"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -379,6 +393,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'durga-ashtami',
     name: 'Maha Ashtami (Durga Ashtami)',
+    aliases: ["maha ashtami","durgashtami","દુર્ગા અષ્ટમી","दुर्गा अष्टमी","महाअष्टमी"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -406,6 +421,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'dussehra',
     name: 'Dussehra (Vijayadashami)',
+    aliases: ["vijayadashami","dasara","દશેરા","વિજયાદશમી","दशहरा","विजयादशमी"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -433,6 +449,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'sharad-purnima',
     name: 'Sharad Purnima',
+    aliases: ["kojagari purnima","kumar purnima","શરદ પૂર્ણિમા","शरद पूर्णिमा"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -460,6 +477,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'karva-chauth',
     name: 'Karva Chauth',
+    aliases: ["karwa chauth","karaka chaturthi","કરવા ચોથ","करवा चौथ"],
     type: ObservanceType.FAST,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -487,6 +505,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'dhanteras',
     name: 'Dhanteras (Dhan Trayodashi)',
+    aliases: ["dhantrayodashi","dhanvantari jayanti","ધનતેરસ","धनतेरस","धनत्रयोदशी"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -514,6 +533,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'diwali',
     name: 'Diwali (Deepavali / Lakshmi Puja)',
+    aliases: ["deepavali","divali","દીપાવલી","દિવાળી","दीपावली","दिवाली"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -545,6 +565,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'bestu-varas',
     name: 'Bestu Varas (Gujarati New Year)',
+    aliases: ["gujarati new year","nutan varshabhinandan","બેસતું વર્ષ","नूतन वर्ष"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -572,6 +593,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'bhai-bij',
     name: 'Bhai Bij (Bhai Dooj)',
+    aliases: ["bhai dooj","bhau beej","yama dwitiya","ભાઈ બીજ","भाई दूज"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -599,6 +621,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'labh-pancham',
     name: 'Labh Pancham (Saubhagya Panchami)',
+    aliases: ["labh panchni","saubhagya panchami","લાભ પાંચમ","लाभ पंचमी"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -626,6 +649,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'dev-diwali',
     name: 'Dev Diwali (Kartika Purnima)',
+    aliases: ["kartik purnima","tripuri purnima","દેવ દિવાળી","देव दिवाली","कार्तिक पूर्णिमा"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -653,6 +677,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'maha-shivaratri',
     name: 'Maha Shivaratri',
+    aliases: ["mahashivratri","shivaratri","મહા શિવરાત્રી","महाशिवरात्रि"],
     type: ObservanceType.HOLY_DAY,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -680,6 +705,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'holi',
     name: 'Holi (Holika Dahan)',
+    aliases: ["holika dahan","chhoti holi","હોળી","होली","होलिका दहन"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -707,6 +733,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'dhuleti',
     name: 'Dhuleti (Holi Dhuleti)',
+    aliases: ["dhulandi","rangwali holi","dhulivandan","ધૂળેટી","धुलंडी"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -734,6 +761,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'rama-navami',
     name: 'Rama Navami',
+    aliases: ["ram navami","sri rama navami","રામ નવમી","राम नवमी"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -761,6 +789,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'hanuman-jayanti',
     name: 'Hanuman Jayanti',
+    aliases: ["hanumath jayanti","hanuman janmotsav","હનુમાન જયંતી","हनुમાન जयंती"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hindu-vikram',
     dateRule: {
@@ -790,6 +819,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'rosh-hashanah',
     name: 'Rosh Hashanah',
+    aliases: ["jewish new year","yom teruah","ראש השנה"],
     type: ObservanceType.HOLY_DAY,
     calendar: 'hebrew',
     dateRule: {
@@ -817,6 +847,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'yom-kippur',
     name: 'Yom Kippur',
+    aliases: ["day of atonement","yom kipur","יום כיפור"],
     type: ObservanceType.FAST,
     calendar: 'hebrew',
     dateRule: {
@@ -844,6 +875,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'sukkot',
     name: 'Sukkot',
+    aliases: ["feast of tabernacles","feast of booths","סוכות"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hebrew',
     dateRule: {
@@ -871,6 +903,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'hanukkah',
     name: 'Hanukkah',
+    aliases: ["chanukah","chanukkah","festival of lights","חנוכה"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hebrew',
     dateRule: {
@@ -898,6 +931,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'pesach',
     name: 'Passover (Pesach)',
+    aliases: ["passover","pesah","פסח"],
     type: ObservanceType.FESTIVAL,
     calendar: 'hebrew',
     dateRule: {
@@ -927,6 +961,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'islamic-new-year',
     name: 'Hijri New Year',
+    aliases: ["hijri new year","ras al-sanah al-hijriyah","رأس السنة الهجرية"],
     type: ObservanceType.HOLY_DAY,
     calendar: 'islamic-civil',
     dateRule: {
@@ -954,6 +989,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'ashura',
     name: 'Day of Ashura',
+    aliases: ["yawm ashura","10 muharram","عاشوراء"],
     type: ObservanceType.COMMEMORATION,
     calendar: 'islamic-civil',
     dateRule: {
@@ -981,6 +1017,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'mawlid',
     name: 'Mawlid an-Nabi',
+    aliases: ["milad un nabi","mawlid an-nabi","eid milad un nabi","المولد النبوي"],
     type: ObservanceType.HOLY_DAY,
     calendar: 'islamic-civil',
     dateRule: {
@@ -1008,6 +1045,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'eid-al-fitr',
     name: 'Eid al-Fitr',
+    aliases: ["eid ul fitr","id al fitr","ramazan bayrami","عيد الفطر"],
     type: ObservanceType.FESTIVAL,
     calendar: 'islamic-civil',
     dateRule: {
@@ -1039,6 +1077,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'eid-al-adha',
     name: 'Eid al-Adha',
+    aliases: ["eid ul adha","bakrid","feast of sacrifice","eid qurban","عيد الأضحى"],
     type: ObservanceType.FESTIVAL,
     calendar: 'islamic-civil',
     dateRule: {
@@ -1068,6 +1107,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'nowruz',
     name: 'Nowruz (Persian New Year)',
+    aliases: ["norooz","nouruz","persian new year","نوروز"],
     type: ObservanceType.FESTIVAL,
     calendar: 'persian',
     dateRule: {
@@ -1095,6 +1135,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'shab-e-yalda',
     name: 'Shab-e Yalda (Yalda Night)',
+    aliases: ["yalda night","chelleh night","شب یلدا"],
     type: ObservanceType.COMMEMORATION,
     calendar: 'persian',
     dateRule: {
@@ -1124,6 +1165,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'saka-new-year',
     name: 'Saka Calendar New Year',
+    aliases: ["national civil calendar new year","chaitra 1","રાષ્ટ્રીય શક સંવત"],
     type: ObservanceType.COMMEMORATION,
     calendar: 'indian-saka',
     dateRule: {
@@ -1153,6 +1195,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'republic-day-india',
     name: 'Republic Day of India',
+    aliases: ["republic day","26 january","પ્રજાસત્તાક દિન","गणतंत्र दिवस"],
     type: ObservanceType.NATIONAL_HOLIDAY,
     calendar: 'gregorian',
     dateRule: {
@@ -1179,6 +1222,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'independence-day-india',
     name: 'Independence Day of India',
+    aliases: ["independence day","15 august","સ્વાતંત્ર્ય દિન","स्वतंत्रता दिवस"],
     type: ObservanceType.NATIONAL_HOLIDAY,
     calendar: 'gregorian',
     dateRule: {
@@ -1205,6 +1249,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'remembrance-victims-terrorism',
     name: 'International Day of Remembrance for Victims of Terrorism',
+    aliases: ["terrorism victims day","un remembrance day"],
     type: ObservanceType.COMMEMORATION,
     calendar: 'gregorian',
     dateRule: {
@@ -1233,6 +1278,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'international-day-peace',
     name: 'International Day of Peace',
+    aliases: ["peace day","world peace day","21 september"],
     type: ObservanceType.COMMEMORATION,
     calendar: 'gregorian',
     dateRule: {
@@ -1260,6 +1306,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'gandhi-jayanti',
     name: 'Gandhi Jayanti',
+    aliases: ["mahatma gandhi birthday","2 october","international day of non-violence","ગાંધી જયંતી","गांधी जयंती"],
     type: ObservanceType.NATIONAL_HOLIDAY,
     calendar: 'gregorian',
     dateRule: {
@@ -1292,6 +1339,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'chinese-new-year',
     name: 'Chinese New Year (Spring Festival / 春节)',
+    aliases: ["spring festival","lunar new year","chunjie","春节","農曆新年"],
     type: ObservanceType.FESTIVAL,
     calendar: 'chinese',
     dateRule: {
@@ -1318,6 +1366,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'lantern-festival',
     name: 'Lantern Festival (Yuanxiao / 元宵节)',
+    aliases: ["yuanxiao festival","shangyuan festival","元宵节"],
     type: ObservanceType.FESTIVAL,
     calendar: 'chinese',
     dateRule: {
@@ -1344,6 +1393,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'dragon-boat-festival',
     name: 'Dragon Boat Festival (Duanwu / 端午节)',
+    aliases: ["duanwu festival","poet day","端午节"],
     type: ObservanceType.FESTIVAL,
     calendar: 'chinese',
     dateRule: {
@@ -1370,6 +1420,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'mid-autumn-festival',
     name: 'Mid-Autumn Festival (Zhongqiu / 中秋节)',
+    aliases: ["moon festival","mooncake festival","zhongqiu jie","中秋节"],
     type: ObservanceType.FESTIVAL,
     calendar: 'chinese',
     dateRule: {
@@ -1396,6 +1447,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'double-ninth-festival',
     name: 'Double Ninth Festival (Chongyang / 重阳节)',
+    aliases: ["chongyang festival","seniors day","重阳节"],
     type: ObservanceType.FESTIVAL,
     calendar: 'chinese',
     dateRule: {
@@ -1424,6 +1476,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'coptic-new-year',
     name: 'Nayrouz (Coptic New Year / Feast of the Martyrs)',
+    aliases: ["nayrouz","feast of the martyrs","1 tout","نيروز"],
     type: ObservanceType.HOLY_DAY,
     calendar: 'coptic',
     dateRule: {
@@ -1450,6 +1503,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'coptic-christmas',
     name: 'Coptic Christmas (Feast of the Nativity / 29 Kiahk)',
+    aliases: ["coptic nativity","29 kiahk","7 january christmas"],
     type: ObservanceType.HOLY_DAY,
     calendar: 'coptic',
     dateRule: {
@@ -1478,6 +1532,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'enkutatash',
     name: 'Enkutatash (Ethiopian New Year)',
+    aliases: ["ethiopian new year","1 meskerem","እንቁጣጣሽ"],
     type: ObservanceType.NATIONAL_HOLIDAY,
     calendar: 'ethiopic',
     dateRule: {
@@ -1504,6 +1559,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'meskel',
     name: 'Meskel (Finding of the True Cross)',
+    aliases: ["finding of true cross","demera","17 meskerem","መስቀል"],
     type: ObservanceType.FESTIVAL,
     calendar: 'ethiopic',
     dateRule: {
@@ -1530,6 +1586,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'genna',
     name: 'Genna (Ethiopian Christmas)',
+    aliases: ["ethiopian christmas","ethiopian nativity","29 tahsas","ገና"],
     type: ObservanceType.HOLY_DAY,
     calendar: 'ethiopic',
     dateRule: {
@@ -1556,6 +1613,7 @@ export const observanceRules: Observance[] = [
   {
     id: 'timkat',
     name: 'Timkat (Ethiopian Epiphany)',
+    aliases: ["ethiopian epiphany","11 tir","ጥምቀት"],
     type: ObservanceType.FESTIVAL,
     calendar: 'ethiopic',
     dateRule: {

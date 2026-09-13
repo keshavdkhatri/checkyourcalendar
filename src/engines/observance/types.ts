@@ -34,6 +34,7 @@ export interface ObservanceQueryOptions {
 export interface Observance {
   id: string;
   name: string;
+  aliases?: string[];
   type: ObservanceType;
   calendar: string; // anchor calendar system
   calendars?: string[]; // optional additional calendar systems if cross-calendar

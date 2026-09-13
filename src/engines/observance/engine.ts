@@ -17,19 +17,34 @@ export class ObservanceEngine {
       ? optionsOrCalendarId?.type
       : undefined;
 
+    const candidateRules = calendarFilter
+      ? observanceRules.filter(rule => 
+          rule.calendar === calendarFilter || 
+          (rule.calendars && rule.calendars.includes(calendarFilter))
+        )
+      : observanceRules;
+
     const conversions = CalendarRegistry.convert(date);
     const matched: Observance[] = [];
 
-    const jsDate = new Date(date.year, date.month - 1, date.day);
-    const pResult = getDailyPanchang(
-      jsDate,
-      AHMEDABAD_COORDS,
-      { timezone: DEFAULT_TIMEZONE, masaSystem: 'amanta' }
-    );
+    let pResultCache: ReturnType<typeof getDailyPanchang> | undefined = undefined;
+    let pResultComputed = false;
+    const getPanchang = () => {
+      if (!pResultComputed) {
+        const jsDate = new Date(date.year, date.month - 1, date.day);
+        pResultCache = getDailyPanchang(
+          jsDate,
+          AHMEDABAD_COORDS,
+          { timezone: DEFAULT_TIMEZONE, masaSystem: 'amanta' }
+        );
+        pResultComputed = true;
+      }
+      return pResultCache;
+    };
 
     const vikram = conversions['hindu-vikram'];
 
-    for (const rule of observanceRules) {
+    for (const rule of candidateRules) {
       const { dateRule } = rule;
       
       if (dateRule.type === 'fixed-gregorian') {
@@ -44,6 +59,7 @@ export class ObservanceEngine {
           }
         }
       } else if (dateRule.type === 'calculated') {
+        const pResult = getPanchang();
         if (dateRule.calculationRef === 'shravana-putrada-ekadashi' && pResult) {
           const isShravana = pResult.calendar.chandramasa.amantaIndex === 4;
           if (isShravana) {
@@ -112,15 +128,85 @@ export class ObservanceEngine {
 
     let results = matched;
 
-    if (calendarFilter) {
-      results = results.filter(rule => 
-        rule.calendar === calendarFilter || 
-        (rule.calendars && rule.calendars.includes(calendarFilter))
-      );
-    }
-
     if (typeFilter) {
       results = results.filter(rule => rule.type === typeFilter);
+    }
+
+    return results;
+  }
+
+  static getDatesForObservance(
+    slug: string,
+    years: number[]
+  ): Record<number, GregorianDate[]> {
+    const rule = this.getObservanceById(slug);
+    if (!rule) return {};
+
+    const results: Record<number, GregorianDate[]> = {};
+
+    for (const year of years) {
+      results[year] = [];
+
+      if (rule.dateRule.type === 'fixed-gregorian') {
+        if (rule.dateRule.month && rule.dateRule.day) {
+          results[year].push({
+            year,
+            month: rule.dateRule.month,
+            day: rule.dateRule.day
+          });
+        }
+      } else if (rule.dateRule.type === 'fixed-calendar') {
+        const calId = rule.dateRule.calendar || rule.calendar;
+        const adapter = CalendarRegistry.getAdapter(calId);
+        if (adapter) {
+          for (let m = 1; m <= 12; m++) {
+            const daysInMonth = new Date(year, m, 0).getDate();
+            for (let d = 1; d <= daysInMonth; d++) {
+              const gDate: GregorianDate = { year, month: m, day: d };
+              const converted = adapter.fromGregorian(gDate);
+              if (
+                converted &&
+                converted.month === rule.dateRule.calendarMonth &&
+                converted.day === rule.dateRule.calendarDay
+              ) {
+                results[year].push(gDate);
+              }
+            }
+          }
+        }
+      } else {
+        // Calculated / astronomical / authority-declared rules
+        let targetMonths: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+        const ref = rule.dateRule.calculationRef;
+        if (ref === 'vaikuntha-ekadashi') {
+          targetMonths = [1, 11, 12];
+        } else if (
+          ref &&
+          [
+            'shravana-putrada-ekadashi',
+            'kajari-teej',
+            'bol-choth',
+            'nag-panchami',
+            'randhan-chhath',
+            'shitala-satam',
+            'janmashtami',
+            'nand-mahotsav'
+          ].includes(ref)
+        ) {
+          targetMonths = [7, 8, 9, 10];
+        }
+
+        for (const m of targetMonths) {
+          const daysInMonth = new Date(year, m, 0).getDate();
+          for (let d = 1; d <= daysInMonth; d++) {
+            const gDate: GregorianDate = { year, month: m, day: d };
+            const matched = this.getObservancesForDate(gDate, rule.calendar);
+            if (matched.some(obs => obs.id === slug)) {
+              results[year].push(gDate);
+            }
+          }
+        }
+      }
     }
 
     return results;

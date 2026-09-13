@@ -274,5 +274,112 @@ describe('Observance Engine Verification', () => {
       expect(chineseSept11.length).toBe(0);
     });
   });
+
+  describe('Rolling Year Configuration', () => {
+    it('should provide supported year offsets [-1, 0, 1, 2]', async () => {
+      const { SUPPORTED_YEAR_OFFSETS, BUILD_YEAR, SUPPORTED_YEARS, getSupportedYears } = await import('../../config/years');
+      expect(SUPPORTED_YEAR_OFFSETS).toEqual([-1, 0, 1, 2]);
+      expect(SUPPORTED_YEARS.length).toBe(4);
+      expect(SUPPORTED_YEARS).toEqual([
+        BUILD_YEAR - 1,
+        BUILD_YEAR,
+        BUILD_YEAR + 1,
+        BUILD_YEAR + 2
+      ]);
+      expect(getSupportedYears(2026)).toEqual([2025, 2026, 2027, 2028]);
+    });
+  });
+
+  describe('Observance Multi-Year Resolution (getDatesForObservance)', () => {
+    it('should resolve fixed Gregorian observances across requested years', () => {
+      const years = [2025, 2026, 2027, 2028];
+      const result = ObservanceEngine.getDatesForObservance('republic-day-india', years);
+
+      expect(Object.keys(result)).toEqual(['2025', '2026', '2027', '2028']);
+      expect(result[2025]).toEqual([{ year: 2025, month: 1, day: 26 }]);
+      expect(result[2026]).toEqual([{ year: 2026, month: 1, day: 26 }]);
+      expect(result[2027]).toEqual([{ year: 2027, month: 1, day: 26 }]);
+      expect(result[2028]).toEqual([{ year: 2028, month: 1, day: 26 }]);
+    });
+
+    it('should resolve fixed non-Gregorian calendar observances across requested years', () => {
+      const years = [2025, 2026, 2027, 2028];
+      const result = ObservanceEngine.getDatesForObservance('coptic-new-year', years);
+
+      expect(Object.keys(result)).toEqual(['2025', '2026', '2027', '2028']);
+      for (const y of years) {
+        expect(result[y].length).toBeGreaterThanOrEqual(1);
+        expect(result[y][0].month).toBe(9); // 1 Tout falls in September (11 or 12)
+        expect(result[y][0].year).toBe(y);
+      }
+    });
+
+    it('should resolve calculated Janmashtami across requested years', () => {
+      const years = [2025, 2026, 2027, 2028];
+      const result = ObservanceEngine.getDatesForObservance('janmashtami', years);
+
+      expect(Object.keys(result)).toEqual(['2025', '2026', '2027', '2028']);
+      // 2026 Janmashtami is verified for Sept 4, 2026
+      expect(result[2026]).toEqual([{ year: 2026, month: 9, day: 4 }]);
+      for (const y of years) {
+        expect(result[y].length).toBeGreaterThanOrEqual(1);
+        expect(result[y][0].year).toBe(y);
+      }
+    });
+
+    it('should resolve calculated Kajari Teej and Nag Panchami for 2026', () => {
+      const kajariResult = ObservanceEngine.getDatesForObservance('kajari-teej', [2026]);
+      expect(kajariResult[2026].some(d => d.month === 8 && d.day === 31)).toBe(true);
+
+      const nagResult = ObservanceEngine.getDatesForObservance('nag-panchami', [2026]);
+      expect(nagResult[2026].some(d => d.month === 9 && d.day === 1)).toBe(true);
+    });
+
+    it('should resolve calculated Vaikuntha Ekadashi for 2026', () => {
+      const vaikunthaResult = ObservanceEngine.getDatesForObservance('vaikuntha-ekadashi', [2026]);
+      expect(vaikunthaResult[2026]).toEqual([{ year: 2026, month: 12, day: 20 }]);
+    });
+
+    it('should resolve Islamic, Hebrew, and Persian observances across requested years', () => {
+      const years = [2025, 2026, 2027, 2028];
+
+      // Islamic: Eid al-Fitr (1 Shawwal)
+      const eidResult = ObservanceEngine.getDatesForObservance('eid-al-fitr', years);
+      for (const y of years) {
+        expect(eidResult[y].length).toBeGreaterThanOrEqual(1);
+        expect(eidResult[y][0].year).toBe(y);
+      }
+
+      // Hebrew: Rosh Hashanah (1 Tishrei)
+      const roshResult = ObservanceEngine.getDatesForObservance('rosh-hashanah', years);
+      for (const y of years) {
+        expect(roshResult[y].length).toBeGreaterThanOrEqual(1);
+        expect(roshResult[y][0].year).toBe(y);
+      }
+
+      // Persian: Nowruz (1 Farvardin - usually March 20 or 21)
+      const nowruzResult = ObservanceEngine.getDatesForObservance('nowruz', years);
+      for (const y of years) {
+        expect(nowruzResult[y].length).toBe(1);
+        expect(nowruzResult[y][0].month).toBe(3);
+        expect(nowruzResult[y][0].year).toBe(y);
+      }
+    });
+
+    it('should return empty object for invalid observance slug', () => {
+      const result = ObservanceEngine.getDatesForObservance('non-existent-slug', [2025, 2026]);
+      expect(result).toEqual({});
+    });
+
+    it('should have populated aliases on all 58 observances', () => {
+      const all = ObservanceEngine.getAllObservances();
+      expect(all.length).toBe(58);
+      for (const obs of all) {
+        expect(obs.aliases).toBeDefined();
+        expect(Array.isArray(obs.aliases)).toBe(true);
+        expect(obs.aliases!.length).toBeGreaterThan(0);
+      }
+    });
+  });
 });
 
