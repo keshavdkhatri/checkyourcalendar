@@ -382,14 +382,98 @@ describe('Observance Engine Verification', () => {
       expect(result).toEqual({});
     });
 
-    it('should have populated aliases on all 58 observances', () => {
+    it('should have populated aliases on all 69 observances', () => {
       const all = ObservanceEngine.getAllObservances();
-      expect(all.length).toBe(58);
+      expect(all.length).toBe(69);
       for (const obs of all) {
         expect(obs.aliases).toBeDefined();
         expect(Array.isArray(obs.aliases)).toBe(true);
         expect(obs.aliases!.length).toBeGreaterThan(0);
       }
+    });
+
+    describe('Phase B Batch 1 Observance Verification', () => {
+      const batch1Slugs = [
+        'christmas',
+        'christmas-eve',
+        'gregorian-new-year',
+        'new-years-eve',
+        'good-friday',
+        'easter-sunday',
+        'world-teachers-day',
+        'world-childrens-day',
+        'friendship-day',
+        'international-womens-day',
+        'international-yoga-day'
+      ];
+
+      it('should ensure all 11 Batch 1 observances exist with unique slugs', () => {
+        const all = ObservanceEngine.getAllObservances();
+        const allSlugs = all.map(o => o.id);
+        const uniqueSlugs = new Set(allSlugs);
+
+        expect(all.length).toBe(69);
+        expect(uniqueSlugs.size).toBe(69);
+
+        for (const slug of batch1Slugs) {
+          const found = ObservanceEngine.getObservanceById(slug);
+          expect(found).toBeDefined();
+          expect(found?.id).toBe(slug);
+        }
+      });
+
+      it('should resolve fixed Gregorian observances correctly across 2025-2028', () => {
+        const years = [2025, 2026, 2027, 2028];
+
+        const fixedChecks: Array<{ slug: string; month: number; day: number }> = [
+          { slug: 'christmas', month: 12, day: 25 },
+          { slug: 'christmas-eve', month: 12, day: 24 },
+          { slug: 'gregorian-new-year', month: 1, day: 1 },
+          { slug: 'new-years-eve', month: 12, day: 31 },
+          { slug: 'world-teachers-day', month: 10, day: 5 },
+          { slug: 'world-childrens-day', month: 11, day: 20 },
+          { slug: 'friendship-day', month: 7, day: 30 },
+          { slug: 'international-womens-day', month: 3, day: 8 },
+          { slug: 'international-yoga-day', month: 6, day: 21 },
+        ];
+
+        for (const { slug, month, day } of fixedChecks) {
+          const res = ObservanceEngine.getDatesForObservance(slug, years);
+          for (const y of years) {
+            expect(res[y]).toEqual([{ year: y, month, day }]);
+          }
+        }
+      });
+
+      it('should resolve Easter Sunday correctly for 2025-2028 via Western Computus', () => {
+        const years = [2025, 2026, 2027, 2028];
+        const res = ObservanceEngine.getDatesForObservance('easter-sunday', years);
+
+        expect(res[2025]).toEqual([{ year: 2025, month: 4, day: 20 }]);
+        expect(res[2026]).toEqual([{ year: 2026, month: 4, day: 5 }]);
+        expect(res[2027]).toEqual([{ year: 2027, month: 3, day: 28 }]);
+        expect(res[2028]).toEqual([{ year: 2028, month: 4, day: 16 }]);
+      });
+
+      it('should resolve Good Friday correctly for 2025-2028 (2 days before Easter)', () => {
+        const years = [2025, 2026, 2027, 2028];
+        const res = ObservanceEngine.getDatesForObservance('good-friday', years);
+
+        expect(res[2025]).toEqual([{ year: 2025, month: 4, day: 18 }]);
+        expect(res[2026]).toEqual([{ year: 2026, month: 4, day: 3 }]);
+        expect(res[2027]).toEqual([{ year: 2027, month: 3, day: 26 }]);
+        expect(res[2028]).toEqual([{ year: 2028, month: 4, day: 14 }]);
+      });
+
+      it('should ensure existing core observances remain intact and unaltered', () => {
+        expect(ObservanceEngine.getObservanceById('diwali')).toBeDefined();
+        expect(ObservanceEngine.getObservanceById('chinese-new-year')).toBeDefined();
+        expect(ObservanceEngine.getObservanceById('nowruz')).toBeDefined();
+        expect(ObservanceEngine.getObservanceById('coptic-new-year')).toBeDefined();
+        expect(ObservanceEngine.getObservanceById('coptic-christmas')).toBeDefined();
+        expect(ObservanceEngine.getObservanceById('enkutatash')).toBeDefined();
+        expect(ObservanceEngine.getObservanceById('genna')).toBeDefined();
+      });
     });
   });
 });

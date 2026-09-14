@@ -9599,6 +9599,237 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/timkat" />
   </url>
   <url>
+    <loc>https://checkyourcalendar.com/observance/christmas</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/christmas" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/christmas" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/christmas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/christmas" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observance/christmas</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/christmas" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/christmas" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/christmas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/christmas" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observance/christmas</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/christmas" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/christmas" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/christmas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/christmas" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observance/christmas-eve</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/christmas-eve" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/christmas-eve" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/christmas-eve" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/christmas-eve" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observance/christmas-eve</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/christmas-eve" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/christmas-eve" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/christmas-eve" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/christmas-eve" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observance/christmas-eve</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/christmas-eve" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/christmas-eve" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/christmas-eve" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/christmas-eve" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observance/gregorian-new-year</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/gregorian-new-year" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/gregorian-new-year" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/gregorian-new-year" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/gregorian-new-year" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observance/gregorian-new-year</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/gregorian-new-year" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/gregorian-new-year" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/gregorian-new-year" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/gregorian-new-year" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observance/gregorian-new-year</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/gregorian-new-year" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/gregorian-new-year" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/gregorian-new-year" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/gregorian-new-year" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observance/new-years-eve</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/new-years-eve" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/new-years-eve" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/new-years-eve" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/new-years-eve" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observance/new-years-eve</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/new-years-eve" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/new-years-eve" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/new-years-eve" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/new-years-eve" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observance/new-years-eve</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/new-years-eve" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/new-years-eve" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/new-years-eve" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/new-years-eve" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observance/good-friday</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/good-friday" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/good-friday" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/good-friday" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/good-friday" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observance/good-friday</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/good-friday" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/good-friday" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/good-friday" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/good-friday" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observance/good-friday</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/good-friday" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/good-friday" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/good-friday" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/good-friday" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observance/easter-sunday</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/easter-sunday" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/easter-sunday" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/easter-sunday" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/easter-sunday" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observance/easter-sunday</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/easter-sunday" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/easter-sunday" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/easter-sunday" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/easter-sunday" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observance/easter-sunday</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/easter-sunday" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/easter-sunday" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/easter-sunday" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/easter-sunday" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observance/world-teachers-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/world-teachers-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/world-teachers-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/world-teachers-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/world-teachers-day" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observance/world-teachers-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/world-teachers-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/world-teachers-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/world-teachers-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/world-teachers-day" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observance/world-teachers-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/world-teachers-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/world-teachers-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/world-teachers-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/world-teachers-day" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observance/world-childrens-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/world-childrens-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/world-childrens-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/world-childrens-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/world-childrens-day" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observance/world-childrens-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/world-childrens-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/world-childrens-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/world-childrens-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/world-childrens-day" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observance/world-childrens-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/world-childrens-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/world-childrens-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/world-childrens-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/world-childrens-day" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observance/friendship-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/friendship-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/friendship-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/friendship-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/friendship-day" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observance/friendship-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/friendship-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/friendship-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/friendship-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/friendship-day" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observance/friendship-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/friendship-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/friendship-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/friendship-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/friendship-day" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observance/international-womens-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/international-womens-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/international-womens-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/international-womens-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/international-womens-day" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observance/international-womens-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/international-womens-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/international-womens-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/international-womens-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/international-womens-day" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observance/international-womens-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/international-womens-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/international-womens-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/international-womens-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/international-womens-day" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observance/international-yoga-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/international-yoga-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/international-yoga-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/international-yoga-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/international-yoga-day" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observance/international-yoga-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/international-yoga-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/international-yoga-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/international-yoga-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/international-yoga-day" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observance/international-yoga-day</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observance/international-yoga-day" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observance/international-yoga-day" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observance/international-yoga-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observance/international-yoga-day" />
+  </url>
+  <url>
     <loc>https://checkyourcalendar.com/date/2025-01-01</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/date/2025-01-01" />
     <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/date/2025-01-01" />

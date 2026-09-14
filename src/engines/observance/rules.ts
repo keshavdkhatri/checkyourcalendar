@@ -1636,6 +1636,308 @@ export const observanceRules: Observance[] = [
     ],
     shortDescription: 'Celebrates the baptism of Jesus in the Jordan River with solemn processions of the sacred Tabots, immersion in blessed waters, and vibrant singing and dancing.',
     tags: ['timkat', 'epiphany', 'ethiopian', 'festival', 'unesco']
+  },
+
+  // --- Global / Civil / International Observances (Batch 1) ---
+  {
+    id: 'christmas',
+    name: 'Christmas Day',
+    aliases: ["christmas", "xmas", "feast of the nativity", "નાતાલ", "क्रिसमस", "बड़ा दिन"],
+    type: ObservanceType.HOLY_DAY,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'fixed-gregorian',
+      month: 12,
+      day: 25
+    },
+    regions: ['Global', 'Western World', 'Worldwide'],
+    traditions: ['Christian (Western / Global)'],
+    communities: ['Christian', 'Global Civic'],
+    isPublicHoliday: true,
+    countries: ['US', 'GB', 'IN', 'CA', 'AU', 'NZ', 'FR', 'DE', 'IT', 'ES', 'BR', 'MX', 'PH', 'ZA'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'General Roman Calendar & Western Christian Liturgical Records',
+        type: 'religious-authority'
+      }
+    ],
+    relatedObservances: ['christmas-eve', 'coptic-christmas', 'genna', 'new-years-eve'],
+    shortDescription: 'An annual global Christian holy day and public holiday commemorating the birth of Jesus Christ, celebrated with church services, family gatherings, gift-giving, and festive traditions.',
+    tags: ['christmas', 'holiday', 'christian', 'nativity', 'winter']
+  },
+  {
+    id: 'christmas-eve',
+    name: 'Christmas Eve',
+    aliases: ["eve of christmas", "નાતાલની પૂર્વસંધ્યા", "क्रिसमस पूर्वसंध्या"],
+    type: ObservanceType.HOLY_DAY,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'fixed-gregorian',
+      month: 12,
+      day: 24
+    },
+    regions: ['Global', 'Worldwide'],
+    traditions: ['Christian (Western / Global)'],
+    communities: ['Christian', 'Global Civic'],
+    isPublicHoliday: false,
+    countries: [],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Western Liturgical Calendar Traditions',
+        type: 'religious-authority'
+      }
+    ],
+    relatedObservances: ['christmas'],
+    shortDescription: 'The evening and day preceding Christmas Day, widely celebrated across Christian and cultural traditions with midnight vigils, carol services, and family celebrations.',
+    tags: ['christmas-eve', 'vigil', 'christian', 'holiday']
+  },
+  {
+    id: 'gregorian-new-year',
+    name: "Gregorian New Year's Day",
+    aliases: ["new year's day", "new year", "1 january", "નવું વર્ષ", "नव वर्ष", "नया साल"],
+    type: ObservanceType.FESTIVAL,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'fixed-gregorian',
+      month: 1,
+      day: 1
+    },
+    regions: ['Global'],
+    traditions: ['International Civil'],
+    communities: ['Global'],
+    isPublicHoliday: true,
+    countries: ['Global'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Gregorian Calendar Civil Framework & Standard World Timekeeping Records',
+        type: 'encyclopedia'
+      }
+    ],
+    relatedObservances: ['new-years-eve', 'chinese-new-year', 'islamic-new-year', 'rosh-hashanah', 'bestu-varas', 'nowruz', 'saka-new-year', 'coptic-new-year', 'enkutatash'],
+    shortDescription: 'The first day of the civil year in the Gregorian calendar, celebrated worldwide with fireworks, celebrations, and resolutions for the new year.',
+    tags: ['new-year', 'civil', 'global', 'holiday']
+  },
+  {
+    id: 'new-years-eve',
+    name: "New Year's Eve",
+    aliases: ["31 december", "st sylvester day", "નવા વર્ષની પૂર્વસંધ્યા", "नव वर्ष की पूर्वसंध्या"],
+    type: ObservanceType.FESTIVAL,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'fixed-gregorian',
+      month: 12,
+      day: 31
+    },
+    regions: ['Global'],
+    traditions: ['International Civil'],
+    communities: ['Global'],
+    isPublicHoliday: false,
+    countries: [],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Gregorian Civil Calendar Structure & International Timekeeping Standards',
+        type: 'encyclopedia'
+      }
+    ],
+    relatedObservances: ['gregorian-new-year'],
+    shortDescription: 'The final day of the Gregorian calendar year, celebrated globally with countdowns, midnight gatherings, and social celebrations welcoming the arrival of the new year.',
+    tags: ['new-years-eve', 'celebration', 'countdown', 'global']
+  },
+  {
+    id: 'good-friday',
+    name: 'Good Friday',
+    aliases: ["holy friday", "great friday", "black friday liturgical", "ગુડ ફ્રાઈડે", "गुड फ्राइडे", "पवित्र शुक्रवार"],
+    type: ObservanceType.FAST,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'calculated',
+      calculationRef: 'good-friday'
+    },
+    regions: ['Global', 'Worldwide'],
+    traditions: ['Christian (Western Liturgical)'],
+    communities: ['Christian'],
+    isPublicHoliday: true,
+    countries: ['IN', 'GB', 'CA', 'AU', 'DE', 'ZA', 'SG'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Western Christian Liturgical Computus (Gregorian Calendar Calculation)',
+        type: 'religious-authority'
+      }
+    ],
+    relatedObservances: ['easter-sunday'],
+    shortDescription: 'A solemn Christian holy day commemorating the crucifixion and death of Jesus Christ at Calvary, observed during Holy Week on the Friday preceding Easter Sunday.',
+    tags: ['good-friday', 'easter', 'christian', 'holy-week', 'fast', 'holiday']
+  },
+  {
+    id: 'easter-sunday',
+    name: 'Easter Sunday',
+    aliases: ["easter", "resurrection sunday", "pascha", "ઇસ્ટર સન્ડે", "ईस्टर", "ईस्टर संडे", "पुनरुत्थान रविवार"],
+    type: ObservanceType.HOLY_DAY,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'calculated',
+      calculationRef: 'easter-sunday'
+    },
+    regions: ['Global', 'Worldwide'],
+    traditions: ['Christian (Western Liturgical)'],
+    communities: ['Christian'],
+    isPublicHoliday: true,
+    countries: ['Global'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Western Christian Liturgical Computus (Gregorian Easter Calculation Model)',
+        type: 'religious-authority'
+      }
+    ],
+    relatedObservances: ['good-friday'],
+    shortDescription: 'The principal feast of the Christian liturgical year, celebrating the resurrection of Jesus Christ from the dead on the third day after his crucifixion.',
+    tags: ['easter', 'resurrection', 'christian', 'feast', 'holiday']
+  },
+  {
+    id: 'world-teachers-day',
+    name: "World Teachers' Day",
+    aliases: ["international teachers day", "unesco teachers day", "વિશ્વ શિક્ષક દિન", "विश्व शिक्षक दिवस"],
+    type: ObservanceType.INTERNATIONAL_DAY,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'fixed-gregorian',
+      month: 10,
+      day: 5
+    },
+    regions: ['Global'],
+    traditions: ['UNESCO International Day'],
+    communities: ['Global'],
+    isPublicHoliday: false,
+    countries: [],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'UNESCO 1994 Proclamation (1966 ILO/UNESCO Recommendation concerning the Status of Teachers)',
+        type: 'government',
+        url: 'https://www.unesco.org/en/days/teachers'
+      }
+    ],
+    relatedObservances: [],
+    shortDescription: 'Established by UNESCO in 1994 to celebrate and appreciate educators worldwide and commemorate the 1966 ILO/UNESCO Recommendation concerning the Status of Teachers.',
+    tags: ['unesco', 'teachers', 'education', 'international-day']
+  },
+  {
+    id: 'world-childrens-day',
+    name: "World Children's Day",
+    aliases: ["universal children's day", "un children day", "વિશ્વ બાળ દિન", "विश्व बाल दिवस"],
+    type: ObservanceType.INTERNATIONAL_DAY,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'fixed-gregorian',
+      month: 11,
+      day: 20
+    },
+    regions: ['Global'],
+    traditions: ['UN International Day'],
+    communities: ['Global'],
+    isPublicHoliday: false,
+    countries: [],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'United Nations General Assembly Resolution 836(IX) (Universal Children\'s Day)',
+        type: 'government',
+        url: 'https://www.un.org/en/observances/world-childrens-day'
+      }
+    ],
+    relatedObservances: [],
+    shortDescription: "First established in 1954 as Universal Children's Day, celebrated annually on November 20 to promote international togetherness, awareness among children worldwide, and improving children's welfare.",
+    tags: ['un', 'children', 'rights', 'international-day']
+  },
+  {
+    id: 'friendship-day',
+    name: 'International Day of Friendship',
+    aliases: ["world friendship day", "friendship day", "આંતરરાષ્ટ્રીય મિત્રતા દિવસ", "अंतर्राष्ट्रीय मित्रता दिवस"],
+    type: ObservanceType.INTERNATIONAL_DAY,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'fixed-gregorian',
+      month: 7,
+      day: 30
+    },
+    regions: ['Global'],
+    traditions: ['UN International Day'],
+    communities: ['Global'],
+    isPublicHoliday: false,
+    countries: [],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'United Nations General Assembly Resolution A/RES/65/275',
+        type: 'government',
+        url: 'https://www.un.org/en/observances/friendship-day'
+      }
+    ],
+    relatedObservances: [],
+    shortDescription: 'Proclaimed by the UN General Assembly in 2011 with the idea that friendship between peoples, countries, cultures and individuals can inspire peace efforts and build bridges between communities.',
+    tags: ['un', 'friendship', 'peace', 'international-day']
+  },
+  {
+    id: 'international-womens-day',
+    name: "International Women's Day",
+    aliases: ["womens day", "iwd", "8 march", "આંતરરાષ્ટ્રીય મહિલા દિન", "अंतर्राष्ट्रीय महिला दिवस"],
+    type: ObservanceType.INTERNATIONAL_DAY,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'fixed-gregorian',
+      month: 3,
+      day: 8
+    },
+    regions: ['Global'],
+    traditions: ['UN International Day'],
+    communities: ['Global'],
+    isPublicHoliday: false,
+    countries: [],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'United Nations General Assembly Resolution 32/142 (UN Women & International Women\'s Day)',
+        type: 'government',
+        url: 'https://www.un.org/en/observances/womens-day'
+      }
+    ],
+    relatedObservances: [],
+    shortDescription: "A global day celebrating the social, economic, cultural, and political achievements of women, while calling for accelerated gender equality and women's rights.",
+    tags: ['un', 'women', 'equality', 'international-day']
+  },
+  {
+    id: 'international-yoga-day',
+    name: 'International Day of Yoga',
+    aliases: ["world yoga day", "yoga day", "21 june", "આંતરરાષ્ટ્રીય યોગ દિવસ", "अंतर्राष्ट्रीय योग दिवस"],
+    type: ObservanceType.INTERNATIONAL_DAY,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'fixed-gregorian',
+      month: 6,
+      day: 21
+    },
+    regions: ['Global', 'India'],
+    traditions: ['UN International Day', 'Indian Heritage'],
+    communities: ['Global'],
+    isPublicHoliday: false,
+    countries: [],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'United Nations General Assembly Resolution A/RES/69/131',
+        type: 'government',
+        url: 'https://www.un.org/en/observances/yoga-day'
+      }
+    ],
+    relatedObservances: [],
+    shortDescription: 'Established by the UN General Assembly in 2014, celebrated annually on the summer solstice (June 21) to raise worldwide awareness of the physical and mental health benefits of practicing yoga.',
+    tags: ['un', 'yoga', 'health', 'wellness', 'international-day']
   }
 ];
 

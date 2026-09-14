@@ -5,6 +5,24 @@ import { observanceRules } from './rules';
 import { getDailyPanchang } from 'panchang-ts';
 import { AHMEDABAD_COORDS, DEFAULT_TIMEZONE } from '../calendar/PanchangHelper';
 
+export function getWesternEaster(year: number): GregorianDate {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return { year, month, day };
+}
+
 export class ObservanceEngine {
   static getObservancesForDate(
     date: GregorianDate,
@@ -122,6 +140,17 @@ export class ObservanceEngine {
           if (vikram && vikram.month === 2 && vikram.day === 11) {
             matched.push(rule);
           }
+        } else if (dateRule.calculationRef === 'easter-sunday') {
+          const easter = getWesternEaster(date.year);
+          if (date.month === easter.month && date.day === easter.day) {
+            matched.push(rule);
+          }
+        } else if (dateRule.calculationRef === 'good-friday') {
+          const easter = getWesternEaster(date.year);
+          const gfDate = new Date(date.year, easter.month - 1, easter.day - 2);
+          if (date.month === (gfDate.getMonth() + 1) && date.day === gfDate.getDate()) {
+            matched.push(rule);
+          }
         }
       }
     }
@@ -180,6 +209,8 @@ export class ObservanceEngine {
         const ref = rule.dateRule.calculationRef;
         if (ref === 'vaikuntha-ekadashi') {
           targetMonths = [1, 11, 12];
+        } else if (ref === 'easter-sunday' || ref === 'good-friday') {
+          targetMonths = [3, 4];
         } else if (
           ref &&
           [

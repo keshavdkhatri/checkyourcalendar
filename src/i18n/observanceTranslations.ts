@@ -697,6 +697,138 @@ export const localizedObservances: Record<string, LocalizedObservanceInfo> = {
       gu: '૧૧ તીર (૧૯ જાન્યુઆરી) ના રોજ યોર્દન નદીમાં પ્રભુ ઈસુના બાપ્તિસ્માની સ્મૃતિમાં તાબોત યાત્રા સાથે ઉજવાતો ભવ્ય પર્વ.',
     },
   },
+  'christmas': {
+    name: {
+      en: 'Christmas Day',
+      hi: 'क्रिसमस डे',
+      gu: 'નાતાલ (ક્રિસમસ)',
+    },
+    shortDescription: {
+      en: 'An annual global Christian holy day and public holiday commemorating the birth of Jesus Christ, celebrated with church services, family gatherings, gift-giving, and festive traditions.',
+      hi: 'ईसा मसीह के जन्मोत्सव का पावन पर्व, जो वैश्विक स्तर पर चर्च प्रार्थनाओं, पारिवारिक मिलन, उपहारों और उत्सव के साथ मनाया जाता है।',
+      gu: 'ઈસુ ખ્રિસ્તના જન્મોત્સવનો પવિત્ર પર્વ, જે વિશ્વભરમાં પ્રાર્થના સભાઓ, પારિવારિક સ્નેહમિલન અને ઉત્સાહ સાથે ઉજવાય છે.',
+    },
+  },
+  'christmas-eve': {
+    name: {
+      en: 'Christmas Eve',
+      hi: 'क्रिसमस पूर्वसंध्या',
+      gu: 'નાતાલની પૂર્વસંધ્યા (ક્રિસમસ ઇવ)',
+    },
+    shortDescription: {
+      en: 'The evening and day preceding Christmas Day, widely celebrated across Christian and cultural traditions with midnight vigils, carol services, and family celebrations.',
+      hi: 'क्रिसमस से पूर्व का दिन और संध्या, जो मध्यरात्रि प्रार्थनाओं, कैरल गायन और पारिवारिक उत्सवों के साथ मनाई जाती है।',
+      gu: 'નાતાલ પહેલાની સાંજ, જે મધ્યરાત્રિની વિશેષ પ્રાર્થનાઓ, કેરોલ ગાન અને સ્નેહમિલન સાથે ઉજવવામાં આવે છે.',
+    },
+  },
+  'gregorian-new-year': {
+    name: {
+      en: "Gregorian New Year's Day",
+      hi: 'ग्रेगोरियन नव वर्ष',
+      gu: 'ગ્રેગોરિયન નવું વર્ષ',
+    },
+    shortDescription: {
+      en: 'The first day of the civil year in the Gregorian calendar, celebrated worldwide with fireworks, celebrations, and resolutions for the new year.',
+      hi: 'ग्रेगोरियन कैलेंडर का पहला दिन, जो विश्व स्तर पर आतिशबाजी, समारोहों और नए संकल्पों के साथ नए साल के रूप में मनाया जाता है।',
+      gu: 'ગ્રેગોરિયન કેલેન્ડર વર્ષનો પ્રથમ દિવસ, જે વિશ્વભરમાં ઉમંગ, ઉત્સવો અને નવા સંકલ્પો સાથે ઉજવાય છે.',
+    },
+  },
+  'new-years-eve': {
+    name: {
+      en: "New Year's Eve",
+      hi: 'नव वर्ष की पूर्वसंध्या',
+      gu: 'નવા વર્ષની પૂર્વસંધ્યા (ન્યૂ યર ઇવ)',
+    },
+    shortDescription: {
+      en: 'The final day of the Gregorian calendar year, celebrated globally with countdowns, midnight gatherings, and social celebrations welcoming the arrival of the new year.',
+      hi: 'ग्रेगोरियन वर्ष का अंतिम दिन, जो आधी रात को नए वर्ष के स्वागत, उल्टी गिनती (काउंटडाउन) और समारोहों के साथ मनाया जाता है।',
+      gu: 'ગ્રેગોરિયન વર્ષનો છેલ્લો દિવસ, જે મધ્યરાત્રિએ નવા વર્ષના સ્વાગત અને ઉત્સવપૂર્ણ કાર્યક્રમો સાથે ઉજવાય છે.',
+    },
+  },
+  'good-friday': {
+    name: {
+      en: 'Good Friday',
+      hi: 'गुड फ्राइडे',
+      gu: 'ગુડ ફ્રાઈડે',
+    },
+    shortDescription: {
+      en: 'A solemn Christian holy day commemorating the crucifixion and death of Jesus Christ at Calvary, observed during Holy Week on the Friday preceding Easter Sunday.',
+      hi: 'ईसा मसीह के क्रूसीकरण और बलिदान का स्मरण दिवस, जो ईस्टर संडे से पूर्व शुक्रवार को उपवास और विशेष प्रार्थनाओं के साथ मनाया जाता है।',
+      gu: 'ઈસુ ખ્રિસ્તના બલિદાન અને ક્રૂસારોહણનો સ્મૃતિ દિવસ, જે ઈસ્ટર પહેલાના શુક્રવારે ગંભીર પ્રાર્થનાઓ અને ઉપવાસ સાથે મનાવાય છે.',
+    },
+  },
+  'easter-sunday': {
+    name: {
+      en: 'Easter Sunday',
+      hi: 'ईस्टर संडे',
+      gu: 'ઇસ્ટર સન્ડે',
+    },
+    shortDescription: {
+      en: 'The principal feast of the Christian liturgical year, celebrating the resurrection of Jesus Christ from the dead on the third day after his crucifixion.',
+      hi: 'ईसाई परंपरा का प्रमुख पावन पर्व, जो क्रूसीकरण के तीसरे दिन ईसा मसीह के पुनरुत्थान के पावन उपलक्ष्य में मनाया जाता है।',
+      gu: 'ઈસુ ખ્રિસ્તના પુનરુત્થાનનો મહાપર્વ, જે ખ્રિસ્તી સમુદાય દ્વારા અત્યંત આનંદ અને ભક્તિભાવપૂર્વક ઉજવવામાં આવે છે.',
+    },
+  },
+  'world-teachers-day': {
+    name: {
+      en: "World Teachers' Day",
+      hi: 'विश्व शिक्षक दिवस',
+      gu: 'વિશ્વ શિક્ષક દિન',
+    },
+    shortDescription: {
+      en: 'Established by UNESCO in 1994 to celebrate and appreciate educators worldwide and commemorate the 1966 ILO/UNESCO Recommendation concerning the Status of Teachers.',
+      hi: 'शिक्षकों के योगदान और सम्मान को समर्पित अंतर्राष्ट्रीय दिवस, जिसे यूनेस्को द्वारा 1994 से प्रतिवर्ष 5 अक्टूबर को मनाया जाता है।',
+      gu: 'શિક્ષકોના અમૂલ્ય પ્રદાન અને સન્માનને સમર્પિત વૈશ્વિક દિવસ, જે યુનેસ્કો દ્વારા 5 ઓક્ટોબરે મનાવવામાં આવે છે.',
+    },
+  },
+  'world-childrens-day': {
+    name: {
+      en: "World Children's Day",
+      hi: 'विश्व बाल दिवस',
+      gu: 'વિશ્વ બાળ દિન',
+    },
+    shortDescription: {
+      en: "First established in 1954 as Universal Children's Day, celebrated annually on November 20 to promote international togetherness, awareness among children worldwide, and improving children's welfare.",
+      hi: 'बच्चों के अधिकारों, कल्याण और वैश्विक जागरूकता को बढ़ावा देने के लिए संयुक्त राष्ट्र द्वारा 20 नवंबर को मनाया जाने वाला दिवस।',
+      gu: 'બાળકોના અધિકારો, કલ્યાણ અને સુરક્ષા માટે જાગૃતિ લાવવા સંયુક્ત રાષ્ટ્ર દ્વારા 20 નવેમ્બરે ઉજવાતો આંતરરાષ્ટ્રીય દિવસ.',
+    },
+  },
+  'friendship-day': {
+    name: {
+      en: 'International Day of Friendship',
+      hi: 'अंतर्राष्ट्रीय मित्रता दिवस',
+      gu: 'આંતરરાષ્ટ્રીય મિત્રતા દિવસ',
+    },
+    shortDescription: {
+      en: 'Proclaimed by the UN General Assembly in 2011 with the idea that friendship between peoples, countries, cultures and individuals can inspire peace efforts and build bridges between communities.',
+      hi: 'समुदायों और देशों के बीच शांति, सद्भाव और आपसी मित्रता को बढ़ावा देने के लिए संयुक्त राष्ट्र द्वारा घोषित अंतर्राष्ट्रीय दिवस (30 जुलाई)।',
+      gu: 'લોકો, દેશો અને સંસ્કૃતિઓ વચ્ચે શાંતિ અને ભાઈચારો વધારવા સંયુક્ત રાષ્ટ્ર દ્વારા 30 જુલાઈએ મનાવાતો મિત્રતા દિવસ.',
+    },
+  },
+  'international-womens-day': {
+    name: {
+      en: "International Women's Day",
+      hi: 'अंतर्राष्ट्रीय महिला दिवस',
+      gu: 'આંતરરાષ્ટ્રીય મહિલા દિન',
+    },
+    shortDescription: {
+      en: "A global day celebrating the social, economic, cultural, and political achievements of women, while calling for accelerated gender equality and women's rights.",
+      hi: 'महिलाओं की सामाजिक, आर्थिक और सांस्कृतिक उपलब्धियों का सम्मान करने और लैंगिक समानता को बढ़ावा देने के लिए 8 मार्च को मनाया जाने वाला वैश्विक दिवस।',
+      gu: 'મહિલાઓની સામાજિક, આર્થિક અને સાંસ્કૃતિક સિદ્ધિઓનું સન્માન કરવા તેમજ સમાન અધિકારો માટે 8 માર્ચે ઉજવાતો વૈશ્વિક દિવસ.',
+    },
+  },
+  'international-yoga-day': {
+    name: {
+      en: 'International Day of Yoga',
+      hi: 'अंतर्राष्ट्रीय योग दिवस',
+      gu: 'આંતરરાષ્ટ્રીય યોગ દિવસ',
+    },
+    shortDescription: {
+      en: 'Established by the UN General Assembly in 2014, celebrated annually on the summer solstice (June 21) to raise worldwide awareness of the physical and mental health benefits of practicing yoga.',
+      hi: 'योग के शारीरिक और मानसिक लाभों के प्रति वैश्विक जागरूकता फैलाने के लिए 21 जून (ग्रीष्म संक्रांति) को मनाया जाने वाला अंतर्राष्ट्रीय दिवस।',
+      gu: 'યોગના શારીરિક અને માનસિક સ્વાસ્થ્ય લાભો પ્રત્યે જાગૃતિ ફેલાવવા સંયુક્ત રાષ્ટ્ર દ્વારા 21 જૂને ઉજવાતો આંતરરાષ્ટ્રીય દિવસ.',
+    },
+  },
 };
 
 export function getLocalizedObservance(id: string, locale: Locale = 'en') {
