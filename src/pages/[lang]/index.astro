@@ -7,7 +7,7 @@ import ObservanceCard from '../../components/ObservanceCard.astro';
 import { CalendarRegistry } from '../../engines/calendar/registry';
 import { ObservanceEngine } from '../../engines/observance/engine';
 import { useTranslations, formatGregorianDate, getLocalizedPath } from '../../i18n/utils';
-import { getLocalizedCalendarInfo, formatLocalizedCalendarDate } from '../../i18n/calendarTranslations';
+import { getLocalizedCalendarInfo, formatLocalizedCalendarDate, toIndicDigits } from '../../i18n/calendarTranslations';
 import { getLocalizedObservance } from '../../i18n/observanceTranslations';
 import { SUPPORTED_YEARS } from '../../config/years';
 import type { Locale } from '../../i18n/types';
@@ -113,8 +113,9 @@ const pageDesc = lang === 'hi'
               id="date-lookup-display"
               class="search-input"
               inputmode="numeric"
-              placeholder={t.hero.datePlaceholder}
-              aria-label="Explore date in DD/MM/YYYY format"
+              placeholder={`DD/MM/YYYY (${toIndicDigits(minYear, lang)}–${toIndicDigits(maxYear, lang)})`}
+              aria-label={lang === 'hi' ? `DD/MM/YYYY प्रारूप में तिथि दर्ज करें (${toIndicDigits(minYear, lang)}–${toIndicDigits(maxYear, lang)})` : `DD/MM/YYYY ફોર્મેટમાં તારીખ દાખલ કરો (${toIndicDigits(minYear, lang)}–${toIndicDigits(maxYear, lang)})`}
+              title={lang === 'hi' ? `01/01/${minYear} और 31/12/${maxYear} के बीच DD/MM/YYYY प्रारूप में मान्य तिथि दर्ज करें` : `01/01/${minYear} અને 31/12/${maxYear} વચ્ચે DD/MM/YYYY ફોર્મેટમાં માન્ય તારીખ દાખલ કરો`}
               maxlength="10"
               autocomplete="off"
               value={`${String(defaultDate.day).padStart(2, '0')}/${String(defaultDate.month).padStart(2, '0')}/${defaultDate.year}`}
@@ -276,6 +277,17 @@ const pageDesc = lang === 'hi'
 
     nativePicker.addEventListener('change', () => {
       if (nativePicker.value) {
+        const iso = nativePicker.value;
+        const [yStr] = iso.split('-');
+        const y = parseInt(yStr, 10);
+        if (y < minYear || y > maxYear) {
+          alert(pageLang === 'gu'
+            ? `કૃપા કરીને 01/01/${minYear} અને 31/12/${maxYear} વચ્ચેની તારીખ પસંદ કરો.`
+            : `कृपया 01/01/${minYear} और 31/12/${maxYear} के बीच की तिथि चुनें।`);
+          nativePicker.value = todayIso;
+          displayInput.value = todayDisplay;
+          return;
+        }
         displayInput.value = isoToDisplay(nativePicker.value);
       }
     });
@@ -287,9 +299,26 @@ const pageDesc = lang === 'hi'
       }
     });
 
+    displayInput.addEventListener('change', () => {
+      const val = displayInput.value.trim();
+      if (!val) return;
+      const iso = parseDisplayToIso(val);
+      if (iso) {
+        nativePicker.value = iso;
+      } else {
+        alert(pageLang === 'gu'
+          ? `કૃપા કરીને 01/01/${minYear} અને 31/12/${maxYear} વચ્ચે DD/MM/YYYY ફોર્મેટમાં માન્ય તારીખ દાખલ કરો.`
+          : `कृपया 01/01/${minYear} और 31/12/${maxYear} के बीच DD/MM/YYYY प्रारूप में मान्य तिथि दर्ज करें.`);
+        displayInput.value = todayDisplay;
+        nativePicker.value = todayIso;
+      }
+    });
+
     if (trigger) {
       trigger.addEventListener('click', () => {
         try {
+          const currentIso = parseDisplayToIso(displayInput.value) || todayIso;
+          nativePicker.value = currentIso;
           if (typeof nativePicker.showPicker === 'function') {
             nativePicker.showPicker();
           } else {

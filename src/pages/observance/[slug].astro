@@ -35,9 +35,36 @@ const adapter = CalendarRegistry.getAdapter(observance.calendar);
 const adapterName = adapter ? adapter.name : observance.calendar;
 const hasValidStory = Boolean(observance.storyRef && mockStories[observance.storyRef]);
 
-const occurrences = ObservanceEngine.getDatesForObservance(observance.id, SUPPORTED_YEARS);
+const occurrencesMap = ObservanceEngine.getDatesForObservance(observance.id, SUPPORTED_YEARS);
 const startYear = SUPPORTED_YEARS[0];
 const endYear = SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1];
+
+// Build ordered occurrences per supported year
+const yearOccurrences = SUPPORTED_YEARS.map(year => {
+  const dates = occurrencesMap[year] || [];
+  return {
+    year,
+    dates,
+    hasDates: dates.length > 0
+  };
+});
+
+const totalOccurrences = yearOccurrences.reduce((acc, y) => acc + y.dates.length, 0);
+
+// Current build year occurrence
+const currentYearDates = occurrencesMap[BUILD_YEAR] || [];
+const currentYearOccurrence = currentYearDates[0] || null;
+const currentYearFormattedDate = currentYearOccurrence
+  ? new Intl.DateTimeFormat('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    }).format(new Date(currentYearOccurrence.year, currentYearOccurrence.month - 1, currentYearOccurrence.day))
+  : null;
+const currentYearIso = currentYearOccurrence
+  ? `${currentYearOccurrence.year}-${String(currentYearOccurrence.month).padStart(2, '0')}-${String(currentYearOccurrence.day).padStart(2, '0')}`
+  : null;
 ---
 
 <Layout title={observance.name} description={observance.shortDescription}>
@@ -62,6 +89,27 @@ const endYear = SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1];
       <div class="detail-grid">
         <!-- Main Info -->
         <div class="info-column">
+          <!-- Current Year Occurrence Card -->
+          <section class="section-box current-year-box">
+            <div class="current-year-header">
+              <span class="current-year-pill">{BUILD_YEAR} Occurrence</span>
+              <span class="material-symbols-outlined current-year-icon">event_available</span>
+            </div>
+            {currentYearFormattedDate && currentYearIso ? (
+              <div class="current-year-content">
+                <div class="current-year-date">{currentYearFormattedDate}</div>
+                <a href={`/date/${currentYearIso}`} class="current-year-action-btn" title={`Explore calendar conversions for ${currentYearFormattedDate}`}>
+                  <span>Explore Date Conversions</span>
+                  <span class="material-symbols-outlined icon">arrow_forward</span>
+                </a>
+              </div>
+            ) : (
+              <p class="summary-text text-muted">
+                Date not currently calculated for {BUILD_YEAR}.
+              </p>
+            )}
+          </section>
+
           <section class="section-box">
             <h2 class="section-title">About the Observance</h2>
             <p class="summary-text">{observance.shortDescription}</p>
@@ -73,7 +121,7 @@ const endYear = SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1];
             <p class="summary-text occurrences-intro">
               Gregorian calendar dates for {observance.name} across recent and upcoming years:
             </p>
-            {occurrences.length > 0 ? (
+            {totalOccurrences > 0 ? (
               <div class="occurrences-table-wrapper">
                 <table class="occurrences-table">
                   <thead>
@@ -84,38 +132,56 @@ const endYear = SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1];
                     </tr>
                   </thead>
                   <tbody>
-                    {occurrences.map(occ => {
-                      const dateKey = `${occ.year}-${String(occ.month).padStart(2, '0')}-${String(occ.day).padStart(2, '0')}`;
-                      const jsDate = new Date(occ.year, occ.month - 1, occ.day);
-                      const formattedDate = new Intl.DateTimeFormat('en-US', {
-                        weekday: 'long',
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                      }).format(jsDate);
-                      const isCurrentYear = occ.year === BUILD_YEAR;
-                      return (
-                        <tr class={isCurrentYear ? 'current-year-row' : ''}>
-                          <td class="year-cell">
-                            <span class={`year-badge ${isCurrentYear ? 'current' : ''}`}>{occ.year}</span>
-                          </td>
-                          <td class="date-cell">
-                            <span class="formatted-date">{formattedDate}</span>
-                          </td>
-                          <td class="action-cell">
-                            <a href={`/date/${dateKey}`} class="occurrence-link" title={`View calendar conversions for ${dateKey}`}>
-                              <span>View Date</span>
-                              <span class="material-symbols-outlined icon">arrow_forward</span>
-                            </a>
-                          </td>
-                        </tr>
-                      );
+                    {yearOccurrences.map(item => {
+                      const isCurrentYear = item.year === BUILD_YEAR;
+                      if (item.hasDates) {
+                        return item.dates.map(occ => {
+                          const dateKey = `${occ.year}-${String(occ.month).padStart(2, '0')}-${String(occ.day).padStart(2, '0')}`;
+                          const jsDate = new Date(occ.year, occ.month - 1, occ.day);
+                          const formattedDate = new Intl.DateTimeFormat('en-US', {
+                            weekday: 'long',
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric',
+                          }).format(jsDate);
+                          return (
+                            <tr class={isCurrentYear ? 'current-year-row' : ''}>
+                              <td class="year-cell">
+                                <span class={`year-badge ${isCurrentYear ? 'current' : ''}`}>{occ.year}</span>
+                              </td>
+                              <td class="date-cell">
+                                <span class="formatted-date">{formattedDate}</span>
+                              </td>
+                              <td class="action-cell">
+                                <a href={`/date/${dateKey}`} class="occurrence-link" title={`View calendar conversions for ${dateKey}`}>
+                                  <span>View Date</span>
+                                  <span class="material-symbols-outlined icon">arrow_forward</span>
+                                </a>
+                              </td>
+                            </tr>
+                          );
+                        });
+                      } else {
+                        return (
+                          <tr class={isCurrentYear ? 'current-year-row' : ''}>
+                            <td class="year-cell">
+                              <span class={`year-badge ${isCurrentYear ? 'current' : ''}`}>{item.year}</span>
+                            </td>
+                            <td class="date-cell text-muted">
+                              <span>Date not calculated for {item.year}</span>
+                            </td>
+                            <td class="action-cell text-muted">
+                              <span>—</span>
+                            </td>
+                          </tr>
+                        );
+                      }
                     })}
                   </tbody>
                 </table>
               </div>
             ) : (
-              <p class="summary-text">No occurrence dates calculated for the current supported timeframe.</p>
+              <p class="summary-text">No occurrence dates calculated for the current supported timeframe ({startYear}–{endYear}).</p>
             )}
           </section>
 
@@ -251,6 +317,74 @@ const endYear = SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1];
     padding: var(--spacing-lg);
   }
 
+  .current-year-box {
+    background: linear-gradient(135deg, rgba(139, 74, 63, 0.08) 0%, rgba(139, 74, 63, 0.02) 100%);
+    border: 2px solid var(--color-primary);
+  }
+
+  .current-year-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .current-year-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .current-year-icon {
+    color: var(--color-primary);
+    font-size: 1.5rem !important;
+  }
+
+  .current-year-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .current-year-date {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    line-height: 1.3;
+  }
+
+  .current-year-action-btn {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    padding: 8px 16px;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--transition-fast);
+  }
+
+  .current-year-action-btn:hover {
+    background-color: var(--color-primary-dark, #703b32);
+    color: #ffffff;
+  }
+
+  .text-muted {
+    color: var(--color-on-surface-variant);
+    font-style: italic;
+  }
+
   .section-title {
     font-family: var(--font-serif);
     font-size: 1.25rem;
@@ -337,6 +471,10 @@ const endYear = SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1];
   }
 
   .occurrence-link:hover {
+    text-decoration: none;
+  }
+
+  .occurrence-link:hover span:not(.icon) {
     text-decoration: underline;
   }
 

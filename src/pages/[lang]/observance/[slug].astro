@@ -46,9 +46,46 @@ const noteText = lang === 'hi'
   ? 'पर्वों की गणना खगोलीय चंद्र-सूर्य चक्रों और क्षेत्रीय परंपराओं पर आधारित होती है। सौर ग्रेगोरियन कैलेंडर पर इनकी तिथियां प्रतिवर्ष बदलती हैं।'
   : 'પર્વોની ગણતરી ખગોળીય ચંદ્ર-સૂર્ય ચક્રો અને પરંપરાઓ પર આધારિત હોય છે. સૌર ગ્રેગોરિયન કેલેન્ડર પર આ તિથિઓ દર વર્ષે બદલાય છે.';
 
-const occurrences = ObservanceEngine.getDatesForObservance(rawObservance.id, SUPPORTED_YEARS);
+const occurrencesMap = ObservanceEngine.getDatesForObservance(rawObservance.id, SUPPORTED_YEARS);
 const startYearIndic = toIndicDigits(SUPPORTED_YEARS[0], lang);
 const endYearIndic = toIndicDigits(SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1], lang);
+const currentYearIndic = toIndicDigits(BUILD_YEAR, lang);
+
+const yearOccurrences = SUPPORTED_YEARS.map(year => {
+  const dates = occurrencesMap[year] || [];
+  return {
+    year,
+    yearIndic: toIndicDigits(year, lang),
+    dates,
+    hasDates: dates.length > 0
+  };
+});
+
+const totalOccurrences = yearOccurrences.reduce((acc, y) => acc + y.dates.length, 0);
+
+// Current build year occurrence
+const currentYearDates = occurrencesMap[BUILD_YEAR] || [];
+const currentYearOccurrence = currentYearDates[0] || null;
+const currentYearFormattedDate = currentYearOccurrence
+  ? formatGregorianDate(currentYearOccurrence, lang)
+  : null;
+const currentYearIso = currentYearOccurrence
+  ? `${currentYearOccurrence.year}-${String(currentYearOccurrence.month).padStart(2, '0')}-${String(currentYearOccurrence.day).padStart(2, '0')}`
+  : null;
+
+const currentYearBadgeLabel = lang === 'hi'
+  ? `${currentYearIndic} में यह पर्व`
+  : `${currentYearIndic} માં આ તહેવાર`;
+const exploreAlignmentLabel = lang === 'hi'
+  ? 'दैनिक संरेखण और कैलेंडर देखें'
+  : 'દૈનિક સંરેખણ અને કેલેન્ડર જુઓ';
+const notCalculatedCurrentYearMsg = lang === 'hi'
+  ? `${currentYearIndic} के लिए तिथि गणना उपलब्ध नहीं है।`
+  : `${currentYearIndic} માટે તારીખ ગણતરી ઉપલબ્ધ નથી.`;
+const notCalculatedYearMsg = (yIndic: string) => lang === 'hi'
+  ? `${yIndic} के लिए गणना उपलब्ध नहीं`
+  : `${yIndic} માટે ગણતરી ઉપલબ્ધ નથી`;
+
 const multiYearHeading = lang === 'hi'
   ? `आगामी एवं विगत तिथियां (${startYearIndic}–${endYearIndic})`
   : `આગામી અને પાછલી તારીખો (${startYearIndic}–${endYearIndic})`;
@@ -60,8 +97,8 @@ const colDate = lang === 'hi' ? 'ग्रेगोरियन तिथि' : 
 const colAction = lang === 'hi' ? 'दैनिक संरेखण' : 'દૈનિક સંરેખણ';
 const viewDateLabel = lang === 'hi' ? 'तिथि देखें' : 'તારીખ જુઓ';
 const noOccurrencesMsg = lang === 'hi'
-  ? 'वर्तमान समय-सीमा के लिए कोई तिथि उपलब्ध नहीं है।'
-  : 'હાલની સમયમર્યાદા માટે કોઈ તારીખ ઉપલબ્ધ નથી.';
+  ? `वर्तमान समय-सीमा (${startYearIndic}–${endYearIndic}) के लिए कोई तिथि उपलब्ध नहीं है।`
+  : `હાલની સમયમર્યાદા (${startYearIndic}–${endYearIndic}) માટે કોઈ તારીખ ઉપલબ્ધ નથી.`;
 const alsoKnownAsLabel = lang === 'hi' ? 'अन्य नाम (Aliases)' : 'અન્ય નામો (Aliases)';
 const traditionsLabel = lang === 'hi' ? 'परंपराएं' : 'પરંપરાઓ';
 const communitiesLabel = lang === 'hi' ? 'समुदाय' : 'સમુદાય';
@@ -93,6 +130,27 @@ const communitiesLabel = lang === 'hi' ? 'समुदाय' : 'સમુદા
       <div class="detail-grid">
         <!-- Main Info -->
         <div class="info-column">
+          <!-- Current Year Occurrence Card -->
+          <section class="section-box current-year-box">
+            <div class="current-year-header">
+              <span class="current-year-pill">{currentYearBadgeLabel}</span>
+              <span class="material-symbols-outlined current-year-icon">event_available</span>
+            </div>
+            {currentYearFormattedDate && currentYearIso ? (
+              <div class="current-year-content">
+                <div class="current-year-date">{currentYearFormattedDate}</div>
+                <a href={`/${lang}/date/${currentYearIso}`} class="current-year-action-btn" title={`/${lang}/date/${currentYearIso}`}>
+                  <span>{exploreAlignmentLabel}</span>
+                  <span class="material-symbols-outlined icon">arrow_forward</span>
+                </a>
+              </div>
+            ) : (
+              <p class="summary-text text-muted">
+                {notCalculatedCurrentYearMsg}
+              </p>
+            )}
+          </section>
+
           <section class="section-box">
             <h2 class="section-title">{aboutTitle}</h2>
             <p class="summary-text">{obsDesc}</p>
@@ -102,7 +160,7 @@ const communitiesLabel = lang === 'hi' ? 'समुदाय' : 'સમુદા
           <section class="section-box">
             <h2 class="section-title">{multiYearHeading}</h2>
             <p class="summary-text occurrences-intro">{occurrencesIntro}</p>
-            {occurrences.length > 0 ? (
+            {totalOccurrences > 0 ? (
               <div class="occurrences-table-wrapper">
                 <table class="occurrences-table">
                   <thead>
@@ -113,26 +171,44 @@ const communitiesLabel = lang === 'hi' ? 'समुदाय' : 'સમુદા
                     </tr>
                   </thead>
                   <tbody>
-                    {occurrences.map(occ => {
-                      const dateKey = `${occ.year}-${String(occ.month).padStart(2, '0')}-${String(occ.day).padStart(2, '0')}`;
-                      const formattedDate = formatGregorianDate(occ, lang);
-                      const isCurrentYear = occ.year === BUILD_YEAR;
-                      return (
-                        <tr class={isCurrentYear ? 'current-year-row' : ''}>
-                          <td class="year-cell">
-                            <span class={`year-badge ${isCurrentYear ? 'current' : ''}`}>{toIndicDigits(occ.year, lang)}</span>
-                          </td>
-                          <td class="date-cell">
-                            <span class="formatted-date">{formattedDate}</span>
-                          </td>
-                          <td class="action-cell">
-                            <a href={`/${lang}/date/${dateKey}`} class="occurrence-link" title={`/${lang}/date/${dateKey}`}>
-                              <span>{viewDateLabel}</span>
-                              <span class="material-symbols-outlined icon">arrow_forward</span>
-                            </a>
-                          </td>
-                        </tr>
-                      );
+                    {yearOccurrences.map(item => {
+                      const isCurrentYear = item.year === BUILD_YEAR;
+                      if (item.hasDates) {
+                        return item.dates.map(occ => {
+                          const dateKey = `${occ.year}-${String(occ.month).padStart(2, '0')}-${String(occ.day).padStart(2, '0')}`;
+                          const formattedDate = formatGregorianDate(occ, lang);
+                          return (
+                            <tr class={isCurrentYear ? 'current-year-row' : ''}>
+                              <td class="year-cell">
+                                <span class={`year-badge ${isCurrentYear ? 'current' : ''}`}>{toIndicDigits(occ.year, lang)}</span>
+                              </td>
+                              <td class="date-cell">
+                                <span class="formatted-date">{formattedDate}</span>
+                              </td>
+                              <td class="action-cell">
+                                <a href={`/${lang}/date/${dateKey}`} class="occurrence-link" title={`/${lang}/date/${dateKey}`}>
+                                  <span>{viewDateLabel}</span>
+                                  <span class="material-symbols-outlined icon">arrow_forward</span>
+                                </a>
+                              </td>
+                            </tr>
+                          );
+                        });
+                      } else {
+                        return (
+                          <tr class={isCurrentYear ? 'current-year-row' : ''}>
+                            <td class="year-cell">
+                              <span class={`year-badge ${isCurrentYear ? 'current' : ''}`}>{item.yearIndic}</span>
+                            </td>
+                            <td class="date-cell text-muted">
+                              <span>{notCalculatedYearMsg(item.yearIndic)}</span>
+                            </td>
+                            <td class="action-cell text-muted">
+                              <span>—</span>
+                            </td>
+                          </tr>
+                        );
+                      }
                     })}
                   </tbody>
                 </table>
@@ -272,6 +348,74 @@ const communitiesLabel = lang === 'hi' ? 'समुदाय' : 'સમુદા
     padding: var(--spacing-lg);
   }
 
+  .current-year-box {
+    background: linear-gradient(135deg, rgba(139, 74, 63, 0.08) 0%, rgba(139, 74, 63, 0.02) 100%);
+    border: 2px solid var(--color-primary);
+  }
+
+  .current-year-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .current-year-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .current-year-icon {
+    color: var(--color-primary);
+    font-size: 1.5rem !important;
+  }
+
+  .current-year-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .current-year-date {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    line-height: 1.3;
+  }
+
+  .current-year-action-btn {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    padding: 8px 16px;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--transition-fast);
+  }
+
+  .current-year-action-btn:hover {
+    background-color: var(--color-primary-dark, #703b32);
+    color: #ffffff;
+  }
+
+  .text-muted {
+    color: var(--color-on-surface-variant);
+    font-style: italic;
+  }
+
   .section-title {
     font-family: var(--font-serif);
     font-size: 1.25rem;
@@ -358,6 +502,10 @@ const communitiesLabel = lang === 'hi' ? 'समुदाय' : 'સમુદા
   }
 
   .occurrence-link:hover {
+    text-decoration: none;
+  }
+
+  .occurrence-link:hover span:not(.icon) {
     text-decoration: underline;
   }
 

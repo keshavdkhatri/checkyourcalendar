@@ -325,6 +325,17 @@ describe('Observance Engine Verification', () => {
         expect(result[y].length).toBeGreaterThanOrEqual(1);
         expect(result[y][0].year).toBe(y);
       }
+    }, 15000);
+
+    it('should resolve Raksha Bandhan across requested years (2025-2028)', () => {
+      const years = [2025, 2026, 2027, 2028];
+      const result = ObservanceEngine.getDatesForObservance('raksha-bandhan', years);
+
+      expect(Object.keys(result)).toEqual(['2025', '2026', '2027', '2028']);
+      expect(result[2025]).toEqual([{ year: 2025, month: 8, day: 9 }]);
+      expect(result[2026]).toEqual([{ year: 2026, month: 8, day: 28 }]);
+      expect(result[2027]).toEqual([{ year: 2027, month: 8, day: 17 }]);
+      expect(result[2028]).toEqual([{ year: 2028, month: 8, day: 5 }]);
     });
 
     it('should resolve calculated Kajari Teej and Nag Panchami for 2026', () => {

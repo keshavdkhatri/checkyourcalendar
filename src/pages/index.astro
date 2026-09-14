@@ -90,8 +90,9 @@ const observances = matchedObservances.map(obs => {
               id="date-lookup-display"
               class="search-input"
               inputmode="numeric"
-              placeholder="DD/MM/YYYY"
-              aria-label="Explore date in DD/MM/YYYY format"
+              placeholder={`DD/MM/YYYY (${minYear}–${maxYear})`}
+              aria-label={`Explore date in DD/MM/YYYY format between ${minYear} and ${maxYear}`}
+              title={`Enter date in DD/MM/YYYY format between 01/01/${minYear} and 31/12/${maxYear}`}
               maxlength="10"
               autocomplete="off"
               value={`${String(defaultDate.day).padStart(2, '0')}/${String(defaultDate.month).padStart(2, '0')}/${defaultDate.year}`}
@@ -263,11 +264,20 @@ const observances = matchedObservances.map(obs => {
     // 4. Synchronize native calendar picker to DD/MM/YYYY display
     nativePicker.addEventListener('change', () => {
       if (nativePicker.value) {
+        const iso = nativePicker.value;
+        const [yStr] = iso.split('-');
+        const y = parseInt(yStr, 10);
+        if (y < minYear || y > maxYear) {
+          alert(`Please select a date between 01/01/${minYear} and 31/12/${maxYear}.`);
+          nativePicker.value = todayIso;
+          displayInput.value = todayDisplay;
+          return;
+        }
         displayInput.value = isoToDisplay(nativePicker.value);
       }
     });
 
-    // 5. Synchronize display text input to native picker
+    // 5. Synchronize display text input to native picker and validate on change
     displayInput.addEventListener('input', () => {
       const iso = parseDisplayToIso(displayInput.value);
       if (iso) {
@@ -275,10 +285,25 @@ const observances = matchedObservances.map(obs => {
       }
     });
 
+    displayInput.addEventListener('change', () => {
+      const val = displayInput.value.trim();
+      if (!val) return;
+      const iso = parseDisplayToIso(val);
+      if (iso) {
+        nativePicker.value = iso;
+      } else {
+        alert(`Please enter a valid date in DD/MM/YYYY format between 01/01/${minYear} and 31/12/${maxYear}.`);
+        displayInput.value = todayDisplay;
+        nativePicker.value = todayIso;
+      }
+    });
+
     // 6. Calendar icon trigger opens native date picker popup
     if (trigger) {
       trigger.addEventListener('click', () => {
         try {
+          const currentIso = parseDisplayToIso(displayInput.value) || todayIso;
+          nativePicker.value = currentIso;
           if (typeof nativePicker.showPicker === 'function') {
             nativePicker.showPicker();
           } else {
