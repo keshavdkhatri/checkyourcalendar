@@ -6,7 +6,7 @@ import { getLocalizedPath, getCleanPath, getHreflangLinks, useTranslations, LOCA
 
 describe('i18n Observance Translations', () => {
   it('should have complete translations for every single observance in the engine dataset', () => {
-    expect(observanceRules.length).toBe(69);
+    expect(observanceRules.length).toBe(75);
     for (const rule of observanceRules) {
       const trans = localizedObservances[rule.id];
       expect(trans, `Missing translation entry for observance ID: ${rule.id}`).toBeDefined();

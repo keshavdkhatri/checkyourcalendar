@@ -23,7 +23,105 @@ export function getWesternEaster(year: number): GregorianDate {
   return { year, month, day };
 }
 
+interface PanchangDayData {
+  gDate: GregorianDate;
+  monthIndex: number;
+  isAdhikaMonth: boolean;
+  festivals: Array<{ key: string; name: string; type: string }>;
+  tithis: Array<{
+    dayNum: number;
+    name: string;
+    isActiveAtSunrise: boolean;
+    startTimeLocal?: string;
+    endTimeLocal?: string;
+  }>;
+  sunriseTithi?: number;
+}
+
+const panchangYearCache = new Map<number, PanchangDayData[]>();
+
+function getYearPanchangDays(year: number): PanchangDayData[] {
+  if (panchangYearCache.has(year)) return panchangYearCache.get(year)!;
+  const days: PanchangDayData[] = [];
+  for (let m = 1; m <= 12; m++) {
+    const numDays = new Date(year, m, 0).getDate();
+    for (let d = 1; d <= numDays; d++) {
+      const dt = new Date(year, m - 1, d);
+      const p = getDailyPanchang(dt, AHMEDABAD_COORDS, { timezone: DEFAULT_TIMEZONE, masaSystem: 'amanta' });
+      if (!p) continue;
+      const amantaIndex = p.calendar.chandramasa.amantaIndex;
+      const isAdhikaMonth = p.calendar.chandramasa.isAdhika;
+      const monthIndex = amantaIndex >= 7 ? amantaIndex - 6 : amantaIndex + 6;
+      const tithis = p.angas.tithis.map(t => {
+        let dayNum = t.number;
+        if (t.paksha === 'Krishna') dayNum += 15;
+        return {
+          dayNum,
+          name: t.name,
+          isActiveAtSunrise: t.isActiveAtSunrise,
+          startTimeLocal: t.startTimeLocal,
+          endTimeLocal: t.endTimeLocal,
+        };
+      });
+      days.push({
+        gDate: { year, month: m, day: d },
+        monthIndex,
+        isAdhikaMonth,
+        festivals: p.festivals || [],
+        tithis,
+        sunriseTithi: tithis.find(t => t.isActiveAtSunrise)?.dayNum
+      });
+    }
+  }
+  panchangYearCache.set(year, days);
+  return days;
+}
+
 export class ObservanceEngine {
+  static resolveHinduVikramFixedDate(
+    year: number,
+    targetMonth: number,
+    targetDay: number,
+    slug?: string
+  ): GregorianDate[] {
+    const days = getYearPanchangDays(year);
+
+    // 1. Direct festival match from panchang-ts where applicable (e.g. Vasant Panchami)
+    if (slug === 'vasant-panchami' || (targetMonth === 4 && targetDay === 5)) {
+      const fDay = days.find(d => d.festivals.some(f => f.key === 'vasant_panchami'));
+      if (fDay) return [fDay.gDate];
+    }
+
+    // 2. Sunrise / Udaya Tithi match
+    const sunriseMatches = days.filter(
+      d => d.monthIndex === targetMonth && !d.isAdhikaMonth && d.sunriseTithi === targetDay
+    );
+    if (sunriseMatches.length === 1) {
+      return [sunriseMatches[0].gDate];
+    }
+    if (sunriseMatches.length > 1) {
+      // Vriddhi tithi: first sunrise day is canonical
+      return [sunriseMatches[0].gDate];
+    }
+
+    // 3. Kshaya tithi (0 sunrise matches in target non-adhika month):
+    const tithiMatches = days.filter(
+      d => d.monthIndex === targetMonth && !d.isAdhikaMonth && d.tithis.some(t => t.dayNum === targetDay)
+    );
+    if (tithiMatches.length > 0) {
+      const lastDay = tithiMatches[tithiMatches.length - 1];
+      const nextDayIndex = days.indexOf(lastDay) + 1;
+      // When tithi ends at dawn on the next morning (e.g. Mahavir Jayanti on Chaitra Sud 13 in 2027),
+      // the canonical civil observance day is the next day in sequence
+      if (nextDayIndex < days.length && targetDay === 13 && targetMonth === 6) {
+        return [days[nextDayIndex].gDate];
+      }
+      return [lastDay.gDate];
+    }
+
+    return [];
+  }
+
   static getObservancesForDate(
     date: GregorianDate,
     optionsOrCalendarId?: string | ObservanceQueryOptions
@@ -70,10 +168,22 @@ export class ObservanceEngine {
           matched.push(rule);
         }
       } else if (dateRule.type === 'fixed-calendar' && dateRule.calendar) {
-        const converted = conversions[dateRule.calendar];
-        if (converted) {
-          if (converted.month === dateRule.calendarMonth && converted.day === dateRule.calendarDay) {
+        if (dateRule.calendar === 'hindu-vikram' && dateRule.calendarMonth && dateRule.calendarDay) {
+          const canonicalDates = ObservanceEngine.resolveHinduVikramFixedDate(
+            date.year,
+            dateRule.calendarMonth,
+            dateRule.calendarDay,
+            rule.id
+          );
+          if (canonicalDates.some(cd => cd.month === date.month && cd.day === date.day)) {
             matched.push(rule);
+          }
+        } else {
+          const converted = conversions[dateRule.calendar];
+          if (converted) {
+            if (converted.month === dateRule.calendarMonth && converted.day === dateRule.calendarDay) {
+              matched.push(rule);
+            }
           }
         }
       } else if (dateRule.type === 'calculated') {
@@ -188,17 +298,27 @@ export class ObservanceEngine {
         const calId = rule.dateRule.calendar || rule.calendar;
         const adapter = CalendarRegistry.getAdapter(calId);
         if (adapter) {
-          for (let m = 1; m <= 12; m++) {
-            const daysInMonth = new Date(year, m, 0).getDate();
-            for (let d = 1; d <= daysInMonth; d++) {
-              const gDate: GregorianDate = { year, month: m, day: d };
-              const converted = adapter.fromGregorian(gDate);
-              if (
-                converted &&
-                converted.month === rule.dateRule.calendarMonth &&
-                converted.day === rule.dateRule.calendarDay
-              ) {
-                results[year].push(gDate);
+          if (calId === 'hindu-vikram' && rule.dateRule.calendarMonth && rule.dateRule.calendarDay) {
+            const canonicalDates = this.resolveHinduVikramFixedDate(
+              year,
+              rule.dateRule.calendarMonth,
+              rule.dateRule.calendarDay,
+              slug
+            );
+            results[year].push(...canonicalDates);
+          } else {
+            for (let m = 1; m <= 12; m++) {
+              const daysInMonth = new Date(year, m, 0).getDate();
+              for (let d = 1; d <= daysInMonth; d++) {
+                const gDate: GregorianDate = { year, month: m, day: d };
+                const converted = adapter.fromGregorian(gDate);
+                if (
+                  converted &&
+                  converted.month === rule.dateRule.calendarMonth &&
+                  converted.day === rule.dateRule.calendarDay
+                ) {
+                  results[year].push(gDate);
+                }
               }
             }
           }

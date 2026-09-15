@@ -1938,6 +1938,194 @@ export const observanceRules: Observance[] = [
     relatedObservances: [],
     shortDescription: 'Established by the UN General Assembly in 2014, celebrated annually on the summer solstice (June 21) to raise worldwide awareness of the physical and mental health benefits of practicing yoga.',
     tags: ['un', 'yoga', 'health', 'wellness', 'international-day']
+  },
+  {
+    id: 'teachers-day-india',
+    name: "Teachers' Day (India)",
+    aliases: ["teachers day india", "dr sarvepalli radhakrishnan birthday", "shikshak divas", "ભારતમાં શિક્ષક દિન", "शिक्षक दिवस (भारत)"],
+    type: ObservanceType.COMMEMORATION,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'fixed-gregorian',
+      month: 9,
+      day: 5
+    },
+    regions: ['India'],
+    traditions: ['Indian National Observance', 'Educational Commemoration'],
+    communities: ['All Indian', 'Students and Educators'],
+    isPublicHoliday: false,
+    countries: ['IN'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Ministry of Education, Government of India (Commemoration of Dr. Sarvepalli Radhakrishnan Birth Anniversary since 1962)',
+        type: 'government',
+        url: 'https://www.education.gov.in'
+      }
+    ],
+    relatedObservances: ['world-teachers-day', 'childrens-day-india'],
+    shortDescription: "Celebrated annually across India on September 5 in honor of the birth anniversary of Dr. Sarvepalli Radhakrishnan, philosopher, scholar, and India's second President, recognizing the dedication of educators.",
+    tags: ['teachers-day', 'education', 'india', 'sarvepalli-radhakrishnan', 'commemoration']
+  },
+  {
+    id: 'childrens-day-india',
+    name: "Children's Day (India)",
+    aliases: ["bal diwas", "childrens day india", "jawaharlal nehru birthday", "chacha nehru birthday", "બાળ દિન (ભારત)", "बाल दिवस"],
+    type: ObservanceType.COMMEMORATION,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'fixed-gregorian',
+      month: 11,
+      day: 14
+    },
+    regions: ['India'],
+    traditions: ['Indian National Observance', 'Commemoration'],
+    communities: ['All Indian', 'Children and Families'],
+    isPublicHoliday: false,
+    countries: ['IN'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Parliament of India / Ministry of Women and Child Development (Commemoration of Pandit Jawaharlal Nehru Birth Anniversary since 1964)',
+        type: 'government',
+        url: 'https://wcd.nic.in'
+      }
+    ],
+    relatedObservances: ['world-childrens-day', 'teachers-day-india'],
+    shortDescription: "Celebrated across India on November 14 to commemorate the birth anniversary of India's first Prime Minister, Pandit Jawaharlal Nehru (lovingly called Chacha Nehru), advocating for children's rights and education.",
+    tags: ['childrens-day', 'bal-diwas', 'india', 'jawaharlal-nehru', 'commemoration']
+  },
+  {
+    id: 'mahavir-jayanti',
+    name: 'Mahavir Jayanti',
+    aliases: ["mahavir janma kalyanak", "mahaveer jayanti", "mahavir swami janma kalyanak", "મહાવીર જયંતી", "महावीर जयंती", "महावीर जन्म कल्याणक"],
+    type: ObservanceType.HOLY_DAY,
+    calendar: 'hindu-vikram',
+    dateRule: {
+      type: 'fixed-calendar',
+      calendar: 'hindu-vikram',
+      calendarMonth: 6, // Chaitra
+      calendarDay: 13   // Sud 13
+    },
+    regions: ['India', 'Global'],
+    traditions: ['Jain (Digambara & Svetambara)'],
+    communities: ['Jain', 'All Indian'],
+    isPublicHoliday: true,
+    countries: ['IN'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Jain Agamas - Acharanga Sutra & Kalpa Sutra (Mahavira Janma Kalyanak)',
+        type: 'religious-authority'
+      },
+      {
+        name: 'Government of India Gazetted Holiday Schedule (Mahavir Jayanti)',
+        type: 'government',
+        url: 'https://persmin.gov.in'
+      }
+    ],
+    relatedObservances: ['samvatsari', 'diwali'],
+    shortDescription: 'The most important sacred festival in Jainism celebrating the birth anniversary (Janma Kalyanak) of Bhagwan Mahavira, the 24th Tirthankara, observed on Chaitra Shukla Trayodashi with temple rituals, processions (rath yatra), and acts of charity.',
+    tags: ['jain', 'mahavir-jayanti', 'tirthankara', 'ahimsa', 'chaitra', 'holiday']
+  },
+  {
+    id: 'buddha-purnima',
+    name: 'Buddha Purnima (Vesak)',
+    aliases: ["buddha jayanti", "vesak", "buddha purnima", "wausak", "બુદ્ધ પૂર્ણિમા", "बुद्ध पूर्णिमा", "बुद्ध जयंती"],
+    type: ObservanceType.HOLY_DAY,
+    calendar: 'hindu-vikram',
+    dateRule: {
+      type: 'fixed-calendar',
+      calendar: 'hindu-vikram',
+      calendarMonth: 7, // Vaisakh
+      calendarDay: 15   // Sud 15 (Purnima)
+    },
+    regions: ['India', 'South Asia', 'Southeast Asia', 'Global'],
+    traditions: ['Buddhism (Theravada, Mahayana, Vajrayana)', 'Indian Heritage'],
+    communities: ['Buddhist', 'All Indian', 'Global'],
+    isPublicHoliday: true,
+    countries: ['IN'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Tipitaka / Pali Canon (Birth, Enlightenment, and Parinirvana of Gautama Buddha)',
+        type: 'religious-authority'
+      },
+      {
+        name: 'United Nations General Assembly Resolution 54/115 (International Recognition of the Day of Vesak)',
+        type: 'government',
+        url: 'https://www.un.org/en/observances/vesak-day'
+      }
+    ],
+    relatedObservances: ['guru-purnima'],
+    shortDescription: 'The sacred Buddhist festival celebrating the birth, enlightenment (Bodhi), and passing into Parinirvana of Gautama Buddha, celebrated on the full moon of Vaisakha with prayers, meditation, and acts of compassion.',
+    tags: ['buddha-purnima', 'vesak', 'buddhist', 'purnima', 'vaisakh', 'holiday']
+  },
+  {
+    id: 'guru-nanak-jayanti',
+    name: 'Guru Nanak Jayanti (Gurpurab)',
+    aliases: ["gurpurab", "guru nanak prakash purab", "guru nanak dev ji birthday", "ગુરુ નાનક જયંતી", "गुरु नानक जयंती", "गुरुपर्व"],
+    type: ObservanceType.HOLY_DAY,
+    calendar: 'hindu-vikram',
+    dateRule: {
+      type: 'fixed-calendar',
+      calendar: 'hindu-vikram',
+      calendarMonth: 1, // Kartak
+      calendarDay: 15   // Sud 15 (Purnima)
+    },
+    regions: ['India', 'Punjab', 'Global'],
+    traditions: ['Sikhism', 'Indian Heritage'],
+    communities: ['Sikh', 'All Indian', 'Global'],
+    isPublicHoliday: true,
+    countries: ['IN'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Guru Granth Sahib & Janamsakhis (Prakash Purab of Guru Nanak Dev Ji)',
+        type: 'religious-authority'
+      },
+      {
+        name: 'Government of India Gazetted Holiday Schedule (Guru Nanak Jayanti)',
+        type: 'government',
+        url: 'https://persmin.gov.in'
+      }
+    ],
+    relatedObservances: ['diwali', 'bestu-varas'],
+    shortDescription: 'The auspicious Prakash Purab commemorating the birth of Guru Nanak Dev Ji, the first Sikh Guru and founder of Sikhism, celebrated on Kartik Purnima with Akhand Path, Prabhat Pheris, Nagar Kirtan, and community langar.',
+    tags: ['sikh', 'gurpurab', 'guru-nanak', 'kartak', 'purnima', 'holiday']
+  },
+  {
+    id: 'vasant-panchami',
+    name: 'Vasant Panchami (Saraswati Puja)',
+    aliases: ["basant panchami", "saraswati puja", "shri panchami", "વસંત પંચમી", "સરસ્વતી પૂજા", "वसंत पंचमी", "सरस्वती पूजा"],
+    type: ObservanceType.FESTIVAL,
+    calendar: 'hindu-vikram',
+    dateRule: {
+      type: 'fixed-calendar',
+      calendar: 'hindu-vikram',
+      calendarMonth: 4, // Maha
+      calendarDay: 5    // Sud 5
+    },
+    regions: ['India', 'Gujarat', 'Bengal', 'Global'],
+    traditions: ['Hindu'],
+    communities: ['All Hindu', 'Students and Artists'],
+    isPublicHoliday: false,
+    countries: ['IN'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Matsya Purana & Saraswati Rahasya Upanishad (Saraswati Puja Vidhi on Magha Shukla Panchami)',
+        type: 'religious-authority'
+      },
+      {
+        name: 'Government of India Restricted Holiday Schedule (Vasant Panchami)',
+        type: 'government',
+        url: 'https://persmin.gov.in'
+      }
+    ],
+    relatedObservances: ['holi', 'navaratri'],
+    shortDescription: 'The festival marking the preparation for spring and honoring Goddess Saraswati, the deity of wisdom, learning, music, and arts, observed on Magha Shukla Panchami with yellow attire, books worship, and festive offerings.',
+    tags: ['vasant-panchami', 'saraswati-puja', 'spring', 'maha', 'wisdom', 'festival']
   }
 ];
 

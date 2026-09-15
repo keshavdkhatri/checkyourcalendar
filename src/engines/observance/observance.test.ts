@@ -382,9 +382,9 @@ describe('Observance Engine Verification', () => {
       expect(result).toEqual({});
     });
 
-    it('should have populated aliases on all 69 observances', () => {
+    it('should have populated aliases on all 75 observances', () => {
       const all = ObservanceEngine.getAllObservances();
-      expect(all.length).toBe(69);
+      expect(all.length).toBe(75);
       for (const obs of all) {
         expect(obs.aliases).toBeDefined();
         expect(Array.isArray(obs.aliases)).toBe(true);
@@ -412,8 +412,8 @@ describe('Observance Engine Verification', () => {
         const allSlugs = all.map(o => o.id);
         const uniqueSlugs = new Set(allSlugs);
 
-        expect(all.length).toBe(69);
-        expect(uniqueSlugs.size).toBe(69);
+        expect(all.length).toBe(75);
+        expect(uniqueSlugs.size).toBe(75);
 
         for (const slug of batch1Slugs) {
           const found = ObservanceEngine.getObservanceById(slug);
@@ -473,6 +473,120 @@ describe('Observance Engine Verification', () => {
         expect(ObservanceEngine.getObservanceById('coptic-christmas')).toBeDefined();
         expect(ObservanceEngine.getObservanceById('enkutatash')).toBeDefined();
         expect(ObservanceEngine.getObservanceById('genna')).toBeDefined();
+      });
+    });
+
+    describe('Phase B Batch 2 Observance Verification', () => {
+      const batch2Slugs = [
+        'teachers-day-india',
+        'childrens-day-india',
+        'mahavir-jayanti',
+        'buddha-purnima',
+        'guru-nanak-jayanti',
+        'vasant-panchami'
+      ];
+
+      it('should ensure all 6 Batch 2 observances exist with unique slugs', () => {
+        const all = ObservanceEngine.getAllObservances();
+        const allSlugs = all.map(o => o.id);
+        const uniqueSlugs = new Set(allSlugs);
+
+        expect(all.length).toBe(75);
+        expect(uniqueSlugs.size).toBe(75);
+
+        for (const slug of batch2Slugs) {
+          const found = ObservanceEngine.getObservanceById(slug);
+          expect(found, `Missing observance: ${slug}`).toBeDefined();
+          expect(found?.id).toBe(slug);
+        }
+      });
+
+      it('should resolve fixed Gregorian Indian observances correctly across 2025-2028', () => {
+        const years = [2025, 2026, 2027, 2028];
+
+        // Teachers' Day India: Sept 5
+        const tdRes = ObservanceEngine.getDatesForObservance('teachers-day-india', years);
+        for (const y of years) {
+          expect(tdRes[y]).toEqual([{ year: y, month: 9, day: 5 }]);
+        }
+
+        // Children's Day India: Nov 14
+        const cdRes = ObservanceEngine.getDatesForObservance('childrens-day-india', years);
+        for (const y of years) {
+          expect(cdRes[y]).toEqual([{ year: y, month: 11, day: 14 }]);
+        }
+      });
+
+      it('should resolve Hindu / Jain / Buddhist / Sikh lunisolar observances accurately across 2025-2028', () => {
+        const years = [2025, 2026, 2027, 2028];
+
+        // Mahavir Jayanti (Chaitra Sud 13) - Exactly 1 canonical date per year
+        const mjRes = ObservanceEngine.getDatesForObservance('mahavir-jayanti', years);
+        expect(mjRes[2025]).toEqual([{ year: 2025, month: 4, day: 10 }]);
+        expect(mjRes[2026]).toEqual([{ year: 2026, month: 3, day: 31 }]);
+        expect(mjRes[2027]).toEqual([{ year: 2027, month: 4, day: 19 }]);
+        expect(mjRes[2028]).toEqual([{ year: 2028, month: 4, day: 7 }]);
+
+        // Buddha Purnima (Vaisakh Sud 15) - Exactly 1 canonical date per year
+        const bpRes = ObservanceEngine.getDatesForObservance('buddha-purnima', years);
+        expect(bpRes[2025]).toEqual([{ year: 2025, month: 5, day: 12 }]);
+        expect(bpRes[2026]).toEqual([{ year: 2026, month: 5, day: 1 }]);
+        expect(bpRes[2027]).toEqual([{ year: 2027, month: 5, day: 20 }]);
+        expect(bpRes[2028]).toEqual([{ year: 2028, month: 5, day: 8 }]);
+
+        // Guru Nanak Jayanti (Kartak Sud 15) - Exactly 1 canonical date per year
+        const gnRes = ObservanceEngine.getDatesForObservance('guru-nanak-jayanti', years);
+        expect(gnRes[2025]).toEqual([{ year: 2025, month: 11, day: 5 }]);
+        expect(gnRes[2026]).toEqual([{ year: 2026, month: 11, day: 24 }]);
+        expect(gnRes[2027]).toEqual([{ year: 2027, month: 11, day: 14 }]);
+        expect(gnRes[2028]).toEqual([{ year: 2028, month: 11, day: 2 }]);
+
+        // Vasant Panchami (Maha Sud 5) - Exactly 1 canonical date per year
+        const vpRes = ObservanceEngine.getDatesForObservance('vasant-panchami', years);
+        expect(vpRes[2025]).toEqual([{ year: 2025, month: 2, day: 2 }]);
+        expect(vpRes[2026]).toEqual([{ year: 2026, month: 1, day: 23 }]);
+        expect(vpRes[2027]).toEqual([{ year: 2027, month: 2, day: 11 }]);
+        expect(vpRes[2028]).toEqual([{ year: 2028, month: 1, day: 31 }]);
+      });
+
+      it('should match Batch 2 observances on single-date lookups', () => {
+        // Teachers' Day (India): Sept 5
+        for (const y of [2025, 2026, 2027, 2028]) {
+          const td = ObservanceEngine.getObservancesForDate({ year: y, month: 9, day: 5 });
+          expect(td.some(o => o.id === 'teachers-day-india')).toBe(true);
+        }
+
+        // Children's Day (India): Nov 14
+        for (const y of [2025, 2026, 2027, 2028]) {
+          const cd = ObservanceEngine.getObservancesForDate({ year: y, month: 11, day: 14 });
+          expect(cd.some(o => o.id === 'childrens-day-india')).toBe(true);
+        }
+
+        // Mahavir Jayanti
+        expect(ObservanceEngine.getObservancesForDate({ year: 2025, month: 4, day: 10 }).some(o => o.id === 'mahavir-jayanti')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2026, month: 3, day: 31 }).some(o => o.id === 'mahavir-jayanti')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2027, month: 4, day: 19 }).some(o => o.id === 'mahavir-jayanti')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2028, month: 4, day: 7 }).some(o => o.id === 'mahavir-jayanti')).toBe(true);
+
+        // Buddha Purnima
+        expect(ObservanceEngine.getObservancesForDate({ year: 2025, month: 5, day: 12 }).some(o => o.id === 'buddha-purnima')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2026, month: 5, day: 1 }).some(o => o.id === 'buddha-purnima')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2027, month: 5, day: 20 }).some(o => o.id === 'buddha-purnima')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2028, month: 5, day: 8 }).some(o => o.id === 'buddha-purnima')).toBe(true);
+
+        // Guru Nanak Jayanti
+        expect(ObservanceEngine.getObservancesForDate({ year: 2025, month: 11, day: 5 }).some(o => o.id === 'guru-nanak-jayanti')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2026, month: 11, day: 24 }).some(o => o.id === 'guru-nanak-jayanti')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2027, month: 11, day: 14 }).some(o => o.id === 'guru-nanak-jayanti')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2028, month: 11, day: 2 }).some(o => o.id === 'guru-nanak-jayanti')).toBe(true);
+
+        // Vasant Panchami
+        expect(ObservanceEngine.getObservancesForDate({ year: 2025, month: 2, day: 2 }).some(o => o.id === 'vasant-panchami')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2026, month: 1, day: 23 }).some(o => o.id === 'vasant-panchami')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2027, month: 2, day: 11 }).some(o => o.id === 'vasant-panchami')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2028, month: 1, day: 31 }).some(o => o.id === 'vasant-panchami')).toBe(true);
+        // Ensure second day in 2028 (Feb 1) is NOT matching Vasant Panchami
+        expect(ObservanceEngine.getObservancesForDate({ year: 2028, month: 2, day: 1 }).some(o => o.id === 'vasant-panchami')).toBe(false);
       });
     });
   });

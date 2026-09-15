@@ -829,6 +829,78 @@ export const localizedObservances: Record<string, LocalizedObservanceInfo> = {
       gu: 'યોગના શારીરિક અને માનસિક સ્વાસ્થ્ય લાભો પ્રત્યે જાગૃતિ ફેલાવવા સંયુક્ત રાષ્ટ્ર દ્વારા 21 જૂને ઉજવાતો આંતરરાષ્ટ્રીય દિવસ.',
     },
   },
+  'teachers-day-india': {
+    name: {
+      en: "Teachers' Day (India)",
+      hi: 'शिक्षक दिवस (भारत)',
+      gu: 'શિક્ષક દિન (ભારત)',
+    },
+    shortDescription: {
+      en: "Celebrated annually across India on September 5 in honor of the birth anniversary of Dr. Sarvepalli Radhakrishnan, philosopher, scholar, and India's second President, recognizing the dedication of educators.",
+      hi: 'भारत के द्वितीय राष्ट्रपति व महान दार्शनिक डॉ. सर्वपल्ली राधाकृष्णन की जयंती के उपलक्ष्य में प्रतिवर्ष ५ सितंबर को शिक्षकों के प्रति कृतज्ञता व्यक्त करने हेतु मनाया जाने वाला दिवस।',
+      gu: 'ભારતના દ્વિતીય રાષ્ટ્રપતિ અને વિદ્વાન ફિલસૂફ ડૉ. સર્વપલ્લી રાધાકૃષ્ણનની જન્મજયંતી નિમિત્તે ૫ સપ્ટેમ્બરે શિક્ષકોના સન્માનમાં ઉજવાતો દિન.',
+    },
+  },
+  'childrens-day-india': {
+    name: {
+      en: "Children's Day (India)",
+      hi: 'बाल दिवस (भारत)',
+      gu: 'બાળ દિન (ભારત)',
+    },
+    shortDescription: {
+      en: "Celebrated across India on November 14 to commemorate the birth anniversary of India's first Prime Minister, Pandit Jawaharlal Nehru (lovingly called Chacha Nehru), advocating for children's rights and education.",
+      hi: 'भारत के प्रथम प्रधानमंत्री पंडित जवाहरलाल नेहरू (चाचा नेहरू) की जयंती के उपलक्ष्य में १४ नवंबर को बच्चों के अधिकारों, शिक्षा और कल्याण को समर्पित दिवस।',
+      gu: 'ભારતના પ્રથમ વડાપ્રધાન પંડિત જવાહરલાલ નેહરુ (ચાચા નેહરુ) ની જન્મજયંતી નિમિત્તે ૧૪ નવેમ્બરે બાળકોના અધિકારો અને શિક્ષણના ઉત્કર્ષ માટે ઉજવાતો દિન.',
+    },
+  },
+  'mahavir-jayanti': {
+    name: {
+      en: 'Mahavir Jayanti',
+      hi: 'महावीर जयंती',
+      gu: 'મહાવીર જયંતી',
+    },
+    shortDescription: {
+      en: 'The most important sacred festival in Jainism celebrating the birth anniversary (Janma Kalyanak) of Bhagwan Mahavira, the 24th Tirthankara, observed on Chaitra Shukla Trayodashi with temple rituals, processions (rath yatra), and acts of charity.',
+      hi: 'जैन धर्म के २४वें तीर्थंकर भगवान महावीर स्वामी के जन्म कल्याणक का पावन महापर्व, जो चैत्र शुक्ल त्रयोदशी को रथयात्रा, अभिषेक और अहिंसा के संदेश के साथ मनाया जाता है।',
+      gu: 'જૈન ધર્મના ૨૪મા તીર્થંકર ભગવાન મહાવીર સ્વામીના જન્મ કલ્યાણકનો પરમ પવિત્ર પર્વ, જે ચૈત્ર સુદ તેરસે ભક્તિભાવ, રથયાત્રા અને જીવદયાના કાર્યો સાથે ઉજવાય છે.',
+    },
+  },
+  'buddha-purnima': {
+    name: {
+      en: 'Buddha Purnima (Vesak)',
+      hi: 'बुद्ध पूर्णिमा (वेसाक)',
+      gu: 'બુદ્ધ પૂર્ણિમા (વેસાક)',
+    },
+    shortDescription: {
+      en: 'The sacred Buddhist festival celebrating the birth, enlightenment (Bodhi), and passing into Parinirvana of Gautama Buddha, celebrated on the full moon of Vaisakha with prayers, meditation, and acts of compassion.',
+      hi: 'भगवान गौतम बुद्ध के जन्म, संबोधि (ज्ञान प्राप्ति) और महापरिनिर्वाण का त्रिविध पावन पर्व, जो वैशाख पूर्णिमा को ध्यान, प्रार्थना और करुणा के साथ मनाया जाता है।',
+      gu: 'ભગવાન ગૌતમ બુદ્ધના જન્મ, જ્ઞાનપ્રાપ્તિ (બોધિ) અને મહાપરિનિર્વાણનો ત્રિવિધ પવિત્ર ઉત્સવ, જે વૈશાખ સુદ પૂનમે ધ્યાન, શાંતિ અને કરુણા સાથે ઉજવાય છે.',
+    },
+  },
+  'guru-nanak-jayanti': {
+    name: {
+      en: 'Guru Nanak Jayanti (Gurpurab)',
+      hi: 'गुरु नानक जयंती (गुरुपर्व)',
+      gu: 'ગુરુ નાનક જયંતી (ગુરુપૂરબ)',
+    },
+    shortDescription: {
+      en: 'The auspicious Prakash Purab commemorating the birth of Guru Nanak Dev Ji, the first Sikh Guru and founder of Sikhism, celebrated on Kartik Purnima with Akhand Path, Prabhat Pheris, Nagar Kirtan, and community langar.',
+      hi: 'सिख धर्म के संस्थापक व प्रथम गुरु, श्री गुरु नानक देव जी का पावन प्रकाश पर्व, जो कार्तिक पूर्णिमा को अखंड पाठ, नगर कीर्तन और लंगर सेवा के साथ श्रद्धापूर्वक मनाया जाता है।',
+      gu: 'શીખ ધર્મના સ્થાપક અને પ્રથમ ગુરુ, શ્રી ગુરુ નાનક દેવજીનો પવિત્ર પ્રકાશ પર્વ, જે કાર્તક સુદ પૂનમે અખંડ પાઠ, નગર કીર્તન અને લંગર સેવા સાથે ઉજવાય છે.',
+    },
+  },
+  'vasant-panchami': {
+    name: {
+      en: 'Vasant Panchami (Saraswati Puja)',
+      hi: 'वसंत पंचमी (सरस्वती पूजा)',
+      gu: 'વસંત પંચમી (સરસ્વતી પૂજા)',
+    },
+    shortDescription: {
+      en: 'The festival marking the preparation for spring and honoring Goddess Saraswati, the deity of wisdom, learning, music, and arts, observed on Magha Shukla Panchami with yellow attire, books worship, and festive offerings.',
+      hi: 'ज्ञान, विद्या, संगीत और कला की देवी मां सरस्वती की आराधना और वसंत ऋतु के आगमन का पावन पर्व, जो माघ शुक्ल पंचमी को पीले वस्त्र और पूजन के साथ मनाया जाता है।',
+      gu: 'વિદ્યા, કળા અને જ્ઞાનની અધિષ્ઠાત્રી દેવી માં સરસ્વતીની ઉપાસના અને વસંત ઋતુના આગમનનો મંગલમય પર્વ, જે મહા સુદ પાંચમે પીળા વસ્ત્રો અને પુસ્તક પૂજન સાથે ઉજવાય છે.',
+    },
+  },
 };
 
 export function getLocalizedObservance(id: string, locale: Locale = 'en') {
