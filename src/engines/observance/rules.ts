@@ -2126,6 +2126,171 @@ export const observanceRules: Observance[] = [
     relatedObservances: ['holi', 'navaratri'],
     shortDescription: 'The festival marking the preparation for spring and honoring Goddess Saraswati, the deity of wisdom, learning, music, and arts, observed on Magha Shukla Panchami with yellow attire, books worship, and festive offerings.',
     tags: ['vasant-panchami', 'saraswati-puja', 'spring', 'maha', 'wisdom', 'festival']
+  },
+  {
+    id: 'songkran',
+    name: 'Songkran (Thai New Year)',
+    aliases: ["thai new year", "songkran festival", "maha songkran", "सोंगक्रान", "થાઈ નવું વર્ષ", "સોંગક્રાન"],
+    type: ObservanceType.NEW_YEAR,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'fixed-gregorian',
+      month: 4,
+      day: 13
+    },
+    regions: ['Thailand', 'Southeast Asia'],
+    traditions: ['Thai Buddhist Heritage', 'Southeast Asian Traditions'],
+    communities: ['Thai', 'Southeast Asian Diaspora'],
+    isPublicHoliday: true,
+    countries: ['TH'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Royal Thai Government / Tourism Authority of Thailand (Maha Songkran Official Festival)',
+        type: 'government',
+        url: 'https://www.tourismthailand.org'
+      },
+      {
+        name: 'UNESCO Representative List of Intangible Cultural Heritage of Humanity (Songkran in Thailand, Traditional Thai New Year Festival)',
+        type: 'government',
+        url: 'https://ich.unesco.org'
+      }
+    ],
+    relatedObservances: ['gregorian-new-year', 'sinhala-and-tamil-new-year', 'pohela-boishakh'],
+    shortDescription: 'The traditional Buddhist solar New Year festival of Thailand, celebrated from April 13 with sacred Buddha bathing rituals (Song Nam Phra), paying reverence to elders (Rod Nam Dum Hua), and joyous nationwide water-splashing festivities.',
+    tags: ['songkran', 'thai-new-year', 'thailand', 'buddhist', 'new-year', 'holiday']
+  },
+  {
+    id: 'ugadi',
+    name: 'Ugadi (Telugu & Kannada New Year)',
+    aliases: ["yugadi", "telugu new year", "kannada new year", "samvatsaradi", "उगादि", "युगादि", "ઉગાદી"],
+    type: ObservanceType.NEW_YEAR,
+    calendar: 'hindu-vikram',
+    dateRule: {
+      type: 'fixed-calendar',
+      calendar: 'hindu-vikram',
+      calendarMonth: 6, // Chaitra
+      calendarDay: 1    // Sud 1
+    },
+    regions: ['Andhra Pradesh', 'Telangana', 'Karnataka', 'All India'],
+    traditions: ['Hindu (Telugu & Kannada)'],
+    communities: ['Telugu', 'Kannada', 'Deccan Indian'],
+    isPublicHoliday: false,
+    countries: ['IN'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Brahma Purana (Creation of the Universe on Chaitra Shukla Pratipada / Yugadi Vidhi)',
+        type: 'religious-authority'
+      },
+      {
+        name: 'Government of Andhra Pradesh, Telangana & Karnataka Gazetted State Holidays Schedule (Ugadi)',
+        type: 'government',
+        url: 'https://telangana.gov.in'
+      }
+    ],
+    relatedObservances: ['gudi-padwa', 'bestu-varas', 'diwali'],
+    shortDescription: 'The auspicious Deccan New Year celebrating the arrival of spring on Chaitra Shukla Pratipada, marked by reading the new astrological almanac (Panchanga Sravanam) and consuming the symbolic sweet, sour, bitter, and tangy Ugadi Pachadi.',
+    tags: ['ugadi', 'yugadi', 'telugu-new-year', 'kannada-new-year', 'chaitra', 'new-year']
+  },
+  {
+    id: 'gudi-padwa',
+    name: 'Gudi Padwa (Marathi New Year)',
+    aliases: ["gudi padva", "marathi new year", "sanvsar padvo", "गुड़ी पड़वा", "गुढी पाडवा", "ગુડી પડવો"],
+    type: ObservanceType.NEW_YEAR,
+    calendar: 'hindu-vikram',
+    dateRule: {
+      type: 'fixed-calendar',
+      calendar: 'hindu-vikram',
+      calendarMonth: 6, // Chaitra
+      calendarDay: 1    // Sud 1
+    },
+    regions: ['Maharashtra', 'Goa', 'Konkan', 'All India'],
+    traditions: ['Hindu (Marathi & Konkani)'],
+    communities: ['Marathi', 'Konkani', 'Western Indian'],
+    isPublicHoliday: false,
+    countries: ['IN'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Brahma Purana & Bhavishya Purana (Chaitra Shukla Pratipada Gudi Raising Vidhi)',
+        type: 'religious-authority'
+      },
+      {
+        name: 'Government of Maharashtra Gazetted Public Holidays (Gudi Padwa)',
+        type: 'government',
+        url: 'https://www.maharashtra.gov.in'
+      }
+    ],
+    relatedObservances: ['ugadi', 'bestu-varas', 'diwali'],
+    shortDescription: 'The traditional Marathi and Konkani New Year celebrated on Chaitra Shukla Pratipada by hoisting a decorative victory flag (Gudi) adorned with neem leaves and silk outside homes, welcoming good fortune with Shrikhand Puri.',
+    tags: ['gudi-padwa', 'marathi-new-year', 'maharashtra', 'konkan', 'chaitra', 'new-year']
+  },
+  {
+    id: 'sinhala-and-tamil-new-year',
+    name: 'Sinhala and Tamil New Year',
+    aliases: ["sinhala tamil new year", "aluth avurudda", "puthandu sri lanka", "sinhala new year", "tamil new year sri lanka", "सिंहली एवं तमिल नव वर्ष", "સિંહલી અને તમિલ નવું વર્ષ"],
+    type: ObservanceType.NEW_YEAR,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'fixed-gregorian',
+      month: 4,
+      day: 14
+    },
+    regions: ['Sri Lanka', 'South Asia'],
+    traditions: ['Sinhalese Cultural Heritage', 'Tamil Heritage', 'Theravada Buddhist', 'Hindu'],
+    communities: ['Sinhalese', 'Tamil', 'Sri Lankan Diaspora'],
+    isPublicHoliday: true,
+    countries: ['LK'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Ministry of Public Administration, Home Affairs, Provincial Councils and Local Government, Sri Lanka (Sinhala and Tamil New Year Day Public Holiday Gazette)',
+        type: 'government',
+        url: 'https://pubad.gov.lk'
+      },
+      {
+        name: 'Central Bank of Sri Lanka Public, Bank and Mercantile Holiday Schedule',
+        type: 'government',
+        url: 'https://www.cbsl.gov.lk'
+      }
+    ],
+    relatedObservances: ['songkran', 'pohela-boishakh', 'gregorian-new-year'],
+    shortDescription: 'The major national cultural New Year of Sri Lanka (Aluth Avurudda / Puthandu) marking the movement of the Sun into Mesha Rashi (Aries), celebrated with auspicious hearth-lighting (Nekath), traditional sweetmeats (Kokis & Kavum), and milk rice (Kiribath).',
+    tags: ['sinhala-new-year', 'tamil-new-year', 'sri-lanka', 'aluth-avurudda', 'new-year', 'holiday']
+  },
+  {
+    id: 'pohela-boishakh',
+    name: 'Bengali New Year (Pohela Boishakh)',
+    aliases: ["pahela baishakh", "bengali new year", "bangla new year", "noboborsho", "পহেলা বৈশাখ", "बंगाली नव वर्ष", "પોહેલા બોઈશાખ"],
+    type: ObservanceType.NEW_YEAR,
+    calendar: 'gregorian',
+    dateRule: {
+      type: 'fixed-gregorian',
+      month: 4,
+      day: 14
+    },
+    regions: ['Bangladesh', 'West Bengal', 'Tripura', 'South Asia'],
+    traditions: ['Bengali Cultural Heritage', 'Secular Cultural Traditions'],
+    communities: ['Bengali', 'Bangladeshi', 'Global Bengali Diaspora'],
+    isPublicHoliday: true,
+    countries: ['BD', 'IN'],
+    verificationStatus: 'verified',
+    sources: [
+      {
+        name: 'Cabinet Division & Ministry of Public Administration, Government of Bangladesh (Bangla Academy Revised Civil Bengali Calendar Standard)',
+        type: 'government',
+        url: 'https://mopa.gov.bd'
+      },
+      {
+        name: 'UNESCO Representative List of Intangible Cultural Heritage of Humanity (Mangal Shobhajatra on Pahela Baishakh)',
+        type: 'government',
+        url: 'https://ich.unesco.org'
+      }
+    ],
+    relatedObservances: ['sinhala-and-tamil-new-year', 'songkran', 'gregorian-new-year'],
+    shortDescription: 'The vibrant first day of the Bengali solar calendar (Boishakh 1) celebrated across Bangladesh and West Bengal with Mangal Shobhajatra cultural processions, traditional Panta Ilish feasts, musical gatherings, and opening of fresh business account books (Haalkhata).',
+    tags: ['pohela-boishakh', 'bengali-new-year', 'bangladesh', 'bengali', 'new-year', 'holiday']
   }
 ];
 

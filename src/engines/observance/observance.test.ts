@@ -382,9 +382,9 @@ describe('Observance Engine Verification', () => {
       expect(result).toEqual({});
     });
 
-    it('should have populated aliases on all 75 observances', () => {
+    it('should have populated aliases on all 80 observances', () => {
       const all = ObservanceEngine.getAllObservances();
-      expect(all.length).toBe(75);
+      expect(all.length).toBe(80);
       for (const obs of all) {
         expect(obs.aliases).toBeDefined();
         expect(Array.isArray(obs.aliases)).toBe(true);
@@ -412,8 +412,8 @@ describe('Observance Engine Verification', () => {
         const allSlugs = all.map(o => o.id);
         const uniqueSlugs = new Set(allSlugs);
 
-        expect(all.length).toBe(75);
-        expect(uniqueSlugs.size).toBe(75);
+        expect(all.length).toBe(80);
+        expect(uniqueSlugs.size).toBe(80);
 
         for (const slug of batch1Slugs) {
           const found = ObservanceEngine.getObservanceById(slug);
@@ -491,8 +491,8 @@ describe('Observance Engine Verification', () => {
         const allSlugs = all.map(o => o.id);
         const uniqueSlugs = new Set(allSlugs);
 
-        expect(all.length).toBe(75);
-        expect(uniqueSlugs.size).toBe(75);
+        expect(all.length).toBe(80);
+        expect(uniqueSlugs.size).toBe(80);
 
         for (const slug of batch2Slugs) {
           const found = ObservanceEngine.getObservanceById(slug);
@@ -587,6 +587,134 @@ describe('Observance Engine Verification', () => {
         expect(ObservanceEngine.getObservancesForDate({ year: 2028, month: 1, day: 31 }).some(o => o.id === 'vasant-panchami')).toBe(true);
         // Ensure second day in 2028 (Feb 1) is NOT matching Vasant Panchami
         expect(ObservanceEngine.getObservancesForDate({ year: 2028, month: 2, day: 1 }).some(o => o.id === 'vasant-panchami')).toBe(false);
+      });
+    });
+
+    describe('Phase B Batch 3 Observance Verification (Regional New Years)', () => {
+      const batch3Slugs = [
+        'songkran',
+        'ugadi',
+        'gudi-padwa',
+        'sinhala-and-tamil-new-year',
+        'pohela-boishakh'
+      ];
+
+      it('should ensure all 5 Batch 3 observances exist with unique slugs in total 80 observances', () => {
+        const all = ObservanceEngine.getAllObservances();
+        const allSlugs = all.map(o => o.id);
+        const uniqueSlugs = new Set(allSlugs);
+
+        expect(all.length).toBe(80);
+        expect(uniqueSlugs.size).toBe(80);
+
+        for (const slug of batch3Slugs) {
+          const found = ObservanceEngine.getObservanceById(slug);
+          expect(found, `Missing observance: ${slug}`).toBeDefined();
+          expect(found?.id).toBe(slug);
+        }
+      });
+
+      it('should resolve Songkran (Thai New Year) across 2025-2028', () => {
+        const years = [2025, 2026, 2027, 2028];
+        const res = ObservanceEngine.getDatesForObservance('songkran', years);
+        for (const y of years) {
+          expect(res[y]).toEqual([{ year: y, month: 4, day: 13 }]);
+        }
+      });
+
+      it('should resolve Ugadi and Gudi Padwa (Chaitra Sud 1) accurately across 2025-2028', () => {
+        const years = [2025, 2026, 2027, 2028];
+
+        // Ugadi (Telugu & Kannada New Year)
+        const ugadiRes = ObservanceEngine.getDatesForObservance('ugadi', years);
+        expect(ugadiRes[2025]).toEqual([{ year: 2025, month: 3, day: 30 }]);
+        expect(ugadiRes[2026]).toEqual([{ year: 2026, month: 3, day: 19 }]);
+        expect(ugadiRes[2027]).toEqual([{ year: 2027, month: 4, day: 7 }]);
+        expect(ugadiRes[2028]).toEqual([{ year: 2028, month: 3, day: 27 }]);
+
+        // Gudi Padwa (Marathi New Year)
+        const gudiRes = ObservanceEngine.getDatesForObservance('gudi-padwa', years);
+        expect(gudiRes[2025]).toEqual([{ year: 2025, month: 3, day: 30 }]);
+        expect(gudiRes[2026]).toEqual([{ year: 2026, month: 3, day: 19 }]);
+        expect(gudiRes[2027]).toEqual([{ year: 2027, month: 4, day: 7 }]);
+        expect(gudiRes[2028]).toEqual([{ year: 2028, month: 3, day: 27 }]);
+      });
+
+      it('should resolve Sinhala and Tamil New Year across 2025-2028', () => {
+        const years = [2025, 2026, 2027, 2028];
+        const res = ObservanceEngine.getDatesForObservance('sinhala-and-tamil-new-year', years);
+        for (const y of years) {
+          expect(res[y]).toEqual([{ year: y, month: 4, day: 14 }]);
+        }
+      });
+
+      it('should resolve Bengali New Year (Pohela Boishakh) across 2025-2028', () => {
+        const years = [2025, 2026, 2027, 2028];
+        const res = ObservanceEngine.getDatesForObservance('pohela-boishakh', years);
+        for (const y of years) {
+          expect(res[y]).toEqual([{ year: y, month: 4, day: 14 }]);
+        }
+      });
+
+      it('should match Batch 3 observances on single-date lookups', () => {
+        // Songkran: April 13
+        for (const y of [2025, 2026, 2027, 2028]) {
+          const songkran = ObservanceEngine.getObservancesForDate({ year: y, month: 4, day: 13 });
+          expect(songkran.some(o => o.id === 'songkran')).toBe(true);
+        }
+
+        // Sinhala and Tamil New Year: April 14
+        for (const y of [2025, 2026, 2027, 2028]) {
+          const stny = ObservanceEngine.getObservancesForDate({ year: y, month: 4, day: 14 });
+          expect(stny.some(o => o.id === 'sinhala-and-tamil-new-year')).toBe(true);
+        }
+
+        // Pohela Boishakh: April 14
+        for (const y of [2025, 2026, 2027, 2028]) {
+          const pb = ObservanceEngine.getObservancesForDate({ year: y, month: 4, day: 14 });
+          expect(pb.some(o => o.id === 'pohela-boishakh')).toBe(true);
+        }
+
+        // Ugadi & Gudi Padwa single dates
+        expect(ObservanceEngine.getObservancesForDate({ year: 2025, month: 3, day: 30 }).some(o => o.id === 'ugadi')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2025, month: 3, day: 30 }).some(o => o.id === 'gudi-padwa')).toBe(true);
+
+        expect(ObservanceEngine.getObservancesForDate({ year: 2026, month: 3, day: 19 }).some(o => o.id === 'ugadi')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2026, month: 3, day: 19 }).some(o => o.id === 'gudi-padwa')).toBe(true);
+
+        expect(ObservanceEngine.getObservancesForDate({ year: 2027, month: 4, day: 7 }).some(o => o.id === 'ugadi')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2027, month: 4, day: 7 }).some(o => o.id === 'gudi-padwa')).toBe(true);
+
+        expect(ObservanceEngine.getObservancesForDate({ year: 2028, month: 3, day: 27 }).some(o => o.id === 'ugadi')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2028, month: 3, day: 27 }).some(o => o.id === 'gudi-padwa')).toBe(true);
+      });
+
+      it('should ensure existing regional and cultural new years remain unchanged', () => {
+        // Chinese New Year
+        const cny = ObservanceEngine.getDatesForObservance('chinese-new-year', [2026]);
+        expect(cny[2026]).toEqual([{ year: 2026, month: 2, day: 17 }]);
+
+        // Nowruz (Persian New Year)
+        const nowruz = ObservanceEngine.getDatesForObservance('nowruz', [2026]);
+        expect(nowruz[2026]).toEqual([{ year: 2026, month: 3, day: 21 }]);
+
+        // Coptic & Ethiopian New Year
+        const coptic = ObservanceEngine.getDatesForObservance('coptic-new-year', [2026]);
+        expect(coptic[2026]).toEqual([{ year: 2026, month: 9, day: 11 }]);
+        const enkutatash = ObservanceEngine.getDatesForObservance('enkutatash', [2026]);
+        expect(enkutatash[2026]).toEqual([{ year: 2026, month: 9, day: 11 }]);
+
+        // Bestu Varas (Gujarati New Year)
+        const bestuVaras = ObservanceEngine.getDatesForObservance('bestu-varas', [2026]);
+        expect(bestuVaras[2026]).toEqual([{ year: 2026, month: 11, day: 10 }]);
+
+        // Islamic New Year
+        const islamicNY = ObservanceEngine.getDatesForObservance('islamic-new-year', [2026]);
+        expect(islamicNY[2026]).toEqual([{ year: 2026, month: 6, day: 16 }]);
+
+        // Rosh Hashanah
+        const roshHashanah = ObservanceEngine.getDatesForObservance('rosh-hashanah', [2026]);
+        expect(roshHashanah[2026]).toEqual([{ year: 2026, month: 9, day: 12 }]);
       });
     });
   });

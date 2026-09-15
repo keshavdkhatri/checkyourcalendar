@@ -105,6 +105,17 @@ export class ObservanceEngine {
     }
 
     // 3. Kshaya tithi (0 sunrise matches in target non-adhika month):
+    // If targetDay === 1 (Pratipada), it began on the Amavasya of the preceding month
+    if (targetDay === 1) {
+      const prevMonthIndex = targetMonth === 1 ? 12 : targetMonth - 1;
+      const startDay = days.find(
+        d => d.monthIndex === prevMonthIndex && !d.isAdhikaMonth && d.tithis.some(t => t.dayNum === 1 && !t.isActiveAtSunrise)
+      );
+      if (startDay) {
+        return [startDay.gDate];
+      }
+    }
+
     const tithiMatches = days.filter(
       d => d.monthIndex === targetMonth && !d.isAdhikaMonth && d.tithis.some(t => t.dayNum === targetDay)
     );

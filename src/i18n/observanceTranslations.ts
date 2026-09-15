@@ -901,6 +901,66 @@ export const localizedObservances: Record<string, LocalizedObservanceInfo> = {
       gu: 'વિદ્યા, કળા અને જ્ઞાનની અધિષ્ઠાત્રી દેવી માં સરસ્વતીની ઉપાસના અને વસંત ઋતુના આગમનનો મંગલમય પર્વ, જે મહા સુદ પાંચમે પીળા વસ્ત્રો અને પુસ્તક પૂજન સાથે ઉજવાય છે.',
     },
   },
+  'songkran': {
+    name: {
+      en: 'Songkran (Thai New Year)',
+      hi: 'सोंगक्रान (थाई नव वर्ष)',
+      gu: 'સોંગક્રાન (થાઈ નવું વર્ષ)',
+    },
+    shortDescription: {
+      en: 'The traditional Buddhist solar New Year festival of Thailand, celebrated from April 13 with sacred Buddha bathing rituals (Song Nam Phra), paying reverence to elders (Rod Nam Dum Hua), and joyous nationwide water-splashing festivities.',
+      hi: 'थाईलैंड का पारंपरिक बौद्ध नव वर्ष उत्सव, जिसे पवित्र जल शुद्धि अनुष्ठानों, मंदिर में पुण्यकर्म, बुजुर्गों के सम्मान और राष्ट्रव्यापी जल उत्सवों के साथ १३ अप्रैल से मनाया जाता है।',
+      gu: 'થાઈલેન્ડનો પરંપરાગત બૌદ્ધ નવ વર્ષ ઉત્સવ, જે ૧૩ એપ્રિલથી પવિત્ર જળ શુદ્ધિકરણ વિધિઓ, વડીલોના સન્માન અને રાષ્ટ્રવ્યાપી જળ ઉત્સવ સાથે ધામધૂમથી ઉજવાય છે.',
+    },
+  },
+  'ugadi': {
+    name: {
+      en: 'Ugadi (Telugu & Kannada New Year)',
+      hi: 'उगादि (तेलुगु एवं कन्नड़ नव वर्ष)',
+      gu: 'ઉગાદી (તેલુગુ અને કન્નડ નવું વર્ષ)',
+    },
+    shortDescription: {
+      en: 'The auspicious Deccan New Year celebrating the arrival of spring on Chaitra Shukla Pratipada, marked by reading the new astrological almanac (Panchanga Sravanam) and consuming the symbolic sweet, sour, bitter, and tangy Ugadi Pachadi.',
+      hi: 'चैत्र शुक्ल प्रतिपदा को आंध्र प्रदेश, तेलंगाना और कर्नाटक में मनाया जाने वाला नव वर्ष उत्सव, जिसमें नए पंचांग का श्रवण और जीवन के सभी अनुभवों का प्रतीक षड्रस युक्त युगादि पचड़ी का प्रसाद ग्रहण किया जाता है।',
+      gu: 'ચૈત્ર સુદ એકમના દિવસે આંધ્ર પ્રદેશ, તેલંગાણા અને કર્ણાટકમાં ઉજવાતું દક્ષિણ ભારતીય નવું વર્ષ, જેમાં નવા પંચાંગનું શ્રવણ અને જીવનના તમામ ભાવોનું પ્રતીક ષડ્રસ યુક્ત ઉગાદી પચડીનો પ્રસાદ ધરાવાય છે.',
+    },
+  },
+  'gudi-padwa': {
+    name: {
+      en: 'Gudi Padwa (Marathi New Year)',
+      hi: 'गुड़ी पड़वा (मराठी नव वर्ष)',
+      gu: 'ગુડી પડવો (મરાઠી નવું વર્ષ)',
+    },
+    shortDescription: {
+      en: 'The traditional Marathi and Konkani New Year celebrated on Chaitra Shukla Pratipada by hoisting a decorative victory flag (Gudi) adorned with neem leaves and silk outside homes, welcoming good fortune with Shrikhand Puri.',
+      hi: 'चैत्र शुक्ल प्रतिपदा को महाराष्ट्र और गोवा में मनाया जाने वाला पारंपरिक वसंत नव वर्ष, जिसमें घरों के बाहर विजय ध्वज (गुड़ी) फहराया जाता है और श्रीखंड-पूरी के साथ सुख-समृद्धि का स्वागत किया जाता है।',
+      gu: 'ચૈત્ર સુદ એકમે મહારાષ્ટ્ર અને ગોવામાં ઉજવાતું પરંપરાગત વસંત નવ વર્ષ, જેમાં ઘરની બહાર વિજય ધ્વજ (ગુડી) ઊભી કરવામાં આવે છે અને શ્રીખંડ-પૂરી સાથે નૂતન વર્ષની શુભકામનાઓ અપાય છે.',
+    },
+  },
+  'sinhala-and-tamil-new-year': {
+    name: {
+      en: 'Sinhala and Tamil New Year',
+      hi: 'सिंहली एवं तमिल नव वर्ष',
+      gu: 'સિંહલી અને તમિલ નવું વર્ષ',
+    },
+    shortDescription: {
+      en: 'The major national cultural New Year of Sri Lanka (Aluth Avurudda / Puthandu) marking the movement of the Sun into Mesha Rashi (Aries), celebrated with auspicious hearth-lighting (Nekath), traditional sweetmeats (Kokis & Kavum), and milk rice (Kiribath).',
+      hi: 'श्रीलंका का प्रमुख पारंपरिक राष्ट्रीय नव वर्ष उत्सव (अलुथ अवुरुद्दा / पुथंडु), जो सूर्य के मेष राशि में संक्रमण पर १४ अप्रैल को शुभ मुहूर्त अनुष्ठानों, सांस्कृतिक खेलों और खीरभात (किरिबाथ) के साथ मनाया जाता है।',
+      gu: 'શ્રીલંકાનો મુખ્ય પરંપરાગત રાષ્ટ્રીય નવ વર્ષ ઉત્સવ (અલુથ અવુરુદ્દા / પુથંડુ), જે ૧૪ એપ્રિલે સૂર્યના મેષ રાશિમાં પ્રવેશ પ્રસંગે શુભ મુહૂર્ત વિધિઓ, સાંસ્કૃતિક રમતો અને કિરીબાથ સાથે ઉજવાય છે.',
+    },
+  },
+  'pohela-boishakh': {
+    name: {
+      en: 'Bengali New Year (Pohela Boishakh)',
+      hi: 'बंगाली नव वर्ष (पोहेला बैशाख)',
+      gu: 'બંગાળી નવું વર્ષ (પોહેલા બોઈશાખ)',
+    },
+    shortDescription: {
+      en: 'The vibrant first day of the Bengali solar calendar (Boishakh 1) celebrated across Bangladesh and West Bengal with Mangal Shobhajatra cultural processions, traditional Panta Ilish feasts, musical gatherings, and opening of fresh business account books (Haalkhata).',
+      hi: 'बांग्लादेश और पश्चिम बंगाल में १४ अप्रैल को मनाया जाने वाला बंगाली सौर नव वर्ष का प्रथम दिन (पोहेला बैशाख), जो यूनेस्को-मान्यता प्राप्त मंगल शोभायात्रा, लोक संगीत, पारंपरिक पकवानों और नए बहीखातों (हालखाता) के साथ मनाया जाता है।',
+      gu: 'બાંગ્લાદેશ અને પશ્ચિમ બંગાળમાં ૧૪ એપ્રિલે ઉજવાતો બંગાળી સૌર નવ વર્ષનો પ્રથમ દિવસ (પોહેલા બોઈશાખ), જે મંગલ શોભાયાત્રા, લોકસંગીત, પરંપરાગત વાનગીઓ અને નવા હિસાબી ચોપડા (હાલખાતા) સાથે ધામધૂમથી ઉજવાય છે.',
+    },
+  },
 };
 
 export function getLocalizedObservance(id: string, locale: Locale = 'en') {
