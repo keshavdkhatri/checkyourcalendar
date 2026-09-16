@@ -25,6 +25,13 @@ describe('Observance Engine Verification', () => {
     expect(ekadashi?.name).toBe('Vaishnava Shravan Putrada Ekadashi');
   });
 
+  it('should NOT match Shravan Putrada Ekadashi on September 7, 2026 (Krishna Paksha Ekadashi)', () => {
+    const date: GregorianDate = { year: 2026, month: 9, day: 7 };
+    const matches = ObservanceEngine.getObservancesForDate(date);
+    const ekadashi = matches.find(m => m.id === 'putrada-ekadashi');
+    expect(ekadashi).toBeUndefined();
+  });
+
   it('should match Remembrance Day for Victims of Terrorism on August 21, 2026', () => {
     const date: GregorianDate = { year: 2026, month: 8, day: 21 };
     const matches = ObservanceEngine.getObservancesForDate(date);
@@ -349,6 +356,19 @@ describe('Observance Engine Verification', () => {
     it('should resolve calculated Vaikuntha Ekadashi for 2026', () => {
       const vaikunthaResult = ObservanceEngine.getDatesForObservance('vaikuntha-ekadashi', [2026]);
       expect(vaikunthaResult[2026]).toEqual([{ year: 2026, month: 12, day: 20 }]);
+    });
+
+    it('should resolve calculated Shravan Putrada Ekadashi accurately across 2025-2028 with exact joint and split occurrences', () => {
+      const years = [2025, 2026, 2027, 2028];
+      const putradaResult = ObservanceEngine.getDatesForObservance('putrada-ekadashi', years);
+
+      expect(putradaResult[2025]).toEqual([{ year: 2025, month: 8, day: 5 }]);
+      expect(putradaResult[2026]).toEqual([
+        { year: 2026, month: 8, day: 23 },
+        { year: 2026, month: 8, day: 24 }
+      ]);
+      expect(putradaResult[2027]).toEqual([{ year: 2027, month: 8, day: 12 }]);
+      expect(putradaResult[2028]).toEqual([{ year: 2028, month: 8, day: 1 }]);
     });
 
     it('should resolve Islamic, Hebrew, and Persian observances across requested years', () => {

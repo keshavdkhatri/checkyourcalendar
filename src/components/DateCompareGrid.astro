@@ -11,9 +11,10 @@ interface CalendarConversion {
 interface Props {
   conversions: CalendarConversion[];
   lang?: Locale;
+  month?: string;
 }
 
-const { conversions, lang = 'en' } = Astro.props;
+const { conversions, lang = 'en', month } = Astro.props;
 const t = useTranslations(lang);
 const calendarsBase = getLocalizedPath('/calendars', lang);
 ---
@@ -21,15 +22,24 @@ const calendarsBase = getLocalizedPath('/calendars', lang);
 <div class="calendar-bento-grid">
   {conversions.map((conv, idx) => {
     const isLastAndOdd = idx === conversions.length - 1 && conversions.length % 2 !== 0;
+    const monthUrl = conv.calendarId !== 'gregorian' && month ? getLocalizedPath(`/calendar/${conv.calendarId}/${month}`, lang) : null;
     return (
       <div class={`grid-item ${isLastAndOdd ? 'span-full' : ''}`}>
         <div class="header-group">
           <span class="calendar-name">{conv.name}</span>
         </div>
         <div class="converted-date">{conv.dateString}</div>
-        <a href={`${calendarsBase}#${conv.calendarId}`} class="explore-link" aria-label={`Learn how ${conv.name} works`}>
-          {t.hero.howCalendarWorks}
-        </a>
+        <div class="action-links">
+          {monthUrl && (
+            <a href={monthUrl} class="month-link" aria-label={`${t.common.viewMonthCalendar} (${conv.name})`}>
+              <span class="material-symbols-outlined icon">calendar_month</span>
+              <span class="link-text">{t.common.viewMonthCalendar}</span>
+            </a>
+          )}
+          <a href={`${calendarsBase}#${conv.calendarId}`} class="explore-link" aria-label={`Learn how ${conv.name} works`}>
+            {t.hero.howCalendarWorks}
+          </a>
+        </div>
       </div>
     );
   })}
@@ -77,12 +87,39 @@ const calendarsBase = getLocalizedPath('/calendars', lang);
     margin: var(--spacing-xs) 0 var(--spacing-sm);
   }
 
+  .action-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: auto;
+  }
+
+  .month-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+    align-self: flex-start;
+  }
+
+  .month-link:hover .link-text {
+    text-decoration: underline;
+  }
+
+  .month-link .icon {
+    font-size: 0.9375rem !important;
+    text-decoration: none;
+  }
+
   .explore-link {
     display: inline-flex;
     align-items: center;
     gap: 4px;
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--color-on-surface-variant);
     align-self: flex-start;
   }

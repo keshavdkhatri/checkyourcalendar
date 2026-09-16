@@ -38,6 +38,7 @@ export interface TranslationSchema {
     defaultSpotlight: string;
     aug24Spotlight: string;
     invalidDateAlert: string;
+    introCopy: string;
   };
 
   // Common Labels & Actions
@@ -58,6 +59,7 @@ export interface TranslationSchema {
     dailyConversions: string;
     observancesOnDate: string;
     noObservancesOnDate: string;
+    relatedObservances: string;
     observanceTypes: {
       festival: string;
       fast: string;

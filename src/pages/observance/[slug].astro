@@ -51,6 +51,14 @@ const yearOccurrences = SUPPORTED_YEARS.map(year => {
 
 const totalOccurrences = yearOccurrences.reduce((acc, y) => acc + y.dates.length, 0);
 
+const calendarUrl = observance.calendar && observance.calendar !== 'gregorian'
+  ? `/calendar/${observance.calendar}`
+  : '/calendars';
+
+const relatedObservances = (observance.relatedObservances || [])
+  .map(relId => ObservanceEngine.getObservanceById(relId))
+  .filter((rel): rel is NonNullable<typeof rel> => Boolean(rel && rel.id !== observance.id));
+
 // Current build year occurrence
 const currentYearDates = occurrencesMap[BUILD_YEAR] || [];
 const currentYearOccurrence = currentYearDates[0] || null;
@@ -190,7 +198,9 @@ const currentYearIso = currentYearOccurrence
             <div class="calendar-info-box">
               <div class="info-row">
                 <span class="info-label">Calendar System</span>
-                <span class="info-val">{adapterName}</span>
+                <span class="info-val">
+                  <a href={calendarUrl} class="calendar-link">{adapterName}</a>
+                </span>
               </div>
               {observance.aliases && observance.aliases.length > 0 && (
                 <div class="info-row">
@@ -216,6 +226,23 @@ const currentYearIso = currentYearOccurrence
               )}
             </div>
           </section>
+
+          {relatedObservances.length > 0 && (
+            <section class="section-box">
+              <h2 class="section-title">Related Observances</h2>
+              <ul class="related-observances-list">
+                {relatedObservances.map(rel => (
+                  <li class="related-observance-item">
+                    <a href={`/observance/${rel.id}`} class="related-observance-link">
+                      <span class="material-symbols-outlined icon">event_note</span>
+                      <span>{rel.name}</span>
+                      <span class="material-symbols-outlined icon arrow-icon">arrow_forward</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
 
         <!-- Sidebar Actions -->
@@ -490,9 +517,19 @@ const currentYearIso = currentYearOccurrence
 
   .info-row {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 4px;
     padding-bottom: var(--spacing-xs);
     border-bottom: 1px dashed var(--color-outline);
+  }
+
+  @media (min-width: 576px) {
+    .info-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: var(--spacing-md);
+      align-items: baseline;
+    }
   }
 
   .info-row:last-child {
@@ -512,6 +549,68 @@ const currentYearIso = currentYearOccurrence
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--color-on-surface);
+    word-break: break-word;
+  }
+
+  .calendar-link {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .calendar-link:hover {
+    text-decoration: underline;
+  }
+
+  .related-observances-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .related-observance-item {
+    margin: 0;
+    padding: 0;
+  }
+
+  .related-observance-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background-color: var(--color-surface-dim);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    width: 100%;
+  }
+
+  .related-observance-link:hover {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    border-color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .related-observance-link .icon {
+    font-size: 1.125rem !important;
+    color: var(--color-secondary);
+    flex-shrink: 0;
+  }
+
+  .related-observance-link:hover .icon {
+    color: var(--color-on-primary-container);
+  }
+
+  .related-observance-link .arrow-icon {
+    margin-left: auto;
+    font-size: 0.875rem !important;
+    opacity: 0.7;
   }
 
   /* Sidebar styling */

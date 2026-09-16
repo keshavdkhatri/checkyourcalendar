@@ -81,6 +81,8 @@ const nextDateStr = SUPPORTED_YEARS.includes(nextDate.getFullYear())
   ? `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, '0')}-${String(nextDate.getDate()).padStart(2, '0')}`
   : null;
 
+const monthKey = `${parsedDate.year}-${String(parsedDate.month).padStart(2, '0')}`;
+
 const breadcrumbDateDetail = lang === 'hi' ? 'तिथि विवरण' : 'તારીખ વિગત';
 const dateSubtitle = lang === 'hi'
   ? 'इस तिथि पर विश्व कैलेंडरों में रूपांतरण और प्रमुख सांस्कृतिक पर्व'
@@ -145,7 +147,7 @@ const metaDescription = lang === 'hi'
       <!-- Conversions -->
       <div class="conversions-column">
         <h2 class="section-title">{lang === 'hi' ? 'कैलेंडर रूपांतरण' : 'કેલેન્ડર રૂપાંતરણ'}</h2>
-        <DateCompareGrid conversions={dateConversions} lang={lang} />
+        <DateCompareGrid conversions={dateConversions} lang={lang} month={monthKey} />
       </div>
 
       <!-- Observances occurring today -->

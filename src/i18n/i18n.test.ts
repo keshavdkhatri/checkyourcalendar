@@ -104,8 +104,10 @@ describe('i18n URL & Path Helpers', () => {
       expect(dict.nav.calendars).toBeTruthy();
       expect(dict.nav.observances).toBeTruthy();
       expect(dict.hero.featuredDate).toBeTruthy();
+      expect(dict.hero.introCopy).toBeTruthy();
       expect(dict.common.yesterday).toBeTruthy();
       expect(dict.common.tomorrow).toBeTruthy();
+      expect(dict.common.relatedObservances).toBeTruthy();
     }
   });
 });

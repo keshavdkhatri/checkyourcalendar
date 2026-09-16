@@ -201,11 +201,18 @@ export class ObservanceEngine {
         const pResult = getPanchang();
         if (dateRule.calculationRef === 'shravana-putrada-ekadashi' && pResult) {
           const isShravana = pResult.calendar.chandramasa.amantaIndex === 4;
-          if (isShravana) {
+          const isShukla = pResult.angas.tithis.some(t => t.paksha === 'Shukla') || (vikram && vikram.day <= 15);
+          if (isShravana && isShukla) {
             const isSmarta = pResult.festivals.some(f => f.key === 'smarta_ekadashi');
             const isVaishnava = pResult.festivals.some(f => f.key === 'vaishnava_ekadashi');
             
-            if (isSmarta) {
+            if (isSmarta && isVaishnava) {
+              matched.push({
+                ...rule,
+                name: 'Shravan Putrada Ekadashi',
+                traditions: ['Hindu (Smarta / Vaishnava)']
+              });
+            } else if (isSmarta) {
               matched.push({
                 ...rule,
                 name: 'Smarta Shravan Putrada Ekadashi',

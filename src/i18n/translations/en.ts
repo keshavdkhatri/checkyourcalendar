@@ -35,6 +35,7 @@ export const en: TranslationSchema = {
     defaultSpotlight: 'Today marks a unique intersection in celestial timekeeping. The alignment of these multiple calendar systems today highlights the shared human endeavor to track solar transitions, lunar cycles, and cultural milestones across traditions.',
     aug24Spotlight: 'Today marks a unique intersection in celestial timekeeping. The 11th tithi (Ekadashi) in the lunar cycle coincides with the late summer monsoon transition in South Asia, a period historically associated with purification and renewal. The alignment of these multiple calendar systems today highlights the shared human endeavor to track agricultural cycles and spiritual milestones.',
     invalidDateAlert: 'Please enter a valid date in DD/MM/YYYY format between 01/01/2026 and 31/12/2026 (e.g. 03/09/2026).',
+    introCopy: 'Check your calendar across multiple world timekeeping systems to convert today’s date and discover cultural observances and traditions.',
   },
   common: {
     calendarSystem: 'Calendar System',
@@ -53,6 +54,7 @@ export const en: TranslationSchema = {
     dailyConversions: 'Daily Date Conversions & Observances',
     observancesOnDate: 'Observances on this Date',
     noObservancesOnDate: 'No major cultural observances recorded for this date.',
+    relatedObservances: 'Related Observances',
     observanceTypes: {
       festival: 'Festival',
       fast: 'Fasting / Vrat',
