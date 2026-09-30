@@ -75,6 +75,16 @@ export interface TranslationSchema {
     filterHolidays: string;
     filterLabel: string;
     noFilterResults: string;
+    nativeScript: string;
+    traditionalMonths: string;
+    monthlyGrids: string;
+    exploreMonth: string;
+    currentMonth: string;
+    sourcesAndVerification: string;
+    verificationStatusLabel: string;
+    verifiedReference: string;
+    provisionalReference: string;
+    documentedReferences: string;
   };
 
   // Directories & Metadata

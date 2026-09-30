@@ -120,6 +120,26 @@ const noOccurrencesMsg = lang === 'hi'
 const alsoKnownAsLabel = lang === 'hi' ? 'अन्य नाम (Aliases)' : 'અન્ય નામો (Aliases)';
 const traditionsLabel = lang === 'hi' ? 'परंपराएं' : 'પરંપરાઓ';
 const communitiesLabel = lang === 'hi' ? 'समुदाय' : 'સમુદાય';
+
+const sourceTypeLabels: Record<string, string> = {
+  'academic': lang === 'hi' ? 'शैक्षणिक' : 'શૈક્ષણિક',
+  'government': lang === 'hi' ? 'शासकीय' : 'સત્તાવાર',
+  'religious-authority': lang === 'hi' ? 'पारंपरिक ग्रंथ / प्राधिकरण' : 'પારંપરિક ગ્રંથ / સત્તા',
+  'cultural-org': lang === 'hi' ? 'सांस्कृतिक संगठन' : 'સાંસ્કૃતિક સંસ્થા',
+  'encyclopedia': lang === 'hi' ? 'संदर्भ संग्रह' : 'સંદર્ભ સંગ્રહ',
+  'other': lang === 'hi' ? 'संदर्भ' : 'સંદર્ભ'
+};
+const formatSourceType = (type?: string) => type ? (sourceTypeLabels[type] || type) : '';
+
+const verificationStatusLabels: Record<string, string> = {
+  'verified': t.common.verifiedReference,
+  'provisional': t.common.provisionalReference,
+  'unverified': lang === 'hi' ? 'अपुष्ट संदर्भ' : 'અપ્રમાણિત સંદર્ભ'
+};
+
+const hasSourcesOrVerification = Boolean(
+  (rawObservance.sources && rawObservance.sources.length > 0) || rawObservance.verificationStatus
+);
 ---
 
 <Layout 
@@ -274,6 +294,50 @@ const communitiesLabel = lang === 'hi' ? 'समुदाय' : 'સમુદા
               )}
             </div>
           </section>
+
+          {hasSourcesOrVerification && (
+            <section class="section-box sources-box">
+              <h2 class="section-title">{t.common.sourcesAndVerification}</h2>
+
+              {rawObservance.verificationStatus && (
+                <div class="verification-status-banner">
+                  <div class={`verification-pill ${rawObservance.verificationStatus}`}>
+                    <span class="material-symbols-outlined status-icon">
+                      {rawObservance.verificationStatus === 'verified' ? 'verified' : 'help_outline'}
+                    </span>
+                    <span class="status-text">
+                      {verificationStatusLabels[rawObservance.verificationStatus] || rawObservance.verificationStatus}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {rawObservance.sources && rawObservance.sources.length > 0 && (
+                <div class="sources-container">
+                  <span class="sources-heading-label">{t.common.documentedReferences}:</span>
+                  <ul class="sources-list">
+                    {rawObservance.sources.map(src => (
+                      <li class="source-item">
+                        <div class="source-item-header">
+                          {src.url ? (
+                            <a href={src.url} target="_blank" rel="noopener noreferrer" class="source-link">
+                              <span class="source-name">{src.name}</span>
+                              <span class="material-symbols-outlined external-icon">open_in_new</span>
+                            </a>
+                          ) : (
+                            <span class="source-name">{src.name}</span>
+                          )}
+                          {src.type && (
+                            <span class="source-type-pill">{formatSourceType(src.type)}</span>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
+          )}
 
           {relatedObservances.length > 0 && (
             <section class="section-box">
@@ -685,9 +749,127 @@ const communitiesLabel = lang === 'hi' ? 'समुदाय' : 'સમુદા
     line-height: 1.4;
   }
 
+  .sources-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .verification-status-banner {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .verification-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .verification-pill.verified {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    border: 1px solid var(--color-primary);
+  }
+
+  .verification-pill.provisional {
+    background-color: var(--color-secondary-container);
+    color: var(--color-on-secondary-container);
+    border: 1px solid var(--color-secondary);
+  }
+
+  .verification-pill.unverified {
+    background-color: var(--color-surface-dim);
+    color: var(--color-on-surface-variant);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .verification-pill .status-icon {
+    font-size: 1rem !important;
+  }
+
+  .sources-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .sources-heading-label {
+    font-size: 0.75rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-on-surface-variant);
+  }
+
+  .sources-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .source-item {
+    background-color: var(--color-surface-dim);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+  }
+
+  .source-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  .source-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-primary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .source-link:hover {
+    text-decoration: underline;
+  }
+
+  .source-link .external-icon {
+    font-size: 0.875rem !important;
+  }
+
+  .source-name {
+    color: var(--color-on-surface);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .source-type-pill {
+    font-size: 0.6875rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-full);
+    padding: 2px 8px;
+    color: var(--color-on-surface-variant);
+  }
+
   @media (min-width: 768px) {
     .detail-grid {
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     }
   }
 </style>

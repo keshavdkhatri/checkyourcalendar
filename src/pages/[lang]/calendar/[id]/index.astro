@@ -3,10 +3,8 @@ import Layout from '../../../../layouts/Layout.astro';
 import Header from '../../../../components/Header.astro';
 import Footer from '../../../../components/Footer.astro';
 import { CalendarRegistry } from '../../../../engines/calendar/registry';
-import { ObservanceEngine } from '../../../../engines/observance/engine';
-import { useTranslations } from '../../../../i18n/utils';
-import { getLocalizedCalendarInfo, formatLocalizedCalendarDate, toIndicDigits } from '../../../../i18n/calendarTranslations';
-import { getLocalizedObservance } from '../../../../i18n/observanceTranslations';
+import { useTranslations, getLocalizedPath } from '../../../../i18n/utils';
+import { getLocalizedCalendarInfo, toIndicDigits } from '../../../../i18n/calendarTranslations';
 import { SUPPORTED_YEARS } from '../../../../config/years';
 import type { Locale } from '../../../../i18n/types';
 
@@ -34,60 +32,30 @@ if (!adapter) {
 const t = useTranslations(lang);
 const info = getLocalizedCalendarInfo(adapter.id);
 const calName = info ? info.name[lang] : adapter.name;
+const months = adapter.getMonths();
 
-// Default to current date bounded to SUPPORTED_YEARS for initial calendar overview
+// Default to current date for current month shortcut
 const now = new Date();
-let year = now.getFullYear();
-let monthNum = now.getMonth() + 1;
+let currentYear = now.getFullYear();
+let currentMonthNum = now.getMonth() + 1;
 
-if (!SUPPORTED_YEARS.includes(year)) {
-  year = SUPPORTED_YEARS[0];
-  monthNum = 1;
+if (!SUPPORTED_YEARS.includes(currentYear)) {
+  currentYear = SUPPORTED_YEARS[0];
+  currentMonthNum = 1;
 }
 
-const month = `${year}-${String(monthNum).padStart(2, '0')}`;
+const currentMonthKey = `${currentYear}-${String(currentMonthNum).padStart(2, '0')}`;
 
 const localeTag = lang === 'hi' ? 'hi-IN' : 'gu-IN';
-const gregorianMonthName = new Intl.DateTimeFormat(localeTag, { month: 'long' }).format(new Date(year, monthNum - 1, 1));
-const daysInMonth = new Date(year, monthNum, 0).getDate();
+const currentMonthName = new Intl.DateTimeFormat(localeTag, { month: 'long', year: 'numeric' }).format(new Date(currentYear, currentMonthNum - 1, 1));
 
-// Generate day conversions for this specific calendar
-const days = [];
-for (let d = 1; d <= daysInMonth; d++) {
-  const dateObj = { year, month: monthNum, day: d };
-  const jsDate = new Date(year, monthNum - 1, d);
-  const dayOfWeek = jsDate.getDay();
-  const converted = adapter.fromGregorian(dateObj);
-  const formatted = formatLocalizedCalendarDate(converted, lang);
-  const matchedObservances = ObservanceEngine.getObservancesForDate(dateObj, adapter.id);
-  const observances = matchedObservances.map(obs => {
-    const locObs = getLocalizedObservance(obs.id, lang);
-    return {
-      id: obs.id,
-      name: locObs ? locObs.name : obs.name
-    };
-  });
-  const dateKey = `${year}-${String(monthNum).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-  const weekdayShort = new Intl.DateTimeFormat(localeTag, { weekday: 'short' }).format(jsDate);
-  const weekdayLong = new Intl.DateTimeFormat(localeTag, { weekday: 'long' }).format(jsDate);
+const monthShortNames = Array.from({ length: 12 }, (_, i) => {
+  return new Intl.DateTimeFormat(localeTag, { month: 'short' }).format(new Date(2026, i, 1));
+});
 
-  days.push({
-    dayNum: d,
-    dayDisplay: toIndicDigits(d, lang),
-    dayOfWeek,
-    weekdayShort,
-    weekdayLong,
-    dateKey,
-    converted,
-    formatted,
-    observances
-  });
-}
-
-// Compute calendar month range representation
-const firstDayConv = days[0].converted;
-const lastDayConv = days[days.length - 1].converted;
-let primaryMonthTitle = '';
+const monthFullNames = Array.from({ length: 12 }, (_, i) => {
+  return new Intl.DateTimeFormat(localeTag, { month: 'long' }).format(new Date(2026, i, 1));
+});
 
 const vikramMonthsMap: Record<number, { en: string; hi: string; gu: string }> = {
   1: { en: 'Kartak', hi: 'कार्तिक', gu: 'કાર્તક' },
@@ -104,77 +72,32 @@ const vikramMonthsMap: Record<number, { en: string; hi: string; gu: string }> = 
   12: { en: 'Aaso', hi: 'आश्विन', gu: 'આસો' },
 };
 
-if (adapter.id === 'hindu-vikram') {
-  const m1 = (vikramMonthsMap[firstDayConv.month] || {})[lang] || firstDayConv.monthName;
-  const m2 = (vikramMonthsMap[lastDayConv.month] || {})[lang] || lastDayConv.monthName;
-  const eraLabel = lang === 'gu' ? 'વિ.સં.' : 'वि.सं.';
-  if (firstDayConv.month === lastDayConv.month) {
-    primaryMonthTitle = `${m1} ${toIndicDigits(firstDayConv.year, lang)} ${eraLabel}`;
-  } else {
-    primaryMonthTitle = `${m1} – ${m2} ${toIndicDigits(lastDayConv.year, lang)} ${eraLabel}`;
+const formatMonthName = (name: string) => name.replace(/^Month\s+\d+\s*\((.+)\)$/, '$1');
+
+const getMonthDisplayName = (mNum: number, fallbackName: string) => {
+  if (adapter.id === 'hindu-vikram' && vikramMonthsMap[mNum]) {
+    return vikramMonthsMap[mNum][lang];
   }
-} else {
-  const m1 = firstDayConv.monthName || '';
-  const m2 = lastDayConv.monthName || '';
-  const yStr = toIndicDigits(lastDayConv.year, lang);
-  let eraSuffix = '';
-  if (adapter.id === 'islamic-civil') eraSuffix = lang === 'gu' ? ' હિજરી' : ' हिजरी';
-  else if (adapter.id === 'hebrew') eraSuffix = lang === 'gu' ? ' હિબ્રૂ વર્ષ' : ' हिब्रू वर्ष';
-  else if (adapter.id === 'persian') eraSuffix = lang === 'gu' ? ' સૌર હિજરી' : ' सौर हिजरी';
-  else if (adapter.id === 'indian-saka') eraSuffix = lang === 'gu' ? ' શક સંવત' : ' शक संवत';
-  else if (adapter.id === 'coptic') eraSuffix = lang === 'gu' ? ' એ.એમ.' : ' ए.एम.';
-  else if (adapter.id === 'ethiopic') eraSuffix = lang === 'gu' ? ' ઈ.સી.' : ' ई.सी.';
-
-  if (m1 === m2) {
-    primaryMonthTitle = `${m1} ${yStr}${eraSuffix}`.trim();
-  } else {
-    primaryMonthTitle = `${m1} – ${m2} ${yStr}${eraSuffix}`.trim();
-  }
-}
-
-// Month Navigation across SUPPORTED_YEARS
-let prevYear = year;
-let prevMonth = monthNum - 1;
-if (prevMonth < 1) {
-  prevYear -= 1;
-  prevMonth = 12;
-}
-const hasPrevMonth = SUPPORTED_YEARS.includes(prevYear);
-const prevMonthStr = hasPrevMonth ? `${prevYear}-${String(prevMonth).padStart(2, '0')}` : null;
-const prevMonthLabel = hasPrevMonth 
-  ? `${new Intl.DateTimeFormat(localeTag, { month: 'long' }).format(new Date(prevYear, prevMonth - 1, 1))} ${toIndicDigits(prevYear, lang)}`
-  : null;
-
-let nextYear = year;
-let nextMonth = monthNum + 1;
-if (nextMonth > 12) {
-  nextYear += 1;
-  nextMonth = 1;
-}
-const hasNextMonth = SUPPORTED_YEARS.includes(nextYear);
-const nextMonthStr = hasNextMonth ? `${nextYear}-${String(nextMonth).padStart(2, '0')}` : null;
-const nextMonthLabel = hasNextMonth 
-  ? `${new Intl.DateTimeFormat(localeTag, { month: 'long' }).format(new Date(nextYear, nextMonth - 1, 1))} ${toIndicDigits(nextYear, lang)}`
-  : null;
+  return formatMonthName(fallbackName);
+};
 
 // Available calendars for quick switching
-const allAdapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'gregorian').map(ad => {
-  const adInfo = getLocalizedCalendarInfo(ad.id);
-  return {
-    id: ad.id,
-    name: adInfo ? adInfo.name[lang] : ad.name
-  };
-});
+const allAdapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'gregorian');
 
-const pageTitle = `${calName} - ${gregorianMonthName} ${toIndicDigits(year, lang)}`;
-const pageDesc = lang === 'hi'
-  ? `${calName} के लिए दैनिक तिथि रूपांतरण, पंचांग विवरण और सांस्कृतिक पर्व (${gregorianMonthName} ${toIndicDigits(year, lang)})।`
-  : `${calName} માટે દૈનિક તારીખ રૂપાંતરણ, પંચાંગ વિગતો અને તહેવારો (${gregorianMonthName} ${toIndicDigits(year, lang)}).`;
+const aboutSectionTitle = lang === 'hi' ? 'कैलेंडर का परिचय एवं विवरण' : 'કેલેન્ડરનો પરિચય અને વિગત';
+const rulesSectionTitle = lang === 'hi' ? 'प्रणाली संरचना एवं नियम' : 'પ્રણાલી રચના અને નિયમો';
+const summaryCardTitle = lang === 'hi' ? 'कैलेंडर सारांश' : 'કેલેન્ડર સારાંશ';
+const otherCalsTitle = lang === 'hi' ? 'अन्य कैलेंडर देखें' : 'અન્ય કેલેન્ડર જુઓ';
+const totalMonthsLabel = lang === 'hi' ? 'कुल महीने' : 'કુલ મહિના';
+const supportedYearsLabel = lang === 'hi' ? 'समर्थित वर्ष' : 'સમર્થિત વર્ષો';
+const monthNavIntro = lang === 'hi'
+  ? 'दैनिक रूपांतरण, वार संरेखण और सांस्कृतिक पर्व देखने के लिए कोई भी महीना चुनें:'
+  : 'દૈનિક રૂપાંતરણ, વાર અને સાંસ્કૃતિક પર્વો જોવા માટે કોઈપણ મહિનો પસંદ કરો:';
 ---
 
 <Layout 
-  title={pageTitle} 
-  description={pageDesc}
+  title={calName} 
+  description={info?.description[lang] || calName}
   lang={lang}
   breadcrumbs={[
     { name: t.common.breadcrumbsHome, url: `/${lang}/` },
@@ -194,109 +117,143 @@ const pageDesc = lang === 'hi'
   </nav>
 
   <main class="container main-content">
-    <!-- Month Header & Summary -->
-    <section class="month-header-card">
-      <div class="header-left">
-        <span class="calendar-badge">{calName}</span>
-        <h1 class="month-title">{primaryMonthTitle}</h1>
-        <p class="gregorian-range">
-          {t.common.correspondingTo} {gregorianMonthName} {toIndicDigits(1, lang)} – {gregorianMonthName} {toIndicDigits(daysInMonth, lang)}, {toIndicDigits(year, lang)}
-        </p>
-      </div>
+    <article class="calendar-overview">
+      <header class="overview-header">
+        <div class="header-badges">
+          <span class="type-badge">{info?.type[lang] || adapter.type}</span>
+          {info?.nativeName && (
+            <span class="native-name-badge">{info.nativeName}</span>
+          )}
+        </div>
+        <h1 class="overview-title">{calName}</h1>
+      </header>
 
-      <!-- Navigation buttons -->
-      <div class="month-nav">
-        {prevMonthStr ? (
-          <a href={`/${lang}/calendar/${adapter.id}/${prevMonthStr}`} class="nav-btn prev-btn" title={prevMonthLabel || ''}>
-            <span class="material-symbols-outlined icon">arrow_back</span>
-            <span>{prevMonthLabel}</span>
-          </a>
-        ) : (
-          <span class="nav-btn disabled">
-            <span class="material-symbols-outlined icon">arrow_back</span>
-            <span>{lang === 'hi' ? 'पिछला' : 'પાછલું'}</span>
-          </span>
-        )}
+      <div class="overview-grid">
+        <!-- Main Column -->
+        <div class="main-column">
+          <!-- Overview & Description -->
+          <section class="section-box">
+            <h2 class="section-title">{aboutSectionTitle}</h2>
+            <p class="summary-text">
+              {info?.description[lang] || calName}
+            </p>
+          </section>
 
-        <span class="current-month-label">{gregorianMonthName} {toIndicDigits(year, lang)}</span>
-
-        {nextMonthStr ? (
-          <a href={`/${lang}/calendar/${adapter.id}/${nextMonthStr}`} class="nav-btn next-btn" title={nextMonthLabel || ''}>
-            <span>{nextMonthLabel}</span>
-            <span class="material-symbols-outlined icon">arrow_forward</span>
-          </a>
-        ) : (
-          <span class="nav-btn disabled">
-            <span>{lang === 'hi' ? 'अगला' : 'આગલું'}</span>
-            <span class="material-symbols-outlined icon">arrow_forward</span>
-          </span>
-        )}
-      </div>
-    </section>
-
-    <!-- Calendar System Switcher Pills -->
-    <section class="calendar-switcher">
-      <span class="switcher-label">{t.common.viewAnotherCalendar} {gregorianMonthName} {toIndicDigits(year, lang)}:</span>
-      <div class="switcher-pills">
-        {allAdapters.map(ad => (
-          <a 
-            href={`/${lang}/calendar/${ad.id}/${month}`} 
-            class={`pill ${ad.id === adapter.id ? 'active' : ''}`}
-          >
-            {ad.name}
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <!-- Monthly Date Cards Grid -->
-    <section class="month-grid-section">
-      <h2 class="section-heading">{t.common.dailyConversions}</h2>
-      
-      <div class="days-list-grid">
-        {days.map(d => {
-          const isWeekend = d.dayOfWeek === 0 || d.dayOfWeek === 6;
-          const hasObservances = d.observances.length > 0;
-          
-          return (
-            <article class={`day-card ${isWeekend ? 'weekend' : ''} ${hasObservances ? 'has-observance' : ''}`}>
-              <div class="day-card-header">
-                <div class="gregorian-date-badge">
-                  <span class="day-number">{d.dayDisplay}</span>
-                  <span class="day-weekday">{d.weekdayShort}</span>
-                </div>
-                
-                <a href={`/${lang}/date/${d.dateKey}`} class="day-detail-link" title={`/${lang}/date/${d.dateKey}`}>
-                  <span>{t.common.allCalendars}</span>
-                  <span class="material-symbols-outlined icon">north_east</span>
-                </a>
+          <!-- System Structure & Technical Rules -->
+          <section class="section-box">
+            <h2 class="section-title">{rulesSectionTitle}</h2>
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">{t.common.calculationCycle}</span>
+                <p class="spec-value">{info?.cycleNote[lang] || '-'}</p>
               </div>
-
-              <div class="converted-info">
-                <span class="converted-label">{calName}</span>
-                <p class="converted-date-str">{d.formatted}</p>
+              <div class="spec-item">
+                <span class="spec-label">{t.common.regionalVariations}</span>
+                <p class="spec-value">{info?.variations[lang] || '-'}</p>
               </div>
+            </div>
+          </section>
 
-              {hasObservances && (
-                <div class="observances-section">
-                  <span class="obs-header">{t.nav.observances}:</span>
-                  <div class="obs-tags">
-                    {d.observances.map(obs => (
-                      <div class="obs-tag-item">
-                        <a href={`/${lang}/observance/${obs.id}`} class="obs-name-link">
-                          <span class="material-symbols-outlined obs-icon">event_note</span>
-                          <span>{obs.name}</span>
+          <!-- Traditional Months -->
+          {months.length > 0 && (
+            <section class="section-box">
+              <h2 class="section-title">{t.common.traditionalMonths} ({toIndicDigits(months.length, lang)})</h2>
+              <div class="months-grid">
+                {months.map(m => (
+                  <div class="month-card">
+                    <span class="month-num">{toIndicDigits(m.number, lang)}</span>
+                    <span class="month-name">{getMonthDisplayName(m.number, m.name)}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <!-- Monthly Calendar Grids Explorer -->
+          <section class="section-box month-navigation-box">
+            <div class="month-nav-header">
+              <h2 class="section-title">{t.common.monthlyGrids}</h2>
+              <a href={`/${lang}/calendar/${adapter.id}/${currentMonthKey}`} class="current-month-action-btn" title={`/${lang}/calendar/${adapter.id}/${currentMonthKey}`}>
+                <span class="material-symbols-outlined icon">calendar_month</span>
+                <span>{t.common.currentMonth} ({currentMonthName})</span>
+                <span class="material-symbols-outlined icon">arrow_forward</span>
+              </a>
+            </div>
+            <p class="summary-text month-nav-intro">
+              {monthNavIntro}
+            </p>
+
+            <div class="years-nav-container">
+              {SUPPORTED_YEARS.map(yr => (
+                <div class="year-nav-group">
+                  <span class="year-group-title">{toIndicDigits(yr, lang)}</span>
+                  <div class="month-links-grid">
+                    {monthShortNames.map((mShort, idx) => {
+                      const mPad = String(idx + 1).padStart(2, '0');
+                      const monthSlug = `${yr}-${mPad}`;
+                      const isCurrent = yr === currentYear && (idx + 1) === currentMonthNum;
+                      return (
+                        <a 
+                          href={`/${lang}/calendar/${adapter.id}/${monthSlug}`} 
+                          class={`month-link-pill ${isCurrent ? 'current' : ''}`}
+                          title={`${monthFullNames[idx]} ${toIndicDigits(yr, lang)}`}
+                        >
+                          {mShort}
                         </a>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
-              )}
-            </article>
-          );
-        })}
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <!-- Sidebar Column -->
+        <aside class="sidebar-column">
+          <div class="meta-card">
+            <h3 class="meta-title">{summaryCardTitle}</h3>
+            <div class="meta-rows">
+              <div class="meta-row">
+                <span class="meta-label">{t.common.calendarSystem}</span>
+                <span class="meta-val">{info?.type[lang] || adapter.type}</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">{totalMonthsLabel}</span>
+                <span class="meta-val">{toIndicDigits(months.length, lang)}</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">{supportedYearsLabel}</span>
+                <span class="meta-val">{toIndicDigits(SUPPORTED_YEARS[0], lang)}–{toIndicDigits(SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1], lang)}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Switcher to other systems -->
+          <div class="meta-card switcher-card">
+            <h3 class="meta-title">{otherCalsTitle}</h3>
+            <ul class="other-calendars-list">
+              {allAdapters.map(ad => {
+                const adInfo = getLocalizedCalendarInfo(ad.id);
+                const adDisplayName = adInfo ? adInfo.name[lang] : ad.name;
+                return (
+                  <li class="other-cal-item">
+                    <a 
+                      href={getLocalizedPath(`/calendar/${ad.id}`, lang)} 
+                      class={`other-cal-link ${ad.id === adapter.id ? 'active' : ''}`}
+                    >
+                      <span class="material-symbols-outlined cal-icon">calendar_month</span>
+                      <span class="cal-name-text">{adDisplayName}</span>
+                      <span class="material-symbols-outlined arrow-icon">arrow_forward</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </aside>
       </div>
-    </section>
+    </article>
   </main>
 
   <Footer lang={lang} />
@@ -328,324 +285,417 @@ const pageDesc = lang === 'hi'
   }
 
   .separator {
-    font-size: 1rem !important;
     margin: 0 4px;
+    font-size: 1rem !important;
     color: var(--color-outline-variant);
   }
 
   .main-content {
     padding-top: var(--spacing-lg);
     padding-bottom: var(--spacing-xl);
+  }
+
+  .overview-header {
+    margin-bottom: var(--spacing-xl);
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: var(--spacing-md);
+  }
+
+  .header-badges {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xs);
+    flex-wrap: wrap;
+  }
+
+  .type-badge {
+    font-size: 0.75rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+  }
+
+  .native-name-badge {
+    font-size: 0.8125rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    background-color: var(--color-surface-dim);
+    color: var(--color-on-surface-variant);
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .overview-title {
+    font-size: 2.25rem;
+    font-family: var(--font-serif);
+    color: var(--color-primary);
+    line-height: 1.2;
+    margin: var(--spacing-xs) 0 0;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+  }
+
+  @media (min-width: 992px) {
+    .overview-grid {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+  }
+
+  .main-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    min-width: 0;
+  }
+
+  .sidebar-column {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-lg);
   }
 
-  /* Month Header Card */
-  .month-header-card {
+  .section-box {
     background-color: var(--color-surface);
     border: 1px solid var(--color-outline);
     border-radius: var(--radius-md);
-    padding: var(--spacing-lg);
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
+    padding: var(--spacing-md);
   }
 
-  @media (min-width: 768px) {
-    .month-header-card {
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: center;
+  @media (min-width: 576px) {
+    .section-box {
+      padding: var(--spacing-lg);
     }
   }
 
-  .calendar-badge {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-tertiary);
-  }
-
-  .month-title {
-    font-family: var(--font-serif);
-    font-size: 1.85rem;
-    color: var(--color-primary);
-    line-height: 1.2;
-    margin: var(--spacing-xs) 0;
-  }
-
-  .gregorian-range {
-    font-size: 0.9375rem;
-    color: var(--color-on-surface-variant);
-  }
-
-  /* Month Navigator */
-  .month-nav {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-xs);
-    background-color: var(--color-surface-dim);
-    padding: 6px 12px;
-    border-radius: var(--radius-full);
-    border: 1px solid var(--color-outline-variant);
-    align-self: flex-start;
-  }
-
-  @media (min-width: 768px) {
-    .month-nav {
-      align-self: center;
-    }
-  }
-
-  .current-month-label {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--color-on-surface);
-    padding: 0 8px;
-  }
-
-  .nav-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--color-primary);
-    padding: 4px 10px;
-    border-radius: var(--radius-full);
-    text-decoration: none;
-    transition: background-color 0.2s ease;
-  }
-
-  .nav-btn:hover {
-    background-color: var(--color-surface);
-    text-decoration: none;
-  }
-
-  .nav-btn:hover span:not(.icon) {
-    text-decoration: underline;
-  }
-
-  .nav-btn .icon {
-    font-size: 0.875rem !important;
-  }
-
-  /* Switcher Pills */
-  .calendar-switcher {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xs);
-  }
-
-  .switcher-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-on-surface-variant);
-  }
-
-  .switcher-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-xs);
-  }
-
-  .pill {
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--color-on-surface);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-outline);
-    padding: 6px 14px;
-    border-radius: var(--radius-full);
-    text-decoration: none;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .pill:hover {
-    background-color: var(--color-surface-dim);
-    border-color: var(--color-primary);
-  }
-
-  .pill.active {
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
-    border-color: var(--color-primary);
-  }
-
-  /* Section Heading */
-  .section-heading {
+  .section-title {
     font-family: var(--font-serif);
     font-size: 1.35rem;
     color: var(--color-primary);
-    margin-bottom: var(--spacing-md);
+    margin: 0 0 var(--spacing-md);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid var(--color-outline-variant);
   }
 
-  /* Grid Layout for Month Days */
-  .days-list-grid {
+  .summary-text {
+    font-size: 0.9375rem;
+    color: var(--color-on-background);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .specs-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--spacing-md);
   }
 
-  @media (min-width: 640px) {
-    .days-list-grid {
-      grid-template-columns: repeat(2, 1fr);
+  @media (min-width: 600px) {
+    .specs-grid {
+      grid-template-columns: 1fr 1fr;
     }
   }
 
-  @media (min-width: 1024px) {
-    .days-list-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .day-card {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-outline);
-    border-radius: var(--radius-md);
+  .spec-item {
+    background-color: var(--color-surface-dim);
+    border-radius: var(--radius-sm);
     padding: var(--spacing-md);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .spec-label {
+    font-size: 0.75rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-on-surface-variant);
+    display: block;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .spec-value {
+    font-size: 0.875rem;
+    color: var(--color-on-surface);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .months-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+
+  @media (min-width: 480px) {
+    .months-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 640px) {
+    .months-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 840px) {
+    .months-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .month-card {
+    background-color: var(--color-surface-dim);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-width: 0;
+  }
+
+  .month-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-full);
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .month-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-on-surface);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .month-nav-header {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-sm);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    margin-bottom: var(--spacing-sm);
   }
 
-  .day-card:hover {
+  @media (min-width: 600px) {
+    .month-nav-header {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .month-nav-header .section-title {
+      margin-bottom: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+
+  .current-month-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    padding: 6px 14px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+
+  .current-month-action-btn:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .current-month-action-btn .icon {
+    font-size: 1rem !important;
+  }
+
+  .month-nav-intro {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .years-nav-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .year-nav-group {
+    background-color: var(--color-surface-dim);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-md);
+  }
+
+  .year-group-title {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    display: block;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .month-links-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-xs);
+  }
+
+  @media (min-width: 576px) {
+    .month-links-grid {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .month-links-grid {
+      grid-template-columns: repeat(12, 1fr);
+    }
+  }
+
+  .month-link-pill {
+    text-align: center;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-sm);
+    padding: 6px 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-on-surface);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .month-link-pill:hover {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
     border-color: var(--color-primary);
-    box-shadow: 0 4px 12px rgba(139, 74, 63, 0.06);
-    transform: translateY(-2px);
   }
 
-  .day-card.has-observance {
-    border-left: 4px solid var(--color-secondary);
+  .month-link-pill.current {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border-color: var(--color-primary);
   }
 
-  .day-card-header {
+  .meta-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+  }
+
+  .meta-title {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    color: var(--color-primary);
+    margin: 0 0 var(--spacing-md);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid var(--color-outline-variant);
+  }
+
+  .meta-rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .meta-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--color-outline-variant);
-    padding-bottom: var(--spacing-xs);
-  }
-
-  .gregorian-date-badge {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-  }
-
-  .day-number {
-    font-family: var(--font-serif);
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--color-primary);
-  }
-
-  .day-weekday {
     font-size: 0.8125rem;
-    font-weight: 600;
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--color-outline-variant);
+  }
+
+  .meta-row:last-child {
+    border-bottom: none;
+  }
+
+  .meta-label {
     color: var(--color-on-surface-variant);
-    text-transform: uppercase;
+    font-weight: 500;
   }
 
-  .day-detail-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--color-on-surface-variant);
-    text-decoration: none;
-    padding: 2px 6px;
-    border-radius: var(--radius-sm);
-  }
-
-  .day-detail-link:hover {
-    color: var(--color-primary);
-    background-color: var(--color-surface-dim);
-    text-decoration: none;
-  }
-
-  .day-detail-link:hover span:not(.icon) {
-    text-decoration: underline;
-  }
-
-  .day-detail-link .icon {
-    font-size: 0.75rem !important;
-  }
-
-  .converted-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .converted-label {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-on-surface-variant);
-  }
-
-  .converted-date-str {
-    font-family: var(--font-sans);
-    font-size: 1.05rem;
-    font-weight: 600;
+  .meta-val {
     color: var(--color-on-surface);
-    line-height: 1.3;
-  }
-
-  /* Observances in Day Card */
-  .observances-section {
-    margin-top: auto;
-    padding-top: var(--spacing-xs);
-    border-top: 1px dashed var(--color-outline);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .obs-header {
-    font-size: 0.6875rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-secondary);
   }
 
-  .obs-tags {
+  .other-calendars-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--spacing-xs);
   }
 
-  .obs-name-link {
-    display: inline-flex;
+  .other-cal-link {
+    display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--spacing-sm);
+    padding: 8px var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--color-on-surface);
     font-size: 0.8125rem;
     font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .other-cal-link:hover {
+    background-color: var(--color-surface-dim);
     color: var(--color-primary);
-    text-decoration: none;
-    line-height: 1.3;
   }
 
-  .obs-name-link:hover {
-    text-decoration: none;
+  .other-cal-link.active {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    font-weight: 600;
   }
 
-  .obs-name-link:hover span:not(.obs-icon) {
-    text-decoration: underline;
+  .other-cal-link .cal-icon {
+    font-size: 1rem !important;
+    color: var(--color-primary);
   }
 
-  .obs-icon {
+  .other-cal-link .arrow-icon {
     font-size: 0.875rem !important;
-    color: var(--color-secondary);
-    flex-shrink: 0;
+    margin-left: auto;
+    opacity: 0.6;
+  }
+
+  .other-cal-link:hover .arrow-icon {
+    opacity: 1;
+    transform: translateX(2px);
   }
 </style>
