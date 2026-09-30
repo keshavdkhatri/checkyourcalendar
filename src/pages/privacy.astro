@@ -4,59 +4,118 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Layout title="Privacy Policy" description="Privacy policy and data collection disclosures for CheckYourCalendar.">
+<Layout title="Privacy Policy" description="Privacy policy, data practices, analytics, and advertising disclosures for CheckYourCalendar.">
   <Header />
 
   <main class="container main-content">
     <article class="editorial-article">
       <header class="article-header">
         <h1 class="article-title">Privacy Policy</h1>
-        <p class="article-subtitle">Information practices, analytics, and cookie usage disclosures</p>
+        <p class="article-subtitle">Information practices, analytics, advertising disclosures, and cookie usage</p>
       </header>
 
       <section class="article-body">
         <p class="lead">
-          CheckYourCalendar provides multi-calendar conversions, cultural observances, and date exploration. This policy explains what information is collected when you visit our website, how analytics work, and how we handle direct communications.
+          CheckYourCalendar provides multi-calendar conversions, cultural observances, and date exploration. We are committed to safeguarding your privacy and ensuring transparency regarding how data is processed, how analytics and advertising function, and the choices available to you.
         </p>
 
         <h2>Website Architecture & Data Storage</h2>
         <p>
-          CheckYourCalendar operates as a static website. We do not offer user accounts, user logins, or profiles, and we do not maintain a database for website visitors. The site does not contain a web-based contact form that stores submissions in a database.
+          CheckYourCalendar operates as a high-performance static website delivered via global edge networks (Cloudflare CDN). Core calendar conversions, astronomical calculations, and date mathematics run client-side directly within your web browser without transmitting your input dates to external servers. We do not offer user accounts, user logins, or profiles, and we do not maintain a visitor database. The site does not host interactive contact forms that store personal submissions in a database.
         </p>
 
-        <h2>Website Analytics</h2>
+        <h2>Information We Collect & Process</h2>
         <p>
-          We use two analytics systems to measure traffic, monitor site performance, and understand how visitors interact with our content:
+          Because our platform is designed around static informational delivery, we collect minimal information:
         </p>
         <ul>
           <li>
-            <strong>Cloudflare Web Analytics:</strong> We use Cloudflare Web Analytics to measure overall traffic volume and site performance. According to Cloudflare's documentation, Cloudflare Web Analytics is privacy-focused, does not use cookies or client-side storage for measurement, and does not collect visitors' personal data.
+            <strong>Server Logs & Edge Network Data:</strong> When you access CheckYourCalendar, standard technical web logs are processed by our hosting and CDN infrastructure (Cloudflare) to deliver web pages securely, optimize routing, and protect against distributed denial-of-service (DDoS) attacks. This technical information may include your Internet Protocol (IP) address, browser type, operating system, referring URL, and request timestamps.
           </li>
           <li>
-            <strong>Google Analytics 4:</strong> We use Google Analytics 4 (GA4) to understand site usage patterns, such as page visits, sessions, approximate geographic region (country or city level), and browser or device characteristics. The standard GA4 web implementation uses first-party analytics cookies and client identifiers (such as <code>_ga</code> and <code>_ga_&lt;container-id&gt;</code>) to measure interactions across browsing sessions.
+            <strong>Direct Correspondence:</strong> If you contact us directly via email at <a href="mailto:inquiries@checkyourcalendar.com">inquiries@checkyourcalendar.com</a>, we receive your email address and any details you provide in your message. We use this information solely to respond to your inquiry, investigate reported calendar discrepancies, or evaluate suggestions. We do not sell, rent, or share correspondence information with third parties.
           </li>
         </ul>
 
-        <h2>Cookies & Identifiers</h2>
+        <h2>Website Analytics</h2>
         <p>
-          Our core calendar calculations and date conversions run directly in your browser without requiring cookies. Cloudflare Web Analytics measurement also does not use cookies or client-side state. However, Google Analytics sets first-party analytics cookies on your device to collect aggregate usage statistics. You can manage or disable cookies through your browser settings, or use browser add-ons designed to opt out of Google Analytics tracking.
+          We use analytics tools to monitor website performance, evaluate navigation trends, and understand aggregate visitor usage:
+        </p>
+        <ul>
+          <li>
+            <strong>Cloudflare Web Analytics:</strong> We utilize Cloudflare Web Analytics to measure overall traffic volume and site performance. Cloudflare Web Analytics is privacy-focused, operates without cookies or client-side local storage, and does not collect personal data or track visitors across websites.
+          </li>
+          <li>
+            <strong>Google Analytics 4:</strong> We use Google Analytics 4 (GA4) via Google Tag Manager to understand site engagement patterns, such as page views, session duration, general geographic region (country or city level), and device or browser characteristics. Standard GA4 web implementation uses first-party analytics cookies and client identifiers (such as <code>_ga</code> and <code>_ga_&lt;container-id&gt;</code>) to measure interactions across browsing sessions in aggregate.
+          </li>
+        </ul>
+
+        <h2>Cookies & Similar Technologies</h2>
+        <p>
+          Cookies are small text files placed on your device by websites you visit. Our core calendar calculation tools and date conversions run directly in your browser without requiring cookies. Cloudflare Web Analytics also operates without cookies. However, Google Analytics sets first-party analytics cookies to measure aggregate traffic. In addition, third-party advertising partners may set cookies or web beacons as described below.
         </p>
 
-        <h2>Email Correspondence</h2>
+        <h2>Third-Party Advertising & Google AdSense</h2>
         <p>
-          The website does not operate an account system or database for contact submissions. Messages sent by email are handled through our email service. If you contact us by email, we may use the information you provide to respond to your message, investigate reported calendar issues, or consider suggestions.
+          To support the ongoing research, engineering, and maintenance of CheckYourCalendar as a free educational resource, we may display advertisements served by third-party advertising partners, including Google AdSense.
+        </p>
+        <p>
+          Please note the following disclosures regarding third-party advertising:
+        </p>
+        <ul>
+          <li>
+            <strong>Advertising Cookies & Web Beacons:</strong> Third-party vendors, including Google, use cookies and web beacons to serve ads based on a user's prior visits to this website or other websites on the Internet.
+          </li>
+          <li>
+            <strong>Personalized Advertising:</strong> Google's use of advertising cookies (such as the DoubleClick cookie and Google advertising identifiers) enables it and its partners to serve ads to users based on their visits to CheckYourCalendar and/or other sites on the Internet.
+          </li>
+          <li>
+            <strong>Third-Party Ad Networks:</strong> Certified third-party advertising vendors or ad networks may also serve advertisements on CheckYourCalendar. These vendors may place or access cookies on your browser in accordance with their respective privacy policies.
+          </li>
+        </ul>
+
+        <h2>Your Privacy Choices & Opt-Out Controls</h2>
+        <p>
+          You have multiple options to manage cookies, analytics tracking, and advertising preferences:
+        </p>
+        <ul>
+          <li>
+            <strong>Google Ad Settings:</strong> You can opt out of personalized advertising by Google by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> or <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google My Ad Center</a>.
+          </li>
+          <li>
+            <strong>Industry Advertising Opt-Outs:</strong> You can opt out of personalized advertising cookies from participating third-party ad networks by visiting the <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">Digital Advertising Alliance (DAA) Consumer Choice Page</a>, the <a href="https://optout.networkadvertising.org/" target="_blank" rel="noopener noreferrer">Network Advertising Initiative (NAI) Opt-Out Tool</a>, or the <a href="https://www.youronlinechoices.com/" target="_blank" rel="noopener noreferrer">European Interactive Digital Advertising Alliance (EDAA)</a>.
+          </li>
+          <li>
+            <strong>Google Analytics Opt-Out:</strong> You can prevent your website interaction data from being collected by Google Analytics by installing the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.
+          </li>
+          <li>
+            <strong>Browser Cookie Settings:</strong> Most modern web browsers allow you to block third-party cookies, reject all cookies, or clear existing cookies through your browser privacy preferences. Disabling cookies will not affect your ability to perform calendar conversions on CheckYourCalendar.
+          </li>
+        </ul>
+
+        <h2>Children's Privacy</h2>
+        <p>
+          CheckYourCalendar is an educational reference website intended for general audiences. We do not knowingly collect personal identifiable information from children under the age of 13 (or under 16 where applicable by law). If you believe a child has provided us with personal information via direct email correspondence, please contact us immediately so we can delete the correspondence.
         </p>
 
         <h2>Data Security</h2>
         <p>
-          Because CheckYourCalendar operates statically on Cloudflare's global content delivery network without user accounts or web databases, there is no storage of user credentials or personal profile data on our servers.
+          Because CheckYourCalendar operates statically on Cloudflare's global content delivery network without user accounts or web databases, there is no storage of user credentials, financial data, or personal profile records on our infrastructure.
         </p>
 
-        <h2>Privacy Inquiries</h2>
+        <h2>Policy Updates</h2>
         <p>
-          If you have any questions or feedback regarding this Privacy Policy or our information practices, please contact us at:
+          We may update this Privacy Policy from time to time to reflect operational, technical, legal, or advertising developments. Any revisions will be published directly on this page.
+        </p>
+
+        <h2>Privacy Inquiries & Contact</h2>
+        <p>
+          If you have any questions or feedback regarding this Privacy Policy or our data practices, please contact us at:
           <br />
           <a href="mailto:inquiries@checkyourcalendar.com"><strong>inquiries@checkyourcalendar.com</strong></a>
+        </p>
+        <p>
+          You may also visit our <a href="/contact">Contact Page</a> for additional feedback topics and inquiry guidelines.
         </p>
       </section>
     </article>
