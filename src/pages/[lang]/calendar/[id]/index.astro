@@ -176,6 +176,11 @@ const pageDesc = lang === 'hi'
   title={pageTitle} 
   description={pageDesc}
   lang={lang}
+  breadcrumbs={[
+    { name: t.common.breadcrumbsHome, url: `/${lang}/` },
+    { name: t.nav.calendars, url: `/${lang}/calendars/` },
+    { name: calName, url: `/${lang}/calendar/${adapter.id}/` }
+  ]}
 >
   <Header activeTab="calendars" lang={lang} />
 

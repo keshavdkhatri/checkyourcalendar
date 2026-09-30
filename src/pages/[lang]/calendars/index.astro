@@ -21,6 +21,10 @@ const t = useTranslations(lang);
   title={t.directories.calendarsTitle} 
   description={t.directories.calendarsMetaDesc}
   lang={lang}
+  breadcrumbs={[
+    { name: t.common.breadcrumbsHome, url: `/${lang}/` },
+    { name: t.nav.calendars, url: `/${lang}/calendars/` }
+  ]}
 >
   <Header activeTab="calendars" lang={lang} />
 

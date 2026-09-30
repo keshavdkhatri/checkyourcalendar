@@ -33,10 +33,11 @@ const LOCALES = ['en', 'hi', 'gu'];
  * Builds canonical path with or without locale prefix
  */
 function getLocalizedUrl(cleanPath, lang) {
+  const normalizedPath = cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`;
   if (lang === 'en') {
-    return cleanPath === '/' ? SITE_ORIGIN + '/' : `${SITE_ORIGIN}${cleanPath}`;
+    return normalizedPath === '/' ? SITE_ORIGIN + '/' : `${SITE_ORIGIN}${normalizedPath}`;
   }
-  return cleanPath === '/' ? `${SITE_ORIGIN}/${lang}` : `${SITE_ORIGIN}/${lang}${cleanPath}`;
+  return normalizedPath === '/' ? `${SITE_ORIGIN}/${lang}/` : `${SITE_ORIGIN}/${lang}${normalizedPath}`;
 }
 
 /**

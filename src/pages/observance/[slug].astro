@@ -75,7 +75,15 @@ const currentYearIso = currentYearOccurrence
   : null;
 ---
 
-<Layout title={observance.name} description={observance.shortDescription}>
+<Layout 
+  title={observance.name} 
+  description={observance.shortDescription}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Observances', url: '/observances/' },
+    { name: observance.name, url: `/observance/${observance.id}/` }
+  ]}
+>
   <Header activeTab="observances" />
 
   <!-- Breadcrumbs -->

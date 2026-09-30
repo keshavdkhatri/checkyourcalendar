@@ -71,7 +71,14 @@ const calendarsList = [
 ];
 ---
 
-<Layout title="Calendars - Explorer" description="Discover and compare world calendar systems. Learn how diverse cultures and traditions track solar and lunar time, and explore monthly date conversions.">
+<Layout 
+  title="Calendars - Explorer" 
+  description="Discover and compare world calendar systems. Learn how diverse cultures and traditions track solar and lunar time, and explore monthly date conversions."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Calendars', url: '/calendars/' }
+  ]}
+>
   <Header activeTab="calendars" />
 
   <!-- Breadcrumbs -->

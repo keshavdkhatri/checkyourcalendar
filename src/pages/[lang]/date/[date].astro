@@ -96,6 +96,10 @@ const metaDescription = lang === 'hi'
   title={dateTitle} 
   description={metaDescription}
   lang={lang}
+  breadcrumbs={[
+    { name: t.common.breadcrumbsHome, url: `/${lang}/` },
+    { name: breadcrumbDateDetail, url: `/${lang}/date/${date}/` }
+  ]}
 >
   <Header lang={lang} />
 

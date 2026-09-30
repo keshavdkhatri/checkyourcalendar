@@ -75,7 +75,14 @@ const nextDateStr = SUPPORTED_YEARS.includes(nextDate.getFullYear())
 const monthKey = `${parsedDate.year}-${String(parsedDate.month).padStart(2, '0')}`;
 ---
 
-<Layout title={dateTitle} description={`Explore calendar conversions and cultural observances for the date ${dateTitle}.`}>
+<Layout 
+  title={dateTitle} 
+  description={`Explore calendar conversions and cultural observances for the date ${dateTitle}.`}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Date Detail', url: `/date/${date}/` }
+  ]}
+>
   <Header />
 
   <!-- Breadcrumbs -->

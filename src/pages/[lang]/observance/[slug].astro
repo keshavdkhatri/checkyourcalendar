@@ -126,6 +126,11 @@ const communitiesLabel = lang === 'hi' ? 'समुदाय' : 'સમુદા
   title={obsName} 
   description={obsDesc}
   lang={lang}
+  breadcrumbs={[
+    { name: t.common.breadcrumbsHome, url: `/${lang}/` },
+    { name: t.directories.observancesHeading, url: `/${lang}/observances/` },
+    { name: obsName, url: `/${lang}/observance/${rawObservance.id}/` }
+  ]}
 >
   <Header activeTab="observances" lang={lang} />
 

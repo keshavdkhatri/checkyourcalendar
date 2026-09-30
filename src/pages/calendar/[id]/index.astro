@@ -97,7 +97,15 @@ const nextMonthName = hasNextMonth ? `${monthNames[nextMonth - 1]} ${nextYear}` 
 const allAdapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'gregorian');
 ---
 
-<Layout title={`${adapter.name} - ${gregorianMonthName} ${year}`} description={`Explore daily date conversions, calendar alignments, and cultural observances for ${adapter.name} corresponding to ${gregorianMonthName} ${year}.`}>
+<Layout 
+  title={`${adapter.name} - ${gregorianMonthName} ${year}`} 
+  description={`Explore daily date conversions, calendar alignments, and cultural observances for ${adapter.name} corresponding to ${gregorianMonthName} ${year}.`}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Calendars', url: '/calendars/' },
+    { name: adapter.name, url: `/calendar/${adapter.id}/` }
+  ]}
+>
   <Header activeTab="calendars" />
 
   <!-- Breadcrumbs -->
