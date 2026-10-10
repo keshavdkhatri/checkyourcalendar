@@ -80,6 +80,18 @@ export const en: TranslationSchema = {
     verifiedReference: 'Verified Reference Standard',
     provisionalReference: 'Provisional Calculation',
     documentedReferences: 'Documented References',
+    dateQuickFacts: {
+      heading: 'Quick Date Facts',
+      dayOfWeek: 'Day of the Week',
+      dayOfYear: 'Day of the Year',
+      daysRemaining: 'Days Remaining',
+      weekNumber: 'ISO Week Number',
+      yearType: 'Year Type',
+      leapYear: 'Leap Year (366 days)',
+      commonYear: 'Common Year (365 days)',
+      daysSuffix: 'days',
+      sameDateAcrossYears: 'Same Date Across Years',
+    },
   },
   directories: {
     calendarsTitle: 'Calendars - Explorer',

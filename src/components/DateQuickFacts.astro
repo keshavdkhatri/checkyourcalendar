@@ -1,0 +1,149 @@
+---
+import type { Locale } from '../i18n/types';
+import { useTranslations } from '../i18n/utils';
+import { getDateQuickFacts } from '../utils/dateFacts';
+
+interface Props {
+  date: { year: number; month: number; day: number };
+  lang?: Locale;
+}
+
+const { date, lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const facts = getDateQuickFacts(date, lang);
+
+const yearTypeString = facts.isLeapYear
+  ? t.common.dateQuickFacts.leapYear
+  : t.common.dateQuickFacts.commonYear;
+---
+
+<section class="date-quick-facts" aria-label={t.common.dateQuickFacts.heading}>
+  <div class="facts-header">
+    <span class="material-symbols-outlined icon" aria-hidden="true">schedule</span>
+    <h2 class="facts-heading">{t.common.dateQuickFacts.heading}</h2>
+  </div>
+
+  <dl class="facts-grid">
+    <div class="fact-card">
+      <dt class="fact-label">{t.common.dateQuickFacts.dayOfWeek}</dt>
+      <dd class="fact-value">{facts.weekdayLong}</dd>
+    </div>
+
+    <div class="fact-card">
+      <dt class="fact-label">{t.common.dateQuickFacts.dayOfYear}</dt>
+      <dd class="fact-value">
+        {facts.dayOfYearStr} / {facts.totalDaysStr}
+        <span class="fact-sub">({facts.percentOfYearStr}%)</span>
+      </dd>
+    </div>
+
+    <div class="fact-card">
+      <dt class="fact-label">{t.common.dateQuickFacts.daysRemaining}</dt>
+      <dd class="fact-value">
+        {facts.daysRemainingStr} <span class="fact-unit">{t.common.dateQuickFacts.daysSuffix}</span>
+      </dd>
+    </div>
+
+    <div class="fact-card">
+      <dt class="fact-label">{t.common.dateQuickFacts.weekNumber}</dt>
+      <dd class="fact-value">
+        {lang === 'en' ? `Week ${facts.isoWeekStr}` : `${facts.isoWeekStr}`}
+      </dd>
+    </div>
+
+    <div class="fact-card">
+      <dt class="fact-label">{t.common.dateQuickFacts.yearType}</dt>
+      <dd class="fact-value">{yearTypeString}</dd>
+    </div>
+  </dl>
+</section>
+
+<style>
+  .date-quick-facts {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+  }
+
+  .facts-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .facts-header .icon {
+    font-size: 1.125rem !important;
+    color: var(--color-primary);
+  }
+
+  .facts-heading {
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+    margin: 0;
+  }
+
+  @media (min-width: 600px) {
+    .facts-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 992px) {
+    .facts-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+
+  .fact-card {
+    background-color: var(--color-surface-dim);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .fact-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+
+  .fact-value {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-on-surface);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .fact-sub {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-on-surface-variant);
+  }
+
+  .fact-unit {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-on-surface-variant);
+  }
+</style>

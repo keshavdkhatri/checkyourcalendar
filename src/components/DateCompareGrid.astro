@@ -16,13 +16,13 @@ interface Props {
 
 const { conversions, lang = 'en', month } = Astro.props;
 const t = useTranslations(lang);
-const calendarsBase = getLocalizedPath('/calendars', lang);
 ---
 
 <div class="calendar-bento-grid">
   {conversions.map((conv, idx) => {
     const isLastAndOdd = idx === conversions.length - 1 && conversions.length % 2 !== 0;
-    const monthUrl = conv.calendarId !== 'gregorian' && month ? getLocalizedPath(`/calendar/${conv.calendarId}/${month}`, lang) : null;
+    const monthUrl = conv.calendarId !== 'gregorian' && month ? getLocalizedPath(`/calendar/${conv.calendarId}/${month}/`, lang) : null;
+    const calendarOverviewUrl = getLocalizedPath(`/calendar/${conv.calendarId}/`, lang);
     return (
       <div class={`grid-item ${isLastAndOdd ? 'span-full' : ''}`}>
         <div class="header-group">
@@ -36,7 +36,7 @@ const calendarsBase = getLocalizedPath('/calendars', lang);
               <span class="link-text">{t.common.viewMonthCalendar}</span>
             </a>
           )}
-          <a href={`${calendarsBase}#${conv.calendarId}`} class="explore-link" aria-label={`Learn how ${conv.name} works`}>
+          <a href={calendarOverviewUrl} class="explore-link" aria-label={`Learn how ${conv.name} works`}>
             {t.hero.howCalendarWorks}
           </a>
         </div>

@@ -86,11 +86,15 @@ const currentYearFormattedDate = currentYearOccurrence
 const currentYearIso = currentYearOccurrence
   ? `${currentYearOccurrence.year}-${String(currentYearOccurrence.month).padStart(2, '0')}-${String(currentYearOccurrence.day).padStart(2, '0')}`
   : null;
+const pageTitle = `${observance.name} Dates (${startYear}–${endYear})`;
+const pageDescription = currentYearFormattedDate
+  ? `${observance.name} dates for ${startYear}–${endYear}. In ${BUILD_YEAR}, it occurs on ${currentYearFormattedDate}. ${observance.shortDescription}`
+  : `${observance.name} dates across ${startYear}–${endYear}. ${observance.shortDescription}`;
 ---
 
 <Layout 
-  title={observance.name} 
-  description={observance.shortDescription}
+  title={pageTitle} 
+  description={pageDescription}
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Observances', url: '/observances/' },

@@ -4,9 +4,13 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import DateCompareGrid from '../../components/DateCompareGrid.astro';
 import ObservanceCard from '../../components/ObservanceCard.astro';
+import DateQuickFacts from '../../components/DateQuickFacts.astro';
+import SameDateAcrossYears from '../../components/SameDateAcrossYears.astro';
 import { CalendarRegistry } from '../../engines/calendar/registry';
 import { ObservanceEngine } from '../../engines/observance/engine';
 import { SUPPORTED_YEARS } from '../../config/years';
+import { formatGregorianDateShort } from '../../i18n/utils';
+import { getDateQuickFacts } from '../../utils/dateFacts';
 
 export async function getStaticPaths() {
   const paths = [];
@@ -73,14 +77,32 @@ const nextDateStr = SUPPORTED_YEARS.includes(nextDate.getFullYear())
   : null;
 
 const monthKey = `${parsedDate.year}-${String(parsedDate.month).padStart(2, '0')}`;
+
+const breadcrumbDate = formatGregorianDateShort(parsedDate, 'en');
+const facts = getDateQuickFacts(parsedDate, 'en');
+const primaryObsName = dateObservances[0]?.name;
+
+let metaTitle = `${dateTitle}: Calendar Conversions`;
+if (primaryObsName) {
+  if (primaryObsName.length <= 32) {
+    metaTitle = `${dateTitle} (${primaryObsName})`;
+  } else {
+    metaTitle = `${dateTitle} – Observances & Conversions`;
+  }
+}
+
+let metaDescription = `${dateTitle}. Day ${facts.dayOfYear} of ${parsedDate.year}, Week ${facts.isoWeek}. View date conversions in Vikram Samvat, Hijri, Hebrew, Saka, Persian, Chinese, and Coptic calendars.`;
+if (primaryObsName) {
+  metaDescription = `${dateTitle}. Features ${primaryObsName}. View date conversions in Vikram Samvat, Hijri, Hebrew, Saka, Persian, Chinese, and Coptic calendars.`;
+}
 ---
 
 <Layout 
-  title={dateTitle} 
-  description={`Explore calendar conversions and cultural observances for the date ${dateTitle}.`}
+  title={metaTitle} 
+  description={metaDescription}
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'Date Detail', url: `/date/${date}/` }
+    { name: breadcrumbDate, url: `/date/${date}/` }
   ]}
 >
   <Header />
@@ -89,7 +111,7 @@ const monthKey = `${parsedDate.year}-${String(parsedDate.month).padStart(2, '0')
   <nav class="container breadcrumbs" aria-label="Breadcrumb">
     <ol class="breadcrumb-list">
       <li class="breadcrumb-item"><a href="/">Home</a></li>
-      <li class="breadcrumb-item active" aria-current="page"><span class="material-symbols-outlined separator">chevron_right</span>Date Detail</li>
+      <li class="breadcrumb-item active" aria-current="page"><span class="material-symbols-outlined separator">chevron_right</span>{breadcrumbDate}</li>
     </ol>
   </nav>
 
@@ -126,7 +148,11 @@ const monthKey = `${parsedDate.year}-${String(parsedDate.month).padStart(2, '0')
           )}
         </div>
       </div>
+
+      <SameDateAcrossYears currentDate={parsedDate} lang="en" />
     </section>
+
+    <DateQuickFacts date={parsedDate} lang="en" />
 
     <!-- Content Grid -->
     <div class="content-grid">

@@ -140,11 +140,23 @@ const verificationStatusLabels: Record<string, string> = {
 const hasSourcesOrVerification = Boolean(
   (rawObservance.sources && rawObservance.sources.length > 0) || rawObservance.verificationStatus
 );
+
+const pageTitle = lang === 'hi'
+  ? `${obsName} तिथियां (${startYearIndic}–${endYearIndic})`
+  : `${obsName} તારીખો (${startYearIndic}–${endYearIndic})`;
+
+const pageDesc = currentYearFormattedDate
+  ? (lang === 'hi'
+      ? `${obsName} की ${startYearIndic}–${endYearIndic} की तिथियां। ${currentYearIndic} में यह ${currentYearFormattedDate} को है। ${obsDesc}`
+      : `${obsName} ની ${startYearIndic}–${endYearIndic} ની તારીખો. ${currentYearIndic} માં આ ${currentYearFormattedDate} ના રોજ આવે છે. ${obsDesc}`)
+  : (lang === 'hi'
+      ? `${obsName} की ${startYearIndic}–${endYearIndic} की तिथियां और कैलेंडर विवरण। ${obsDesc}`
+      : `${obsName} ની ${startYearIndic}–${endYearIndic} ની તારીખો અને કેલેન્ડર વિગતો. ${obsDesc}`);
 ---
 
 <Layout 
-  title={obsName} 
-  description={obsDesc}
+  title={pageTitle} 
+  description={pageDesc}
   lang={lang}
   breadcrumbs={[
     { name: t.common.breadcrumbsHome, url: `/${lang}/` },

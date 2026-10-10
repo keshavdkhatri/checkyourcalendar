@@ -4,12 +4,15 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import DateCompareGrid from '../../../components/DateCompareGrid.astro';
 import ObservanceCard from '../../../components/ObservanceCard.astro';
+import DateQuickFacts from '../../../components/DateQuickFacts.astro';
+import SameDateAcrossYears from '../../../components/SameDateAcrossYears.astro';
 import { CalendarRegistry } from '../../../engines/calendar/registry';
 import { ObservanceEngine } from '../../../engines/observance/engine';
-import { useTranslations, formatGregorianDate } from '../../../i18n/utils';
+import { useTranslations, formatGregorianDate, formatGregorianDateShort } from '../../../i18n/utils';
 import { getLocalizedCalendarInfo, formatLocalizedCalendarDate } from '../../../i18n/calendarTranslations';
 import { getLocalizedObservance } from '../../../i18n/observanceTranslations';
 import { SUPPORTED_YEARS } from '../../../config/years';
+import { getDateQuickFacts } from '../../../utils/dateFacts';
 import type { Locale } from '../../../i18n/types';
 
 export async function getStaticPaths() {
@@ -83,22 +86,46 @@ const nextDateStr = SUPPORTED_YEARS.includes(nextDate.getFullYear())
 
 const monthKey = `${parsedDate.year}-${String(parsedDate.month).padStart(2, '0')}`;
 
-const breadcrumbDateDetail = lang === 'hi' ? 'तिथि विवरण' : 'તારીખ વિગત';
+const breadcrumbDate = formatGregorianDateShort(parsedDate, lang);
+const facts = getDateQuickFacts(parsedDate, lang);
+const primaryObsName = dateObservances[0]?.name;
+
 const dateSubtitle = lang === 'hi'
   ? 'इस तिथि पर विश्व कैलेंडरों में रूपांतरण और प्रमुख सांस्कृतिक पर्व'
   : 'આ તારીખે વિશ્વ કેલેન્ડરોમાં રૂપાંતરણ અને સાંસ્કૃતિક પર્વો';
-const metaDescription = lang === 'hi'
-  ? `${dateTitle} के लिए सभी प्रमुख कैलेंडर प्रणालियों में रूपांतरण और सांस्कृतिक पर्व।`
-  : `${dateTitle} માટે તમામ મુખ્ય કેલેન્ડર પ્રણાલીઓમાં રૂપાંતરણ અને સાંસ્કૃતિક પર્વો.`;
+
+let pageTitle = lang === 'hi'
+  ? `${dateTitle} – कैलेंडर रूपांतरण`
+  : `${dateTitle} – કેલેન્ડર રૂપાંતરણ`;
+
+if (primaryObsName) {
+  if (primaryObsName.length <= 25) {
+    pageTitle = `${dateTitle} (${primaryObsName})`;
+  } else {
+    pageTitle = lang === 'hi'
+      ? `${dateTitle} – प्रमुख पर्व और रूपांतरण`
+      : `${dateTitle} – મુખ્ય પર્વ અને રૂપાંતરણ`;
+  }
+}
+
+let pageDesc = lang === 'hi'
+  ? `${dateTitle}। वर्ष का दिन ${facts.dayOfYearStr}, सप्ताह ${facts.isoWeekStr}। विक्रम संवत, हिजरी, शक, हिब्रू और अन्य कैलेंडरों में तिथि रूपांतरण और विवरण देखें।`
+  : `${dateTitle}. વર્ષનો દિવસ ${facts.dayOfYearStr}, સપ્તાહ ${facts.isoWeekStr}. વિક્રમ સંવત, હિજરી, શક, હિબ્રૂ અને અન્ય કેલેન્ડરોમાં તારીખ રૂપાંતરણ અને વિગતો જુઓ.`;
+
+if (primaryObsName) {
+  pageDesc = lang === 'hi'
+    ? `${dateTitle} (${primaryObsName})। विक्रम संवत, हिजरी, शक, हिब्रू और अन्य विश्व कैलेंडरों में आज की तिथि का रूपांतरण और सांस्कृतिक विवरण।`
+    : `${dateTitle} (${primaryObsName}). વિક્રમ સંવત, હિજરી, શક, હિબ્રૂ અને અન્ય વિશ્વ કેલેન્ડરોમાં આ તારીખનું રૂપાંતરણ અને સાંસ્કૃતિક વિગતો.`;
+}
 ---
 
 <Layout 
-  title={dateTitle} 
-  description={metaDescription}
+  title={pageTitle} 
+  description={pageDesc}
   lang={lang}
   breadcrumbs={[
     { name: t.common.breadcrumbsHome, url: `/${lang}/` },
-    { name: breadcrumbDateDetail, url: `/${lang}/date/${date}/` }
+    { name: breadcrumbDate, url: `/${lang}/date/${date}/` }
   ]}
 >
   <Header lang={lang} />
@@ -107,7 +134,7 @@ const metaDescription = lang === 'hi'
   <nav class="container breadcrumbs" aria-label="Breadcrumb">
     <ol class="breadcrumb-list">
       <li class="breadcrumb-item"><a href={`/${lang}`}>{t.common.breadcrumbsHome}</a></li>
-      <li class="breadcrumb-item active" aria-current="page"><span class="material-symbols-outlined separator">chevron_right</span>{breadcrumbDateDetail}</li>
+      <li class="breadcrumb-item active" aria-current="page"><span class="material-symbols-outlined separator">chevron_right</span>{breadcrumbDate}</li>
     </ol>
   </nav>
 
@@ -144,7 +171,11 @@ const metaDescription = lang === 'hi'
           )}
         </div>
       </div>
+
+      <SameDateAcrossYears currentDate={parsedDate} lang={lang} />
     </section>
+
+    <DateQuickFacts date={parsedDate} lang={lang} />
 
     <!-- Content Grid -->
     <div class="content-grid">

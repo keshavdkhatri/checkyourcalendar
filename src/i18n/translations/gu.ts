@@ -80,6 +80,18 @@ export const gu: TranslationSchema = {
     verifiedReference: 'પ્રમાણિત સંદર્ભ માનક',
     provisionalReference: 'કામચલાઉ ગણતરી',
     documentedReferences: 'દસ્તાવેજીકૃત સંદર્ભો',
+    dateQuickFacts: {
+      heading: 'ઝડપી તારીખ વિગતો',
+      dayOfWeek: 'અઠવાડિયાનો વાર',
+      dayOfYear: 'વર્ષનો દિવસ',
+      daysRemaining: 'વર્ષમાં બાકી દિવસો',
+      weekNumber: 'સપ્તાહ ક્રમ',
+      yearType: 'વર્ષનો પ્રકાર',
+      leapYear: 'લિપ વર્ષ (૩૬૬ દિવસ)',
+      commonYear: 'સામાન્ય વર્ષ (૩૬૫ દિવસ)',
+      daysSuffix: 'દિવસ',
+      sameDateAcrossYears: 'અન્ય વર્ષોમાં આ જ તારીખ',
+    },
   },
   directories: {
     calendarsTitle: 'કેલેન્ડર - એક્સપ્લોરર',

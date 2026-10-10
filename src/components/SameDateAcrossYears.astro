@@ -1,0 +1,132 @@
+---
+import type { Locale } from '../i18n/types';
+import { SUPPORTED_YEARS } from '../config/years';
+import { getLocalizedPath, useTranslations } from '../i18n/utils';
+import { isValidDate } from '../utils/dateFacts';
+import { toIndicDigits } from '../i18n/calendarTranslations';
+
+interface Props {
+  currentDate: { year: number; month: number; day: number };
+  lang?: Locale;
+}
+
+const { currentDate, lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const localeTag = lang === 'hi' ? 'hi-IN' : lang === 'gu' ? 'gu-IN' : 'en-US';
+
+const yearItems = SUPPORTED_YEARS.map(y => {
+  const valid = isValidDate(y, currentDate.month, currentDate.day);
+  if (!valid) return null;
+
+  const isCurrent = y === currentDate.year;
+  const jsDate = new Date(y, currentDate.month - 1, currentDate.day);
+  const weekdayShort = new Intl.DateTimeFormat(localeTag, { weekday: 'short' }).format(jsDate);
+  const mStr = String(currentDate.month).padStart(2, '0');
+  const dStr = String(currentDate.day).padStart(2, '0');
+  const href = getLocalizedPath(`/date/${y}-${mStr}-${dStr}/`, lang);
+  const yearDisplay = toIndicDigits(y, lang);
+
+  return {
+    year: y,
+    yearDisplay,
+    weekdayShort,
+    isCurrent,
+    href
+  };
+}).filter((item): item is NonNullable<typeof item> => Boolean(item));
+---
+
+<nav class="same-date-nav" aria-label={t.common.dateQuickFacts.sameDateAcrossYears}>
+  <span class="nav-label">{t.common.dateQuickFacts.sameDateAcrossYears}:</span>
+  <div class="years-pill-list">
+    {yearItems.map(item => (
+      item.isCurrent ? (
+        <span class="year-pill current" aria-current="page">
+          <span class="year-num">{item.yearDisplay}</span>
+          <span class="year-day">({item.weekdayShort})</span>
+        </span>
+      ) : (
+        <a href={item.href} class="year-pill link" title={`${item.yearDisplay} (${item.weekdayShort})`}>
+          <span class="year-num">{item.yearDisplay}</span>
+          <span class="year-day">({item.weekdayShort})</span>
+        </a>
+      )
+    ))}
+  </div>
+</nav>
+
+<style>
+  .same-date-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: var(--spacing-sm);
+    padding-top: var(--spacing-xs);
+  }
+
+  @media (min-width: 640px) {
+    .same-date-nav {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+  }
+
+  .nav-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .years-pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .year-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.8125rem;
+    text-decoration: none;
+    line-height: 1.4;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .year-pill.link {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline);
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+
+  .year-pill.link:hover {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    border-color: var(--color-primary);
+  }
+
+  .year-pill.current {
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 600;
+    cursor: default;
+  }
+
+  .year-num {
+    font-weight: 600;
+  }
+
+  .year-day {
+    font-size: 0.75rem;
+    opacity: 0.9;
+  }
+</style>

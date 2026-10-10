@@ -108,6 +108,13 @@ describe('i18n URL & Path Helpers', () => {
       expect(dict.common.yesterday).toBeTruthy();
       expect(dict.common.tomorrow).toBeTruthy();
       expect(dict.common.relatedObservances).toBeTruthy();
+      expect(dict.common.dateQuickFacts.heading).toBeTruthy();
+      expect(dict.common.dateQuickFacts.dayOfWeek).toBeTruthy();
+      expect(dict.common.dateQuickFacts.dayOfYear).toBeTruthy();
+      expect(dict.common.dateQuickFacts.daysRemaining).toBeTruthy();
+      expect(dict.common.dateQuickFacts.weekNumber).toBeTruthy();
+      expect(dict.common.dateQuickFacts.yearType).toBeTruthy();
+      expect(dict.common.dateQuickFacts.sameDateAcrossYears).toBeTruthy();
     }
   });
 });

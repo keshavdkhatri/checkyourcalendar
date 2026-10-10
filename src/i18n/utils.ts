@@ -104,3 +104,18 @@ export function formatGregorianDate(date: { year: number; month: number; day: nu
     day: 'numeric'
   }).format(jsDate);
 }
+
+/**
+ * Formats a Gregorian date without the weekday for breadcrumbs and compact UI.
+ * e.g. "October 2, 2026" / "2 अक्तूबर 2026" / "2 ઑક્ટોબર, 2026"
+ */
+export function formatGregorianDateShort(date: { year: number; month: number; day: number }, locale: Locale = 'en'): string {
+  const jsDate = new Date(date.year, date.month - 1, date.day);
+  const localeTag = locale === 'hi' ? 'hi-IN' : locale === 'gu' ? 'gu-IN' : 'en-US';
+  return new Intl.DateTimeFormat(localeTag, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  }).format(jsDate);
+}
+

@@ -80,6 +80,18 @@ export const hi: TranslationSchema = {
     verifiedReference: 'सत्यापित संदर्भ मानक',
     provisionalReference: 'अस्थायी / अनंतिम गणना',
     documentedReferences: 'प्रलेखित संदर्भ',
+    dateQuickFacts: {
+      heading: 'त्वरित तिथि तथ्य',
+      dayOfWeek: 'सप्ताह का दिन',
+      dayOfYear: 'वर्ष का दिन',
+      daysRemaining: 'वर्ष में शेष दिन',
+      weekNumber: 'सप्ताह संख्या',
+      yearType: 'वर्ष का प्रकार',
+      leapYear: 'लीप वर्ष (३६६ दिन)',
+      commonYear: 'सामान्य वर्ष (३६५ दिन)',
+      daysSuffix: 'दिन',
+      sameDateAcrossYears: 'अन्य वर्षों में यही तिथि',
+    },
   },
   directories: {
     calendarsTitle: 'कैलेंडर - अन्वेषक',

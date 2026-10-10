@@ -85,6 +85,18 @@ export interface TranslationSchema {
     verifiedReference: string;
     provisionalReference: string;
     documentedReferences: string;
+    dateQuickFacts: {
+      heading: string;
+      dayOfWeek: string;
+      dayOfYear: string;
+      daysRemaining: string;
+      weekNumber: string;
+      yearType: string;
+      leapYear: string;
+      commonYear: string;
+      daysSuffix: string;
+      sameDateAcrossYears: string;
+    };
   };
 
   // Directories & Metadata
