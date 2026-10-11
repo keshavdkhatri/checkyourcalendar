@@ -6,6 +6,7 @@ export interface TranslationSchema {
     today: string;
     calendars: string;
     observances: string;
+    guides: string;
     about: string;
     search: string;
     contact: string;
@@ -16,6 +17,7 @@ export interface TranslationSchema {
     todayDesc: string;
     calendarsDesc: string;
     observancesDesc: string;
+    guidesDesc: string;
     aboutDesc: string;
     searchDir: string;
     contactFeedback: string;
@@ -138,6 +140,15 @@ export interface TranslationSchema {
     resultsFor: string;
     noResults: string;
     tryDifferent: string;
+  };
+  guides: {
+    title: string;
+    metaDesc: string;
+    heading: string;
+    intro: string;
+    readGuide: string;
+    updatedOn: string;
+    calendarMechanics: string;
   };
 
   // Footer

@@ -191,6 +191,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/national/" />
   </url>
   <url>
+    <loc>https://checkyourcalendar.com/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/guides/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/guides/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/guides/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/guides/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/guides/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/guides/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/guides/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/guides/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/guides/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/guides/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/guides/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/guides/" />
+  </url>
+  <url>
     <loc>https://checkyourcalendar.com/about/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/about/" />
     <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/about/" />
@@ -40866,5 +40887,26 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/date/2028-12-31/" />
     <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/date/2028-12-31/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/date/2028-12-31/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/guide/why-traditional-holiday-dates-change/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/guide/why-traditional-holiday-dates-change/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/guide/why-traditional-holiday-dates-change/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/guide/why-traditional-holiday-dates-change/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/guide/why-traditional-holiday-dates-change/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/guide/why-traditional-holiday-dates-change/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/guide/why-traditional-holiday-dates-change/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/guide/why-traditional-holiday-dates-change/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/guide/why-traditional-holiday-dates-change/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/guide/why-traditional-holiday-dates-change/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/guide/why-traditional-holiday-dates-change/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/guide/why-traditional-holiday-dates-change/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/guide/why-traditional-holiday-dates-change/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/guide/why-traditional-holiday-dates-change/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/guide/why-traditional-holiday-dates-change/" />
   </url>
 </urlset>

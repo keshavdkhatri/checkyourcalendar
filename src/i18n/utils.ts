@@ -47,7 +47,7 @@ export function getCleanPath(pathname: string): string {
 export function getLocalizedPath(pathname: string, targetLocale: Locale): string {
   const cleanPath = getCleanPath(pathname);
 
-  // Fallback for de-scoped English-only features (e.g. stories)
+  // Fallback for permanently de-scoped English-only features
   if (cleanPath.startsWith('/stories') || cleanPath.startsWith('/story/')) {
     if (targetLocale === 'en') return cleanPath;
     return targetLocale === 'hi' ? '/hi' : '/gu';
@@ -70,12 +70,13 @@ export function getLocalizedPath(pathname: string, targetLocale: Locale): string
 export function getHreflangLinks(currentUrl: URL | string, siteOrigin: string = 'https://checkyourcalendar.com') {
   const pathname = typeof currentUrl === 'string' ? currentUrl : currentUrl.pathname;
   const cleanPath = getCleanPath(pathname);
+  const normalizedPath = cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`;
 
-  // If path is stories (English-only), only emit self canonical
+  // If path is stories (permanently de-scoped), only emit self canonical and x-default
   if (cleanPath.startsWith('/stories') || cleanPath.startsWith('/story/')) {
     return [
-      { lang: 'en', href: `${siteOrigin}${cleanPath}` },
-      { lang: 'x-default', href: `${siteOrigin}${cleanPath}` },
+      { lang: 'en', href: `${siteOrigin}${normalizedPath}` },
+      { lang: 'x-default', href: `${siteOrigin}${normalizedPath}` },
     ];
   }
 

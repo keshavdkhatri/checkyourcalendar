@@ -86,6 +86,19 @@ describe('i18n URL & Path Helpers', () => {
     expect(getLocalizedPath('/stories', 'hi')).toBe('/hi');
     expect(getLocalizedPath('/story/janmashtami', 'gu')).toBe('/gu');
     expect(getLocalizedPath('/stories', 'en')).toBe('/stories');
+
+    // Localized guide checks
+    expect(getLocalizedPath('/guide/why-traditional-holiday-dates-change/', 'hi')).toBe('/hi/guide/why-traditional-holiday-dates-change/');
+    expect(getLocalizedPath('/guide/why-traditional-holiday-dates-change/', 'gu')).toBe('/gu/guide/why-traditional-holiday-dates-change/');
+    expect(getLocalizedPath('/guide/why-traditional-holiday-dates-change/', 'en')).toBe('/guide/why-traditional-holiday-dates-change/');
+
+    // Localized guides index checks
+    expect(getLocalizedPath('/guides', 'hi')).toBe('/hi/guides');
+    expect(getLocalizedPath('/guides', 'gu')).toBe('/gu/guides');
+    expect(getLocalizedPath('/guides', 'en')).toBe('/guides');
+    expect(getLocalizedPath('/guides/', 'hi')).toBe('/hi/guides/');
+    expect(getLocalizedPath('/guides/', 'gu')).toBe('/gu/guides/');
+    expect(getLocalizedPath('/guides/', 'en')).toBe('/guides/');
   });
 
   it('should build 4 hreflang entries for standard routes', () => {
@@ -95,6 +108,22 @@ describe('i18n URL & Path Helpers', () => {
     expect(links.find(l => l.lang === 'hi')?.href).toBe('https://checkyourcalendar.com/hi/date/2026-08-24');
     expect(links.find(l => l.lang === 'gu')?.href).toBe('https://checkyourcalendar.com/gu/date/2026-08-24');
     expect(links.find(l => l.lang === 'x-default')?.href).toBe('https://checkyourcalendar.com/date/2026-08-24');
+
+    // Localized guide route emits en, hi, gu, and x-default
+    const guideLinks = getHreflangLinks('/guide/why-traditional-holiday-dates-change/');
+    expect(guideLinks.length).toBe(4);
+    expect(guideLinks.find(l => l.lang === 'en')?.href).toBe('https://checkyourcalendar.com/guide/why-traditional-holiday-dates-change/');
+    expect(guideLinks.find(l => l.lang === 'hi')?.href).toBe('https://checkyourcalendar.com/hi/guide/why-traditional-holiday-dates-change/');
+    expect(guideLinks.find(l => l.lang === 'gu')?.href).toBe('https://checkyourcalendar.com/gu/guide/why-traditional-holiday-dates-change/');
+    expect(guideLinks.find(l => l.lang === 'x-default')?.href).toBe('https://checkyourcalendar.com/guide/why-traditional-holiday-dates-change/');
+
+    // Localized guides index route emits en, hi, gu, and x-default
+    const guidesLinks = getHreflangLinks('/guides/');
+    expect(guidesLinks.length).toBe(4);
+    expect(guidesLinks.find(l => l.lang === 'en')?.href).toBe('https://checkyourcalendar.com/guides/');
+    expect(guidesLinks.find(l => l.lang === 'hi')?.href).toBe('https://checkyourcalendar.com/hi/guides/');
+    expect(guidesLinks.find(l => l.lang === 'gu')?.href).toBe('https://checkyourcalendar.com/gu/guides/');
+    expect(guidesLinks.find(l => l.lang === 'x-default')?.href).toBe('https://checkyourcalendar.com/guides/');
   });
 
   it('should provide complete UI dictionary for all locales', () => {
@@ -103,6 +132,9 @@ describe('i18n URL & Path Helpers', () => {
       expect(dict.nav.today).toBeTruthy();
       expect(dict.nav.calendars).toBeTruthy();
       expect(dict.nav.observances).toBeTruthy();
+      expect(dict.nav.guides).toBeTruthy();
+      expect(dict.nav.guidesDesc).toBeTruthy();
+      expect(dict.nav.about).toBeTruthy();
       expect(dict.hero.featuredDate).toBeTruthy();
       expect(dict.hero.introCopy).toBeTruthy();
       expect(dict.common.yesterday).toBeTruthy();
@@ -116,6 +148,15 @@ describe('i18n URL & Path Helpers', () => {
       expect(dict.common.dateQuickFacts.weekNumber).toBeTruthy();
       expect(dict.common.dateQuickFacts.yearType).toBeTruthy();
       expect(dict.common.dateQuickFacts.sameDateAcrossYears).toBeTruthy();
+
+      // Guides dictionary
+      expect(dict.guides.title).toBeTruthy();
+      expect(dict.guides.metaDesc).toBeTruthy();
+      expect(dict.guides.heading).toBeTruthy();
+      expect(dict.guides.intro).toBeTruthy();
+      expect(dict.guides.readGuide).toBeTruthy();
+      expect(dict.guides.updatedOn).toBeTruthy();
+      expect(dict.guides.calendarMechanics).toBeTruthy();
     }
   });
 });

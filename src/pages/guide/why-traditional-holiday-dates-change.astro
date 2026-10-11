@@ -1,0 +1,867 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const pageTitle = "Why Traditional Holiday Dates Change Every Year on the Gregorian Calendar";
+const pageDescription = "Discover why traditional cultural and religious holidays move across Gregorian dates each year, and how solar, lunar, and lunisolar calendar systems track time.";
+const canonicalUrl = "https://checkyourcalendar.com/guide/why-traditional-holiday-dates-change/";
+---
+
+<Layout 
+  title={pageTitle} 
+  description={pageDescription}
+  canonicalUrl={canonicalUrl}
+  type="article"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Guides', url: '/guides/' },
+    { name: pageTitle, url: '/guide/why-traditional-holiday-dates-change/' }
+  ]}
+>
+  <Header activeTab="guides" />
+
+  <!-- Breadcrumbs -->
+  <nav class="container breadcrumbs" aria-label="Breadcrumb">
+    <ol class="breadcrumb-list">
+      <li class="breadcrumb-item"><a href="/">Home</a></li>
+      <li class="breadcrumb-item"><span class="material-symbols-outlined separator">chevron_right</span><a href="/guides/">Guides</a></li>
+      <li class="breadcrumb-item active" aria-current="page"><span class="material-symbols-outlined separator">chevron_right</span>Why Traditional Holiday Dates Change</li>
+    </ol>
+  </nav>
+
+  <main class="container main-content">
+    <article class="editorial-article">
+      <header class="article-header">
+        <span class="guide-badge">Calendar Science & Cultural Heritage</span>
+        <h1 class="article-title">{pageTitle}</h1>
+        <p class="article-subtitle">
+          The astronomical mechanics behind solar, lunar, and lunisolar festivals—and why they seem to wander across the civil calendar.
+        </p>
+        <div class="article-meta">
+          <span class="meta-item">
+            <span class="material-symbols-outlined icon">schedule</span>
+            <span>8 min read</span>
+          </span>
+          <span class="meta-item">
+            <span class="material-symbols-outlined icon">verified</span>
+            <span>Astronomical & Calendar Verified</span>
+          </span>
+          <span class="meta-item">
+            <span class="material-symbols-outlined icon">domain</span>
+            <span>CheckYourCalendar Editorial</span>
+          </span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <!-- Lead Section -->
+        <p class="lead">
+          Every year, millions of people ask the same questions when planning their calendars: <em>Why is Diwali celebrated in late October one year, but mid-November the next? Why does Ramadan begin 10 to 11 days earlier every single year? Why does Easter Sunday shift between late March and late April?</em>
+        </p>
+
+        <p>
+          To someone who measures time exclusively through the standard civil Gregorian calendar, these holidays appear to wander unpredictably. But from the astronomical and cultural perspective of the traditions that observe them, <strong>the holiday never moves at all</strong>. 
+        </p>
+
+        <p>
+          Within its own timekeeping system, every traditional observance arrives on the exact same date, month, and lunar phase every single year. The apparent shift is an optical illusion created by translating non-solar or non-Gregorian reckoning onto the modern civil calendar.
+        </p>
+
+        <!-- Section 1 -->
+        <h2>The Root of the Difference: The Gregorian Calendar is Strictly Solar</h2>
+        <p>
+          To understand why holiday dates change, we first have to understand the ruler we are measuring them with. The standard global civil calendar—the Gregorian calendar—is a <strong>pure solar calendar</strong>.
+        </p>
+        <p>
+          Its sole astronomical objective is to measure the <strong>tropical year</strong>: the time it takes the Earth to complete one full orbit around the Sun (approximately 365.2422 days). The Gregorian calendar’s leap-year rules are engineered to keep the vernal equinox locked near March 21, ensuring that winter, spring, summer, and autumn remain fixed in their designated months century after century.
+        </p>
+        <p>
+          Crucially, the twelve Gregorian months (January through December) have arbitrary lengths of 28 to 31 days. <strong>They have zero relationship to the phases of the Moon.</strong> Full moons and new moons occur on different numerical days of the Gregorian month every cycle.
+        </p>
+        <p>
+          However, most of humanity’s ancient religious, cultural, and agricultural traditions did not originate using arbitrary solar month divisions. Instead, they developed calendars anchored to different celestial rhythms: the phases of the Moon, the interplay between the Sun and Moon, or specific agricultural seasons.
+        </p>
+
+        <!-- Section 2 -->
+        <h2>Three Paths Through Time: Solar, Lunar, and Lunisolar Calendars</h2>
+        <p>
+          World timekeeping systems generally fall into three distinct astronomical architectures:
+        </p>
+
+        <div class="system-cards-grid">
+          <div class="system-card solar-card">
+            <div class="system-card-header">
+              <span class="material-symbols-outlined icon">wb_sunny</span>
+              <h3>Solar Calendars</h3>
+            </div>
+            <p class="system-card-cycle">Tracks Earth’s orbit around the Sun (~365.24 days)</p>
+            <p class="system-card-desc">
+              Months reflect seasonal milestones. Holidays stay on fixed Gregorian dates, shifting by at most one day due to leap years.
+            </p>
+            <div class="system-card-examples">
+              <strong>Examples:</strong>
+              <ul>
+                <li><a href="/calendar/persian/">Persian / Solar Hijri</a> (anchored to the Spring Equinox)</li>
+                <li><a href="/calendar/indian-saka/">Indian National Saka</a></li>
+                <li>Gregorian Civil Calendar</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="system-card lunar-card">
+            <div class="system-card-header">
+              <span class="material-symbols-outlined icon">dark_mode</span>
+              <h3>Pure Lunar Calendars</h3>
+            </div>
+            <p class="system-card-cycle">Tracks 12 lunar cycles (~354.36 days)</p>
+            <p class="system-card-desc">
+              Months strictly follow new moon crescents. Because 12 lunar months fall 10–11 days short of the solar year, holidays advance through all four seasons over a 33-year cycle.
+            </p>
+            <div class="system-card-examples">
+              <strong>Examples:</strong>
+              <ul>
+                <li><a href="/calendar/islamic-civil/">Islamic Hijri Calendar</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="system-card lunisolar-card">
+            <div class="system-card-header">
+              <span class="material-symbols-outlined icon">brightness_6</span>
+              <h3>Lunisolar Calendars</h3>
+            </div>
+            <p class="system-card-cycle">Harmonizes Moon phases with the solar year</p>
+            <p class="system-card-desc">
+              Months follow lunar cycles, but periodic leap months (intercalation) are added every 2–3 years to keep holidays anchored to their agricultural seasons.
+            </p>
+            <div class="system-card-examples">
+              <strong>Examples:</strong>
+              <ul>
+                <li><a href="/calendar/hindu-vikram/">Hindu Vikram Samvat</a></li>
+                <li><a href="/calendar/hebrew/">Hebrew Calendar</a></li>
+                <li><a href="/calendar/chinese/">Chinese Lunisolar Calendar</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3 -->
+        <h2>Why Traditional Observances Move Across Gregorian Dates</h2>
+        <p>
+          When you map a traditional holiday onto the Gregorian calendar, you are converting between two completely different mathematical systems.
+        </p>
+        <p>
+          A single synodic lunar month (from one new moon to the next) averages <strong>29.53059 days</strong>. Twelve lunar months total approximately <strong>354.367 days</strong>. A solar year, by contrast, is approximately <strong>365.2422 days</strong>.
+        </p>
+        <div class="callout-box">
+          <span class="callout-title">The Annual Gap</span>
+          <p>
+            Every single Gregorian year, a twelve-month lunar cycle falls behind the solar year by approximately <strong>10.88 days</strong> (roughly 11 days).
+          </p>
+        </div>
+        <p>
+          Because of this gap, an observance scheduled on a specific lunar date will occur approximately 11 days earlier on the Gregorian calendar the following year.
+        </p>
+        <ul>
+          <li>
+            On a pure lunar calendar like the <a href="/calendar/islamic-civil/">Islamic Hijri calendar</a>, there are no seasonal corrections. As a result, <a href="/observance/eid-al-fitr/">Eid al-Fitr</a> and <a href="/observance/eid-al-adha/">Eid al-Adha</a> move backward through the Gregorian calendar by 10 to 11 days every year. Over the course of 33 solar years, Eid is celebrated in winter, autumn, summer, and spring.
+          </li>
+          <li>
+            On a lunisolar calendar like the <a href="/calendar/hindu-vikram/">Hindu Vikram Samvat</a> or <a href="/calendar/hebrew/">Hebrew calendar</a>, festivals also shift roughly 11 days earlier each regular year—<strong>until a leap month is inserted</strong>. When an extra month is added, the holiday jumps forward by roughly 19 days on the Gregorian calendar, resetting the cycle.
+          </li>
+        </ul>
+
+        <!-- Section 4 -->
+        <h2>Why Lunisolar Observances Stay Roughly Seasonal (The Power of Leap Months)</h2>
+        <p>
+          If lunar months fall behind by 11 days every year, why doesn’t <a href="/observance/diwali/">Diwali</a> eventually end up in May, or <a href="/observance/pesach/">Passover (Pesach)</a> in November?
+        </p>
+        <p>
+          The answer lies in an ancient astronomical technique known as <strong>intercalation</strong>—the deliberate insertion of a leap month.
+        </p>
+        <p>
+          Lunisolar systems recognize that lunar festivals are deeply tied to agricultural seasons. In Hindu tradition, Diwali celebrates the autumn harvest; Holi marks the spring equinox. In Jewish tradition, Passover is biblically commanded to occur in the spring month of <em>Aviv</em>.
+        </p>
+        <p>
+          To maintain this harmony, both cultures developed sophisticated astronomical rules:
+        </p>
+        <ul>
+          <li>
+            <strong>The Metonic Cycle in the Hebrew Calendar:</strong> Ancient astronomers discovered that 19 solar years almost exactly equal 235 lunar months (differing by barely a couple of hours). By adding an extra month (called <em>Adar II</em>) in 7 designated years out of every 19-year cycle (specifically years 3, 6, 8, 11, 14, 17, and 19), the <a href="/calendar/hebrew/">Hebrew calendar</a> stays synchronized with the solar seasons.
+          </li>
+          <li>
+            <strong>Adhik Maas in Vikram Samvat:</strong> In the <a href="/calendar/hindu-vikram/">Hindu Vikram Samvat</a> calendar, an intercalary month called <em>Adhik Maas</em> (or <em>Purushottam Maas</em>) is added approximately every 32.5 months whenever a lunar month elapses without the Sun transitioning into a new zodiac sign (a solar <em>sankranti</em>).
+          </li>
+        </ul>
+        <p>
+          Because of these intercalary adjustments, lunisolar festivals oscillate within a defined <strong>30-to-35-day seasonal window</strong> on the Gregorian calendar, but they never drift outside their intended season.
+        </p>
+
+        <!-- Section 5 -->
+        <h2>Different Rules for Different Traditions</h2>
+        <p>
+          It is a common misconception that all "movable" holidays follow the same mechanism. In reality, different traditions employ distinct mathematical and observational criteria:
+        </p>
+
+        <div class="rules-breakdown">
+          <div class="rule-item">
+            <h3>1. Hindu Observances: Tithi and Udaya Vyapini</h3>
+            <p>
+              In traditional Hindu timekeeping, dates are determined by <em>tithis</em>—lunar days defined by the exact 12-degree angular separation between the Sun and Moon. Because the Moon’s orbital speed varies, a tithi can last anywhere from roughly 19 to 26 hours.
+            </p>
+            <p>
+              Most festivals, such as <a href="/observance/ganesh-chaturthi/">Ganesh Chaturthi</a> or <a href="/observance/rama-navami/">Rama Navami</a>, are observed on the day when the required tithi is active at <strong>local sunrise</strong> (known as <em>Udaya Vyapini</em>). Other observances, such as <a href="/observance/janmashtami/">Krishna Janmashtami</a> or <a href="/observance/maha-shivaratri/">Maha Shivaratri</a>, depend on the tithi prevailing at midnight (<em>Nishita Kaal</em>).
+            </p>
+          </div>
+
+          <div class="rule-item">
+            <h3>2. Christian Observances: The Ecclesiastical Computus</h3>
+            <p>
+              Christian holidays are divided into fixed feasts and movable feasts. Fixed feasts, such as <a href="/observance/christmas/">Christmas</a> (December 25), are solar. Movable feasts, including <a href="/observance/good-friday/">Good Friday</a> and <a href="/observance/easter-sunday/">Easter Sunday</a>, depend on the <strong>computus</strong>—an algorithmic calculation established by the Council of Nicaea in 325 CE.
+            </p>
+            <p>
+              Easter is celebrated on the first Sunday after the ecclesiastical full moon occurring on or after March 21 (the nominal vernal equinox). Because this formula blends solar equinox alignment with a lunar phase cycle, Easter Sunday moves across a 35-day window between March 22 and April 25.
+            </p>
+          </div>
+
+          <div class="rule-item">
+            <h3>3. Islamic Observances: Astronomical Calculation vs. Moon Sighting</h3>
+            <p>
+              In the Islamic calendar, a new month officially begins when the thin crescent moon (<em>hilal</em>) becomes visible after sunset following the astronomical conjunction.
+            </p>
+            <p>
+              To provide consistent multi-year planning and civil conversions, CheckYourCalendar utilizes the recognized <strong>Umm al-Qura astronomical standard</strong>. However, because local religious authorities in different countries rely on physical eye or optical sightings, official festival announcements in certain regions can occasionally vary by one day from civil calculations.
+            </p>
+          </div>
+        </div>
+
+        <!-- Section 6: Practical Comparison Table -->
+        <h2>A Practical Comparison: Tracking Holidays Across 2025–2028</h2>
+        <p>
+          To see these distinct astronomical mechanisms in action, examine how four major world observances behave across the four supported years on CheckYourCalendar:
+        </p>
+
+        <div class="table-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">Observance</th>
+                <th scope="col">Calendar System</th>
+                <th scope="col">2025 Date</th>
+                <th scope="col">2026 Date</th>
+                <th scope="col">2027 Date</th>
+                <th scope="col">2028 Date</th>
+                <th scope="col">Behavior Pattern</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><a href="/observance/diwali/">Diwali</a></strong></td>
+                <td>Lunisolar (Hindu Vikram)</td>
+                <td>Mon, Oct 20</td>
+                <td>Sun, Nov 8</td>
+                <td>Fri, Oct 29</td>
+                <td>Tue, Oct 17</td>
+                <td>Oscillates within late Oct – early Nov window; leap correction prevents seasonal drift.</td>
+              </tr>
+              <tr>
+                <td><strong><a href="/observance/eid-al-fitr/">Eid al-Fitr</a></strong></td>
+                <td>Pure Lunar (Islamic Hijri)</td>
+                <td>Mon, Mar 31</td>
+                <td>Fri, Mar 20</td>
+                <td>Wed, Mar 10</td>
+                <td>Sun, Feb 27</td>
+                <td>Advances ~10 to 11 days earlier each solar year without seasonal reset.</td>
+              </tr>
+              <tr>
+                <td><strong><a href="/observance/easter-sunday/">Easter Sunday</a></strong></td>
+                <td>Ecclesiastical Computus</td>
+                <td>Sun, Apr 20</td>
+                <td>Sun, Apr 5</td>
+                <td>Sun, Mar 28</td>
+                <td>Sun, Apr 16</td>
+                <td>Shifts across a 35-day spring window based on the paschal full moon.</td>
+              </tr>
+              <tr>
+                <td><strong><a href="/observance/nowruz/">Nowruz</a></strong></td>
+                <td>Solar (Persian / Solar Hijri)</td>
+                <td>Fri, Mar 21</td>
+                <td>Sat, Mar 21</td>
+                <td>Sun, Mar 21</td>
+                <td>Mon, Mar 20</td>
+                <td>Locked to the astronomical Spring Equinox; varies by at most 1 day in leap years.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Section 7 -->
+        <h2>What This Means on CheckYourCalendar</h2>
+        <p>
+          At CheckYourCalendar, our mission is to eliminate the mystery and frustration of shifting dates by providing verified, mathematically precise calendar alignments:
+        </p>
+        <ul class="features-list">
+          <li>
+            <strong>Multi-Year Observance Schedules:</strong> On every observance detail page—such as <a href="/observance/diwali/">Diwali</a>, <a href="/observance/eid-al-fitr/">Eid al-Fitr</a>, or <a href="/observance/rosh-hashanah/">Rosh Hashanah</a>—you can view confirmed dates and weekdays across all supported years (2025–2028).
+          </li>
+          <li>
+            <strong>Tradition Discovery Hubs:</strong> Explore festivals grouped by cultural heritage in our <a href="/observances/">Observance Directory</a> and dedicated hubs for <a href="/observances/hindu/">Hindu</a>, <a href="/observances/islamic/">Islamic</a>, <a href="/observances/jewish/">Jewish</a>, <a href="/observances/persian/">Persian</a>, and <a href="/observances/christian/">Christian</a> traditions.
+          </li>
+          <li>
+            <strong>Simultaneous Daily Alignments:</strong> Use our <a href="/date/2026-10-11/">Date Conversion view</a> to select any day on the calendar and instantly see its simultaneous coordinates across 8 world calendar systems.
+          </li>
+          <li>
+            <strong>Calendar System Explorers:</strong> Learn the mechanics, epochs, and month structures of each timekeeping system in our dedicated <a href="/calendars/">Calendar Directory</a>.
+          </li>
+        </ul>
+
+        <!-- Key Takeaways Box -->
+        <div class="key-takeaways">
+          <h3 class="takeaways-title">
+            <span class="material-symbols-outlined icon">lightbulb</span>
+            <span>Key Takeaways</span>
+          </h3>
+          <ul class="takeaways-list">
+            <li><strong>The holiday doesn't move:</strong> Traditional holidays arrive on the exact same date and month of their native calendar every year.</li>
+            <li><strong>The Gregorian calendar is solar:</strong> Its 365-day framework measures Earth’s orbit, with zero correlation to lunar cycles.</li>
+            <li><strong>Pure lunar calendars shift ~11 days yearly:</strong> Without leap months, observances advance through all four seasons over a 33-year cycle.</li>
+            <li><strong>Lunisolar calendars oscillate within seasons:</strong> Periodic leap months (like <em>Adhik Maas</em> or <em>Adar II</em>) ensure festivals stay anchored to their agricultural and climatic roots.</li>
+          </ul>
+        </div>
+
+        <!-- Conclusion -->
+        <h2>Conclusion</h2>
+        <p>
+          Traditional holidays do not move erratically. Rather, they follow precise astronomical and mathematical systems refined by human civilizations over thousands of years.
+        </p>
+        <p>
+          Understanding why these dates shift on the Gregorian calendar helps us appreciate the diverse ways humanity has mapped the dance between the Earth, the Moon, and the Sun. By bridging these systems together, CheckYourCalendar lets you check the date today—and understand what it truly means across the world.
+        </p>
+
+        <!-- CTA Box -->
+        <div class="guide-cta-card">
+          <div class="cta-content">
+            <h3>Explore Observance Dates for 2025–2028</h3>
+            <p>Browse multi-year dates, religious traditions, and cultural contexts across 80+ documented world observances.</p>
+          </div>
+          <a href="/observances/" class="cta-btn">
+            <span>Explore Observance Directory</span>
+            <span class="material-symbols-outlined icon">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .breadcrumbs {
+    padding-top: var(--spacing-sm);
+    padding-bottom: 0;
+  }
+
+  @media (min-width: 640px) {
+    .breadcrumbs {
+      padding-top: var(--spacing-md);
+    }
+  }
+
+  .breadcrumb-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    font-size: 0.8125rem;
+    color: var(--color-on-surface-variant);
+    flex-wrap: wrap;
+    gap: 2px 0;
+  }
+
+  .breadcrumb-item a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .breadcrumb-item.active {
+    color: var(--color-on-background);
+    font-weight: 500;
+  }
+
+  .separator {
+    font-size: 1rem !important;
+    margin: 0 4px;
+    color: var(--color-outline-variant);
+  }
+
+  .main-content {
+    padding-top: var(--spacing-md);
+    padding-bottom: var(--spacing-xl);
+  }
+
+  @media (min-width: 640px) {
+    .main-content {
+      padding-top: var(--spacing-lg);
+      padding-bottom: var(--spacing-xxl);
+    }
+  }
+
+  .editorial-article {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .article-header {
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .guide-badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 3px 10px;
+    background-color: var(--color-secondary-container);
+    color: var(--color-on-secondary-container);
+    border-radius: var(--radius-sm);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .article-title {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    color: var(--color-primary);
+    line-height: 1.25;
+    margin: var(--spacing-xs) 0 4px 0;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  @media (min-width: 640px) {
+    .article-title {
+      font-size: 2.25rem;
+      line-height: 1.2;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .article-title {
+      font-size: 2.5rem;
+    }
+  }
+
+  .article-subtitle {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--color-on-surface-variant);
+    line-height: 1.5;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 640px) {
+    .article-subtitle {
+      font-size: 1.125rem;
+      line-height: 1.55;
+    }
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs) var(--spacing-md);
+    margin-top: var(--spacing-sm);
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--color-outline-variant);
+    font-size: 0.75rem;
+    color: var(--color-on-surface-variant);
+  }
+
+  .meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .meta-item .icon {
+    font-size: 0.9375rem !important;
+    color: var(--color-primary);
+  }
+
+  /* Body Content */
+  .article-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-on-background);
+  }
+
+  @media (min-width: 640px) {
+    .article-body {
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+  }
+
+  .lead {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--color-on-background);
+    font-weight: 500;
+  }
+
+  @media (min-width: 640px) {
+    .lead {
+      font-size: 1.1875rem;
+      line-height: 1.7;
+    }
+  }
+
+  .article-body h2 {
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
+    color: var(--color-primary);
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-xs);
+    border-bottom: 1px solid var(--color-outline-variant);
+    padding-bottom: var(--spacing-xs);
+    line-height: 1.3;
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 640px) {
+    .article-body h2 {
+      font-size: 1.625rem;
+      margin-top: var(--spacing-xl);
+    }
+  }
+
+  .article-body p {
+    margin: 0;
+  }
+
+  .article-body a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .article-body a:hover {
+    color: var(--color-primary-dark, #0b3d91);
+  }
+
+  .article-body ul {
+    margin: 0;
+    padding-left: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  /* 3 Systems Grid */
+  .system-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    margin: var(--spacing-sm) 0;
+  }
+
+  @media (min-width: 640px) {
+    .system-cards-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--spacing-md);
+    }
+  }
+
+  .system-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    min-width: 0;
+  }
+
+  .system-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .system-card-header .icon {
+    font-size: 1.375rem !important;
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .system-card-header h3 {
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    color: var(--color-primary);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .system-card-cycle {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-secondary);
+    margin: 0;
+  }
+
+  .system-card-desc {
+    font-size: 0.8125rem;
+    color: var(--color-on-surface-variant);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .system-card-examples {
+    margin-top: auto;
+    padding-top: var(--spacing-xs);
+    border-top: 1px dashed var(--color-outline-variant);
+    font-size: 0.75rem;
+  }
+
+  .system-card-examples strong {
+    color: var(--color-on-surface);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .system-card-examples ul {
+    padding-left: var(--spacing-md);
+    gap: 2px;
+  }
+
+  /* Callout box */
+  .callout-box {
+    background-color: var(--color-surface-dim);
+    border-left: 4px solid var(--color-primary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: var(--spacing-md);
+    margin: var(--spacing-xs) 0;
+  }
+
+  .callout-title {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .callout-box p {
+    font-size: 0.9375rem;
+    color: var(--color-on-surface);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Rules Breakdown */
+  .rules-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin: var(--spacing-xs) 0;
+  }
+
+  .rule-item {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .rule-item h3 {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    color: var(--color-primary);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .rule-item p {
+    font-size: 0.875rem;
+    color: var(--color-on-surface-variant);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Comparison Table */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    margin: var(--spacing-sm) 0;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+    text-align: left;
+    min-width: 600px;
+  }
+
+  .comparison-table th {
+    background-color: var(--color-surface-dim);
+    color: var(--color-primary);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--color-outline);
+    white-space: nowrap;
+  }
+
+  .comparison-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-outline-variant);
+    color: var(--color-on-surface);
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  .comparison-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .comparison-table tbody tr:hover {
+    background-color: var(--color-surface-dim);
+  }
+
+  /* Features List */
+  .features-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding-left: var(--spacing-lg);
+  }
+
+  .features-list li {
+    line-height: 1.55;
+  }
+
+  /* Key Takeaways Card */
+  .key-takeaways {
+    background-color: var(--color-surface-container-low, var(--color-surface-dim));
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin: var(--spacing-sm) 0;
+  }
+
+  @media (min-width: 640px) {
+    .key-takeaways {
+      padding: var(--spacing-lg);
+    }
+  }
+
+  .takeaways-title {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    color: var(--color-primary);
+    margin: 0 0 var(--spacing-sm) 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .takeaways-title .icon {
+    color: var(--color-secondary);
+    font-size: 1.25rem !important;
+  }
+
+  .takeaways-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    margin: 0;
+    padding-left: var(--spacing-lg);
+    font-size: 0.875rem;
+  }
+
+  .takeaways-list li {
+    line-height: 1.5;
+  }
+
+  /* CTA Card */
+  .guide-cta-card {
+    background-color: var(--color-surface-dim);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: flex-start;
+    margin-top: var(--spacing-lg);
+  }
+
+  @media (min-width: 640px) {
+    .guide-cta-card {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--spacing-lg);
+    }
+  }
+
+  .cta-content h3 {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    color: var(--color-primary);
+    margin: 0 0 4px 0;
+  }
+
+  .cta-content p {
+    font-size: 0.8125rem;
+    color: var(--color-on-surface-variant);
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary, #ffffff) !important;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+    min-height: 38px;
+    touch-action: manipulation;
+    transition: background-color 0.2s ease;
+  }
+
+  .cta-btn:hover {
+    background-color: var(--color-primary-dark, #0b3d91);
+  }
+
+  .cta-btn .icon {
+    font-size: 1rem !important;
+  }
+</style>

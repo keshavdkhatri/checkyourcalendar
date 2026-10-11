@@ -3,7 +3,7 @@ import type { Locale } from '../i18n/types';
 import { useTranslations, getLocalizedPath, LOCALES } from '../i18n/utils';
 
 interface Props {
-  activeTab?: 'today' | 'calendars' | 'observances' | 'stories' | 'about' | 'search' | 'contact';
+  activeTab?: 'today' | 'calendars' | 'observances' | 'guides' | 'stories' | 'about' | 'search' | 'contact';
   lang?: Locale;
 }
 
@@ -14,6 +14,7 @@ const currentPath = Astro.url.pathname;
 const homeHref = getLocalizedPath('/', lang);
 const calendarsHref = getLocalizedPath('/calendars', lang);
 const observancesHref = getLocalizedPath('/observances', lang);
+const guidesHref = getLocalizedPath('/guides', lang);
 const aboutHref = getLocalizedPath('/about', lang);
 const searchAction = getLocalizedPath('/search', lang);
 const contactHref = getLocalizedPath('/contact', lang);
@@ -36,6 +37,9 @@ const contactHref = getLocalizedPath('/contact', lang);
       </a>
       <a href={observancesHref} class={`nav-link ${activeTab === 'observances' ? 'active' : ''}`}>
         {t.nav.observances}
+      </a>
+      <a href={guidesHref} class={`nav-link ${activeTab === 'guides' ? 'active' : ''}`}>
+        {t.nav.guides}
       </a>
       <a href={aboutHref} class={`nav-link ${activeTab === 'about' ? 'active' : ''}`}>
         {t.nav.about}
@@ -179,6 +183,15 @@ const contactHref = getLocalizedPath('/contact', lang);
             <span class="material-symbols-outlined nav-item-arrow">chevron_right</span>
           </a>
 
+          <a href={guidesHref} class={`mobile-nav-item ${activeTab === 'guides' ? 'active' : ''}`}>
+            <span class="material-symbols-outlined nav-item-icon">menu_book</span>
+            <div class="nav-item-content">
+              <span class="nav-item-title">{t.nav.guides}</span>
+              <span class="nav-item-desc">{t.nav.guidesDesc}</span>
+            </div>
+            <span class="material-symbols-outlined nav-item-arrow">chevron_right</span>
+          </a>
+
           <a href={aboutHref} class={`mobile-nav-item ${activeTab === 'about' ? 'active' : ''}`}>
             <span class="material-symbols-outlined nav-item-icon">info</span>
             <div class="nav-item-content">
@@ -296,7 +309,13 @@ const contactHref = getLocalizedPath('/contact', lang);
   .nav-desktop {
     display: none;
     align-items: center;
-    gap: var(--spacing-lg);
+    gap: var(--spacing-md);
+  }
+
+  @media (min-width: 1200px) {
+    .nav-desktop {
+      gap: var(--spacing-lg);
+    }
   }
 
   .nav-link {

@@ -36,6 +36,11 @@ const TRADITION_CATEGORIES = [
   'national'
 ];
 
+// 5. Source of Truth: Evergreen Editorial Guides (Pilot)
+const EDITORIAL_GUIDES = [
+  'why-traditional-holiday-dates-change'
+];
+
 const SITE_ORIGIN = 'https://checkyourcalendar.com';
 const LOCALES = ['en', 'hi', 'gu'];
 
@@ -70,6 +75,7 @@ function createUrlEntry(cleanPath) {
   }).join('\n');
 }
 
+
 export function generateSitemapXml() {
   const cleanPaths = [];
 
@@ -84,6 +90,9 @@ export function generateSitemapXml() {
   for (const cat of TRADITION_CATEGORIES) {
     cleanPaths.push(`/observances/${cat}`);
   }
+
+  // 2c. Guides Index
+  cleanPaths.push('/guides');
 
   // 3. Static & Legal Pages
   for (const page of STATIC_PAGES) {
@@ -121,6 +130,11 @@ export function generateSitemapXml() {
     const m = String(d.getMonth() + 1).padStart(2, '0');
     const day = String(d.getDate()).padStart(2, '0');
     cleanPaths.push(`/date/${y}-${m}-${day}`);
+  }
+
+  // 8. Editorial Guides
+  for (const slug of EDITORIAL_GUIDES) {
+    cleanPaths.push(`/guide/${slug}`);
   }
 
   const entries = cleanPaths.map(p => createUrlEntry(p)).join('\n');
