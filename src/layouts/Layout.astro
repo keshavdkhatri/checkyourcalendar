@@ -211,6 +211,12 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
     --gutter: 24px;
   }
 
+  @media (max-width: 639px) {
+    :root {
+      --gutter: 16px;
+    }
+  }
+
   /* Reset & Base Styles */
   *, *::before, *::after {
     box-sizing: border-box;

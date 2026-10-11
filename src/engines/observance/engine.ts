@@ -388,5 +388,33 @@ export class ObservanceEngine {
   static getAllObservances(): Observance[] {
     return observanceRules;
   }
+
+  static getRelatedObservances(id: string): Observance[] {
+    const current = this.getObservanceById(id);
+    if (!current) return [];
+
+    const relatedMap = new Map<string, Observance>();
+
+    // 1. Direct forward relationships defined on the current observance
+    for (const relId of current.relatedObservances || []) {
+      if (relId === id) continue;
+      const relObs = this.getObservanceById(relId);
+      if (relObs) {
+        relatedMap.set(relObs.id, relObs);
+      }
+    }
+
+    // 2. Bidirectional / incoming relationships from other registered observances
+    for (const obs of observanceRules) {
+      if (obs.id === id) continue;
+      if (obs.relatedObservances && obs.relatedObservances.includes(id)) {
+        if (!relatedMap.has(obs.id)) {
+          relatedMap.set(obs.id, obs);
+        }
+      }
+    }
+
+    return Array.from(relatedMap.values());
+  }
 }
 

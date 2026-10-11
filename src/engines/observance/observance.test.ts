@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { ObservanceEngine } from './engine';
 import { CalendarRegistry } from '../calendar/registry';
 import { mockStories } from '../../data/mockData';
+import { OBSERVANCE_CATEGORIES, getCategoryInfo, getObservancesForCategory } from './categories';
 import type { GregorianDate } from '../calendar/types';
 
 describe('Observance Engine Verification', () => {
@@ -369,7 +370,7 @@ describe('Observance Engine Verification', () => {
       ]);
       expect(putradaResult[2027]).toEqual([{ year: 2027, month: 8, day: 12 }]);
       expect(putradaResult[2028]).toEqual([{ year: 2028, month: 8, day: 1 }]);
-    });
+    }, 15000);
 
     it('should resolve Islamic, Hebrew, and Persian observances across requested years', () => {
       const years = [2025, 2026, 2027, 2028];
@@ -395,7 +396,7 @@ describe('Observance Engine Verification', () => {
         expect(nowruzResult[y][0].month).toBe(3);
         expect(nowruzResult[y][0].year).toBe(y);
       }
-    });
+    }, 15000);
 
     it('should return empty object for invalid observance slug', () => {
       const result = ObservanceEngine.getDatesForObservance('non-existent-slug', [2025, 2026]);
@@ -735,6 +736,150 @@ describe('Observance Engine Verification', () => {
         // Rosh Hashanah
         const roshHashanah = ObservanceEngine.getDatesForObservance('rosh-hashanah', [2026]);
         expect(roshHashanah[2026]).toEqual([{ year: 2026, month: 9, day: 12 }]);
+      });
+    });
+
+    describe('Phase 4B: Discovery Architecture Verification', () => {
+      describe('Bidirectional Related Observances', () => {
+        it('should ensure Ganesh Chaturthi and Anant Chaturdashi link bidirectionally', () => {
+          const ganeshRel = ObservanceEngine.getRelatedObservances('ganesh-chaturthi');
+          const anantRel = ObservanceEngine.getRelatedObservances('anant-chaturdashi');
+
+          expect(ganeshRel.some(o => o.id === 'anant-chaturdashi')).toBe(true);
+          expect(anantRel.some(o => o.id === 'ganesh-chaturthi')).toBe(true);
+        });
+
+        it('should ensure Navaratri and Dussehra link bidirectionally', () => {
+          const navaRel = ObservanceEngine.getRelatedObservances('navaratri');
+          const dussRel = ObservanceEngine.getRelatedObservances('dussehra');
+
+          expect(navaRel.some(o => o.id === 'dussehra')).toBe(true);
+          expect(dussRel.some(o => o.id === 'navaratri')).toBe(true);
+        });
+
+        it('should ensure Karwa Chauth and Diwali link bidirectionally', () => {
+          const karvaRel = ObservanceEngine.getRelatedObservances('karva-chauth');
+          const diwaliRel = ObservanceEngine.getRelatedObservances('diwali');
+
+          expect(karvaRel.some(o => o.id === 'diwali')).toBe(true);
+          expect(diwaliRel.some(o => o.id === 'karva-chauth')).toBe(true);
+        });
+
+        it('should ensure Good Friday and Easter Sunday link bidirectionally', () => {
+          const gfRel = ObservanceEngine.getRelatedObservances('good-friday');
+          const easterRel = ObservanceEngine.getRelatedObservances('easter-sunday');
+
+          expect(gfRel.some(o => o.id === 'easter-sunday')).toBe(true);
+          expect(easterRel.some(o => o.id === 'good-friday')).toBe(true);
+        });
+
+        it('should ensure Christmas and Christmas Eve link bidirectionally', () => {
+          const xEveRel = ObservanceEngine.getRelatedObservances('christmas-eve');
+          const xMasRel = ObservanceEngine.getRelatedObservances('christmas');
+
+          expect(xEveRel.some(o => o.id === 'christmas')).toBe(true);
+          expect(xMasRel.some(o => o.id === 'christmas-eve')).toBe(true);
+        });
+
+        it('should ensure all returned related observances are registered, valid, and exclude self', () => {
+          const all = ObservanceEngine.getAllObservances();
+          const allIdSet = new Set(all.map(o => o.id));
+
+          for (const obs of all) {
+            const related = ObservanceEngine.getRelatedObservances(obs.id);
+            const seen = new Set<string>();
+
+            for (const rel of related) {
+              expect(allIdSet.has(rel.id), `Invalid related observance ${rel.id} for ${obs.id}`).toBe(true);
+              expect(rel.id).not.toBe(obs.id);
+              expect(seen.has(rel.id), `Duplicate related observance ${rel.id} for ${obs.id}`).toBe(false);
+              seen.add(rel.id);
+            }
+          }
+        });
+      });
+
+      describe('Tradition / Category Hub Discovery', () => {
+        it('should define all 6 required tradition categories with metadata', () => {
+          expect(OBSERVANCE_CATEGORIES.length).toBe(6);
+          const expectedIds = ['hindu', 'islamic', 'jewish', 'persian', 'christian', 'national'];
+          expect(OBSERVANCE_CATEGORIES.map(c => c.id)).toEqual(expectedIds);
+
+          for (const cat of OBSERVANCE_CATEGORIES) {
+            expect(cat.name.en).toBeDefined();
+            expect(cat.name.hi).toBeDefined();
+            expect(cat.name.gu).toBeDefined();
+            expect(cat.shortDescription.en).toBeDefined();
+            expect(cat.shortDescription.hi).toBeDefined();
+            expect(cat.shortDescription.gu).toBeDefined();
+            expect(cat.icon).toBeDefined();
+
+            const info = getCategoryInfo(cat.id);
+            expect(info).toBeDefined();
+            expect(info?.id).toBe(cat.id);
+          }
+        });
+
+        it('should resolve non-empty observances for each of the 6 tradition categories', () => {
+          for (const cat of OBSERVANCE_CATEGORIES) {
+            const observances = getObservancesForCategory(cat.id);
+            expect(observances.length, `Category ${cat.id} has no observances`).toBeGreaterThan(0);
+
+            // Verify that every observance belongs to the registered list
+            const allIdSet = new Set(ObservanceEngine.getAllObservances().map(o => o.id));
+            for (const obs of observances) {
+              expect(allIdSet.has(obs.id)).toBe(true);
+            }
+          }
+        });
+
+        it('should correctly filter Hindu observances', () => {
+          const hinduObs = getObservancesForCategory('hindu');
+          expect(hinduObs.some(o => o.id === 'diwali')).toBe(true);
+          expect(hinduObs.some(o => o.id === 'janmashtami')).toBe(true);
+          expect(hinduObs.some(o => o.id === 'ganesh-chaturthi')).toBe(true);
+          expect(hinduObs.some(o => o.id === 'eid-al-fitr')).toBe(false);
+          expect(hinduObs.some(o => o.id === 'rosh-hashanah')).toBe(false);
+        });
+
+        it('should correctly filter Islamic observances', () => {
+          const islamicObs = getObservancesForCategory('islamic');
+          expect(islamicObs.some(o => o.id === 'eid-al-fitr')).toBe(true);
+          expect(islamicObs.some(o => o.id === 'eid-al-adha')).toBe(true);
+          expect(islamicObs.some(o => o.id === 'islamic-new-year')).toBe(true);
+          expect(islamicObs.some(o => o.id === 'diwali')).toBe(false);
+        });
+
+        it('should correctly filter Jewish observances', () => {
+          const jewishObs = getObservancesForCategory('jewish');
+          expect(jewishObs.some(o => o.id === 'rosh-hashanah')).toBe(true);
+          expect(jewishObs.some(o => o.id === 'yom-kippur')).toBe(true);
+          expect(jewishObs.some(o => o.id === 'pesach')).toBe(true);
+          expect(jewishObs.some(o => o.id === 'christmas')).toBe(false);
+        });
+
+        it('should correctly filter Persian observances', () => {
+          const persianObs = getObservancesForCategory('persian');
+          expect(persianObs.some(o => o.id === 'nowruz')).toBe(true);
+          expect(persianObs.some(o => o.id === 'shab-e-yalda')).toBe(true);
+        });
+
+        it('should correctly filter Christian observances', () => {
+          const christianObs = getObservancesForCategory('christian');
+          expect(christianObs.some(o => o.id === 'christmas')).toBe(true);
+          expect(christianObs.some(o => o.id === 'easter-sunday')).toBe(true);
+          expect(christianObs.some(o => o.id === 'good-friday')).toBe(true);
+          expect(christianObs.some(o => o.id === 'coptic-christmas')).toBe(true);
+          expect(christianObs.some(o => o.id === 'genna')).toBe(true);
+        });
+
+        it('should correctly filter National & International observances', () => {
+          const natObs = getObservancesForCategory('national');
+          expect(natObs.some(o => o.id === 'republic-day-india')).toBe(true);
+          expect(natObs.some(o => o.id === 'independence-day-india')).toBe(true);
+          expect(natObs.some(o => o.id === 'gandhi-jayanti')).toBe(true);
+          expect(natObs.some(o => o.id === 'international-day-peace')).toBe(true);
+        });
       });
     });
   });

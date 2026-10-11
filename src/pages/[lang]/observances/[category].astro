@@ -1,0 +1,412 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import ObservanceCard from '../../../components/ObservanceCard.astro';
+import { CalendarRegistry } from '../../../engines/calendar/registry';
+import { useTranslations } from '../../../i18n/utils';
+import { toIndicDigits, getLocalizedCalendarInfo } from '../../../i18n/calendarTranslations';
+import { getLocalizedObservance } from '../../../i18n/observanceTranslations';
+import { 
+  OBSERVANCE_CATEGORIES, 
+  getCategoryInfo, 
+  getObservancesForCategory 
+} from '../../../engines/observance/categories';
+import type { Locale } from '../../../i18n/types';
+
+export async function getStaticPaths() {
+  const locales: Locale[] = ['hi', 'gu'];
+  const paths = [];
+  for (const lang of locales) {
+    for (const cat of OBSERVANCE_CATEGORIES) {
+      paths.push({
+        params: { lang, category: cat.id },
+      });
+    }
+  }
+  return paths;
+}
+
+const { lang, category } = Astro.params as { lang: Locale; category: string };
+const categoryInfo = getCategoryInfo(category || '');
+
+if (!categoryInfo) {
+  return Astro.redirect(`/${lang}/404`);
+}
+
+const t = useTranslations(lang);
+const catName = categoryInfo.name[lang];
+const catDesc = categoryInfo.shortDescription[lang];
+
+const rawObservances = getObservancesForCategory(categoryInfo.id);
+const observances = rawObservances.map(obs => {
+  const loc = getLocalizedObservance(obs.id, lang);
+  const calInfo = getLocalizedCalendarInfo(obs.calendar);
+  const calName = calInfo ? calInfo.name[lang] : obs.calendar;
+  const adapter = CalendarRegistry.getAdapter(obs.calendar);
+
+  return {
+    id: obs.id,
+    name: loc ? loc.name : obs.name,
+    type: obs.type,
+    calendarName: calName || (adapter ? adapter.name : obs.calendar),
+    regionName: obs.regions.join(', ') || 'Global',
+    summary: loc ? loc.shortDescription : obs.shortDescription,
+    storyRef: obs.storyRef,
+    isPublicHoliday: obs.isPublicHoliday
+  };
+});
+
+const otherCategories = OBSERVANCE_CATEGORIES.filter(c => c.id !== categoryInfo.id);
+
+const hubBadgeLabel = lang === 'hi' ? 'परंपरा केंद्र' : 'પરંપરા કેન્દ્ર';
+const countLabel = lang === 'hi' 
+  ? `${toIndicDigits(observances.length, lang)} पर्व दर्ज`
+  : `${toIndicDigits(observances.length, lang)} પર્વો નોંધાયેલ`;
+const otherHubsLabel = lang === 'hi' ? 'अन्य परंपराएं देखें:' : 'અન્ય પરંપરાઓ જુઓ:';
+
+const pageTitle = lang === 'hi'
+  ? `${catName} तिथियां एवं संपूर्ण विवरण`
+  : `${catName} તારીખો અને સંપૂર્ણ વિગતો`;
+
+const pageDescription = lang === 'hi'
+  ? `${catDesc} ${toIndicDigits(observances.length, lang)} पर्वों की बहु-वर्षीय तिथियां और कैलेंडर गणना देखें।`
+  : `${catDesc} ${toIndicDigits(observances.length, lang)} પર્વોની બહુ-વાર્ષિક તારીખો અને કેલેન્ડર ગણતરી જુઓ.`;
+---
+
+<Layout 
+  title={pageTitle} 
+  description={pageDescription}
+  lang={lang}
+  breadcrumbs={[
+    { name: t.common.breadcrumbsHome, url: `/${lang}/` },
+    { name: t.directories.observancesHeading, url: `/${lang}/observances/` },
+    { name: catName, url: `/${lang}/observances/${categoryInfo.id}/` }
+  ]}
+>
+  <Header activeTab="observances" lang={lang} />
+
+  <!-- Breadcrumbs -->
+  <nav class="container breadcrumbs" aria-label="Breadcrumb">
+    <ol class="breadcrumb-list">
+      <li class="breadcrumb-item"><a href={`/${lang}/`}>{t.common.breadcrumbsHome}</a></li>
+      <li class="breadcrumb-item"><span class="material-symbols-outlined separator">chevron_right</span><a href={`/${lang}/observances/`}>{t.directories.observancesHeading}</a></li>
+      <li class="breadcrumb-item active" aria-current="page"><span class="material-symbols-outlined separator">chevron_right</span>{catName}</li>
+    </ol>
+  </nav>
+
+  <main class="container main-content">
+    <header class="hub-header">
+      <div class="hub-icon-container">
+        <span class="material-symbols-outlined hub-icon">{categoryInfo.icon}</span>
+      </div>
+      <div class="hub-header-text">
+        <span class="hub-badge">{hubBadgeLabel}</span>
+        <h1 class="page-title">{catName}</h1>
+        <p class="page-intro">{catDesc}</p>
+        <span class="count-pill">{countLabel}</span>
+      </div>
+    </header>
+
+    <!-- Other Traditions Discovery Bar -->
+    <nav class="other-hubs-nav" aria-label="Tradition Navigation">
+      <span class="other-hubs-label">{otherHubsLabel}</span>
+      <div class="other-hubs-list">
+        <a href={`/${lang}/observances/`} class="other-hub-pill all-observances-pill">
+          <span class="material-symbols-outlined icon">apps</span>
+          <span>{t.common.allObservances}</span>
+        </a>
+        {otherCategories.map(cat => (
+          <a href={`/${lang}/observances/${cat.id}/`} class="other-hub-pill">
+            <span class="material-symbols-outlined icon">{cat.icon}</span>
+            <span>{cat.name[lang].split(' ')[0]}</span>
+          </a>
+        ))}
+      </div>
+    </nav>
+
+    <!-- Observances list grid -->
+    <section class="observances-section">
+      <div class="observances-grid">
+        {observances.map(obs => (
+          <div class="observance-card-item">
+            <ObservanceCard 
+              id={obs.id}
+              name={obs.name}
+              type={obs.type}
+              calendarName={obs.calendarName}
+              regionName={obs.regionName}
+              summary={obs.summary}
+              storyRef={obs.storyRef}
+              lang={lang}
+            />
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+</Layout>
+
+<style>
+  .breadcrumbs {
+    padding-top: var(--spacing-sm);
+    padding-bottom: 0;
+  }
+
+  @media (min-width: 640px) {
+    .breadcrumbs {
+      padding-top: var(--spacing-md);
+    }
+  }
+
+  .breadcrumb-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    font-size: 0.8125rem;
+    color: var(--color-on-surface-variant);
+    flex-wrap: wrap;
+    gap: 2px 0;
+  }
+
+  .breadcrumb-item a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .breadcrumb-item.active {
+    color: var(--color-on-background);
+    font-weight: 500;
+  }
+
+  .separator {
+    font-size: 1rem !important;
+    margin: 0 4px;
+    color: var(--color-outline-variant);
+  }
+
+  .main-content {
+    padding-top: var(--spacing-md);
+    padding-bottom: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  @media (min-width: 640px) {
+    .main-content {
+      padding-top: var(--spacing-xl);
+      padding-bottom: var(--spacing-xl);
+      gap: var(--spacing-xl);
+    }
+  }
+
+  .hub-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: var(--spacing-md);
+  }
+
+  @media (min-width: 640px) {
+    .hub-header {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: var(--spacing-lg);
+      padding-bottom: var(--spacing-lg);
+    }
+  }
+
+  .hub-icon-container {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary-container);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .hub-icon {
+    font-size: 1.75rem !important;
+  }
+
+  @media (min-width: 640px) {
+    .hub-icon-container {
+      width: 64px;
+      height: 64px;
+    }
+    .hub-icon {
+      font-size: 2.25rem !important;
+    }
+  }
+
+  .hub-header-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    min-width: 0;
+    flex: 1;
+  }
+
+  .hub-badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 2px 8px;
+    background-color: var(--color-secondary-container);
+    color: var(--color-on-secondary-container);
+    border-radius: var(--radius-sm);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .page-title {
+    font-family: var(--font-serif);
+    font-size: 1.625rem;
+    color: var(--color-primary);
+    line-height: 1.25;
+    margin: 4px 0;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  @media (min-width: 640px) {
+    .page-title {
+      font-size: 2.25rem;
+      line-height: 1.2;
+    }
+  }
+
+  .page-intro {
+    font-size: 0.9375rem;
+    color: var(--color-on-surface-variant);
+    line-height: 1.55;
+    max-width: 780px;
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 640px) {
+    .page-intro {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+  }
+
+  .count-pill {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    background-color: var(--color-surface-dim);
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-outline-variant);
+    margin-top: var(--spacing-xs);
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  /* Other hubs pill bar */
+  .other-hubs-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  @media (min-width: 640px) {
+    .other-hubs-nav {
+      padding: var(--spacing-md);
+    }
+  }
+
+  .other-hubs-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-on-surface-variant);
+    letter-spacing: 0.05em;
+  }
+
+  .other-hubs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+
+  .other-hub-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background-color: var(--color-surface-dim);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-full);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-on-surface);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    min-height: 36px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .other-hub-pill:hover {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    border-color: var(--color-primary);
+  }
+
+  .all-observances-pill {
+    background-color: var(--color-surface);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .all-observances-pill:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .other-hub-pill .icon {
+    font-size: 1rem !important;
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .all-observances-pill:hover .icon {
+    color: var(--color-on-primary);
+  }
+
+  /* Grid */
+  .observances-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  @media (min-width: 768px) {
+    .observances-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .observance-card-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+</style>

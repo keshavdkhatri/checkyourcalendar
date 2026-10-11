@@ -26,6 +26,16 @@ const STATIC_PAGES = [
   'terms'
 ];
 
+// 4. Source of Truth: Tradition Category Hubs
+const TRADITION_CATEGORIES = [
+  'hindu',
+  'islamic',
+  'jewish',
+  'persian',
+  'christian',
+  'national'
+];
+
 const SITE_ORIGIN = 'https://checkyourcalendar.com';
 const LOCALES = ['en', 'hi', 'gu'];
 
@@ -69,6 +79,11 @@ export function generateSitemapXml() {
   // 2. Directory Hubs
   cleanPaths.push('/calendars');
   cleanPaths.push('/observances');
+
+  // 2b. Tradition Hubs
+  for (const cat of TRADITION_CATEGORIES) {
+    cleanPaths.push(`/observances/${cat}`);
+  }
 
   // 3. Static & Legal Pages
   for (const page of STATIC_PAGES) {

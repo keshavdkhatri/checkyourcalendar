@@ -558,7 +558,7 @@ export const observanceRules: Observance[] = [
         type: 'government'
       }
     ],
-    relatedObservances: ['dhanteras', 'bestu-varas', 'bhai-bij'],
+    relatedObservances: ['karva-chauth', 'dhanteras', 'bestu-varas', 'bhai-bij'],
     shortDescription: 'The global Festival of Lights signifying the triumph of light over darkness and knowledge over ignorance, celebrated with diyas, fireworks, and Lakshmi Puja.',
     tags: ['diwali', 'deepavali', 'lights', 'lakshmi', 'holiday']
   },

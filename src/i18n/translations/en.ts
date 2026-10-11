@@ -44,6 +44,7 @@ export const en: TranslationSchema = {
     regionalVariations: 'Regional Variations',
     viewMonthCalendar: 'View Month Calendar',
     allCalendars: 'All Calendars',
+    allObservances: 'All Observances',
     yesterday: 'Yesterday',
     tomorrow: 'Tomorrow',
     start: 'Start',

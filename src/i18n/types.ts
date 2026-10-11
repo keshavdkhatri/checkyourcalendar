@@ -49,6 +49,7 @@ export interface TranslationSchema {
     regionalVariations: string;
     viewMonthCalendar: string;
     allCalendars: string;
+    allObservances: string;
     yesterday: string;
     tomorrow: string;
     start: string;

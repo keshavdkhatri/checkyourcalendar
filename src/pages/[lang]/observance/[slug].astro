@@ -68,18 +68,15 @@ const calendarUrl = rawObservance.calendar && rawObservance.calendar !== 'gregor
   : `/${lang}/calendars`;
 
 const relatedSectionTitle = t.common.relatedObservances;
-const relatedObservances = (rawObservance.relatedObservances || [])
-  .map(relId => {
-    const relObs = ObservanceEngine.getObservanceById(relId);
-    if (!relObs || relObs.id === rawObservance.id) return null;
+const relatedObservances = ObservanceEngine.getRelatedObservances(rawObservance.id)
+  .map(relObs => {
     const loc = getLocalizedObservance(relObs.id, lang);
     return {
       id: relObs.id,
       name: loc ? loc.name : relObs.name,
-      href: `/${lang}/observance/${relObs.id}`,
+      href: `/${lang}/observance/${relObs.id}/`,
     };
-  })
-  .filter((rel): rel is NonNullable<typeof rel> => Boolean(rel));
+  });
 
 // Current build year occurrence
 const currentYearDates = occurrencesMap[BUILD_YEAR] || [];
@@ -169,8 +166,8 @@ const pageDesc = currentYearFormattedDate
   <!-- Breadcrumbs -->
   <nav class="container breadcrumbs" aria-label="Breadcrumb">
     <ol class="breadcrumb-list">
-      <li class="breadcrumb-item"><a href={`/${lang}`}>{t.common.breadcrumbsHome}</a></li>
-      <li class="breadcrumb-item"><span class="material-symbols-outlined separator">chevron_right</span><a href={`/${lang}/observances`}>{t.directories.observancesHeading}</a></li>
+      <li class="breadcrumb-item"><a href={`/${lang}/`}>{t.common.breadcrumbsHome}</a></li>
+      <li class="breadcrumb-item"><span class="material-symbols-outlined separator">chevron_right</span><a href={`/${lang}/observances/`}>{t.directories.observancesHeading}</a></li>
       <li class="breadcrumb-item active" aria-current="page"><span class="material-symbols-outlined separator">chevron_right</span>{obsName}</li>
     </ol>
   </nav>

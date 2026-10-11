@@ -68,9 +68,7 @@ const calendarUrl = observance.calendar && observance.calendar !== 'gregorian'
   ? `/calendar/${observance.calendar}`
   : '/calendars';
 
-const relatedObservances = (observance.relatedObservances || [])
-  .map(relId => ObservanceEngine.getObservanceById(relId))
-  .filter((rel): rel is NonNullable<typeof rel> => Boolean(rel && rel.id !== observance.id));
+const relatedObservances = ObservanceEngine.getRelatedObservances(observance.id);
 
 // Current build year occurrence
 const currentYearDates = occurrencesMap[BUILD_YEAR] || [];
@@ -107,7 +105,7 @@ const pageDescription = currentYearFormattedDate
   <nav class="container breadcrumbs" aria-label="Breadcrumb">
     <ol class="breadcrumb-list">
       <li class="breadcrumb-item"><a href="/">Home</a></li>
-      <li class="breadcrumb-item"><span class="material-symbols-outlined separator">chevron_right</span><a href="/observances">Observances</a></li>
+      <li class="breadcrumb-item"><span class="material-symbols-outlined separator">chevron_right</span><a href="/observances/">Observances</a></li>
       <li class="breadcrumb-item active" aria-current="page"><span class="material-symbols-outlined separator">chevron_right</span>{observance.name}</li>
     </ol>
   </nav>
@@ -303,7 +301,7 @@ const pageDescription = currentYearFormattedDate
               <ul class="related-observances-list">
                 {relatedObservances.map(rel => (
                   <li class="related-observance-item">
-                    <a href={`/observance/${rel.id}`} class="related-observance-link">
+                    <a href={`/observance/${rel.id}/`} class="related-observance-link">
                       <span class="material-symbols-outlined icon">event_note</span>
                       <span>{rel.name}</span>
                       <span class="material-symbols-outlined icon arrow-icon">arrow_forward</span>

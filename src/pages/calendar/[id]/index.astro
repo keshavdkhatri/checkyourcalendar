@@ -4,7 +4,8 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import { CalendarRegistry } from '../../../engines/calendar/registry';
 import { getLocalizedCalendarInfo } from '../../../i18n/calendarTranslations';
-import { SUPPORTED_YEARS } from '../../../config/years';
+import { ObservanceEngine } from '../../../engines/observance/engine';
+import { SUPPORTED_YEARS, BUILD_YEAR } from '../../../config/years';
 
 export async function getStaticPaths() {
   const adapters = CalendarRegistry.getActiveAdapters().filter(a => a.id !== 'gregorian');
@@ -22,6 +23,40 @@ if (!adapter) {
 
 const calendarInfo = getLocalizedCalendarInfo(adapter.id);
 const months = adapter.getMonths();
+
+const typeLabelMap: Record<string, string> = {
+  festival: 'Festival',
+  fast: 'Fasting / Vrat',
+  holy_day: 'Holy Day',
+  national_holiday: 'National Holiday',
+  international_day: 'International Day',
+  commemoration: 'Commemoration',
+};
+
+const calendarObservances = ObservanceEngine.getAllObservances()
+  .filter(obs => obs.calendar === adapter.id || (obs.calendars && obs.calendars.includes(adapter.id)))
+  .map(obs => {
+    const datesMap = ObservanceEngine.getDatesForObservance(obs.id, [BUILD_YEAR]);
+    const currentDates = datesMap[BUILD_YEAR] || [];
+    const firstCurrentDate = currentDates[0] || null;
+    const formattedCurrentDate = firstCurrentDate
+      ? new Intl.DateTimeFormat('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        }).format(new Date(firstCurrentDate.year, firstCurrentDate.month - 1, firstCurrentDate.day))
+      : null;
+    const currentIso = firstCurrentDate
+      ? `${firstCurrentDate.year}-${String(firstCurrentDate.month).padStart(2, '0')}-${String(firstCurrentDate.day).padStart(2, '0')}`
+      : null;
+
+    return {
+      obs,
+      typeLabel: typeLabelMap[obs.type] || obs.type,
+      currentYearDate: formattedCurrentDate,
+      currentIso,
+    };
+  });
 
 // Default to current date for current month shortcut
 const now = new Date();
@@ -117,6 +152,47 @@ const formatMonthName = (name: string) => name.replace(/^Month\s+\d+\s*\((.+)\)$
                     <span class="month-num">{m.number}</span>
                     <span class="month-name">{formatMonthName(m.name)}</span>
                   </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <!-- Associated Observances & Cultural Festivals -->
+          {calendarObservances.length > 0 && (
+            <section class="section-box observances-box">
+              <h2 class="section-title">Associated Observances & Festivals ({calendarObservances.length})</h2>
+              <p class="summary-text observances-intro">
+                Cultural observances, festivals, and sacred days calculated according to the {adapter.name} timekeeping system:
+              </p>
+
+              <div class="calendar-observances-grid">
+                {calendarObservances.map(item => (
+                  <article class="cal-observance-card">
+                    <div class="cal-obs-header">
+                      <span class="cal-obs-type">{item.typeLabel}</span>
+                      {item.currentYearDate && (
+                        <span class="cal-obs-year-pill">{BUILD_YEAR}: {item.currentYearDate}</span>
+                      )}
+                    </div>
+                    <h3 class="cal-obs-title">
+                      <a href={`/observance/${item.obs.id}/`} class="cal-obs-link">
+                        {item.obs.name}
+                      </a>
+                    </h3>
+                    <p class="cal-obs-desc">{item.obs.shortDescription}</p>
+                    <div class="cal-obs-actions">
+                      <a href={`/observance/${item.obs.id}/`} class="cal-obs-cta">
+                        <span>Multi-Year Dates ({SUPPORTED_YEARS[0]}–{SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1]})</span>
+                        <span class="material-symbols-outlined icon">arrow_forward</span>
+                      </a>
+                      {item.currentIso && (
+                        <a href={`/date/${item.currentIso}/`} class="cal-obs-date-cta" title={`View ${item.currentYearDate} calendar alignment`}>
+                          <span class="material-symbols-outlined icon">event</span>
+                          <span>Daily Alignment</span>
+                        </a>
+                      )}
+                    </div>
+                  </article>
                 ))}
               </div>
             </section>
@@ -646,5 +722,151 @@ const formatMonthName = (name: string) => name.replace(/^Month\s+\d+\s*\((.+)\)$
   .other-cal-link:hover .arrow-icon {
     opacity: 1;
     transform: translateX(2px);
+  }
+
+  /* Associated Observances Section */
+  .observances-intro {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .calendar-observances-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  @media (min-width: 640px) {
+    .calendar-observances-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .cal-observance-card {
+    background-color: var(--color-surface-dim);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    min-width: 0;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .cal-observance-card:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-surface);
+  }
+
+  .cal-obs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-xs);
+    flex-wrap: wrap;
+    margin-bottom: 2px;
+  }
+
+  .cal-obs-type {
+    font-size: 0.6875rem;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-secondary);
+  }
+
+  .cal-obs-year-pill {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    border-radius: var(--radius-full);
+    padding: 2px 8px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .cal-obs-title {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    line-height: 1.3;
+    margin: 0;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .cal-obs-link {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .cal-obs-link:hover {
+    text-decoration: underline;
+  }
+
+  .cal-obs-desc {
+    font-size: 0.8125rem;
+    color: var(--color-on-surface-variant);
+    line-height: 1.45;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: break-word;
+  }
+
+  .cal-obs-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px var(--spacing-xs);
+    margin-top: auto;
+    padding-top: var(--spacing-sm);
+    border-top: 1px dashed var(--color-outline-variant);
+    flex-wrap: wrap;
+  }
+
+  .cal-obs-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .cal-obs-cta:hover {
+    text-decoration: underline;
+  }
+
+  .cal-obs-cta .icon {
+    font-size: 0.875rem !important;
+  }
+
+  .cal-obs-date-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-on-surface-variant);
+    text-decoration: none;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .cal-obs-date-cta:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .cal-obs-date-cta .icon {
+    font-size: 0.8125rem !important;
   }
 </style>

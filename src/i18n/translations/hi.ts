@@ -44,6 +44,7 @@ export const hi: TranslationSchema = {
     regionalVariations: 'क्षेत्रीय विविधताएं',
     viewMonthCalendar: 'मासिक कैलेंडर देखें',
     allCalendars: 'सभी कैलेंडर',
+    allObservances: 'सभी पर्व',
     yesterday: 'कल (बीता हुआ)',
     tomorrow: 'कल (आने वाला)',
     start: 'प्रारंभ',

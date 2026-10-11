@@ -65,6 +65,132 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/" />
   </url>
   <url>
+    <loc>https://checkyourcalendar.com/observances/hindu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/hindu/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/hindu/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/hindu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/hindu/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observances/hindu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/hindu/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/hindu/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/hindu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/hindu/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observances/hindu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/hindu/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/hindu/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/hindu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/hindu/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observances/islamic/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/islamic/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/islamic/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/islamic/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/islamic/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observances/islamic/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/islamic/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/islamic/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/islamic/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/islamic/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observances/islamic/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/islamic/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/islamic/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/islamic/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/islamic/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observances/jewish/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/jewish/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/jewish/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/jewish/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/jewish/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observances/jewish/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/jewish/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/jewish/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/jewish/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/jewish/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observances/jewish/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/jewish/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/jewish/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/jewish/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/jewish/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observances/persian/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/persian/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/persian/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/persian/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/persian/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observances/persian/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/persian/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/persian/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/persian/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/persian/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observances/persian/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/persian/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/persian/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/persian/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/persian/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observances/christian/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/christian/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/christian/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/christian/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/christian/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observances/christian/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/christian/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/christian/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/christian/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/christian/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observances/christian/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/christian/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/christian/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/christian/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/christian/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/observances/national/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/national/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/national/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/national/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/national/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/hi/observances/national/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/national/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/national/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/national/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/national/" />
+  </url>
+  <url>
+    <loc>https://checkyourcalendar.com/gu/observances/national/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/observances/national/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/observances/national/" />
+    <xhtml:link rel="alternate" hreflang="gu" href="https://checkyourcalendar.com/gu/observances/national/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkyourcalendar.com/observances/national/" />
+  </url>
+  <url>
     <loc>https://checkyourcalendar.com/about/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://checkyourcalendar.com/about/" />
     <xhtml:link rel="alternate" hreflang="hi" href="https://checkyourcalendar.com/hi/about/" />

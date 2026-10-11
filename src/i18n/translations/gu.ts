@@ -44,6 +44,7 @@ export const gu: TranslationSchema = {
     regionalVariations: 'પ્રાદેશિક વિવિધતાઓ',
     viewMonthCalendar: 'માસિક કેલેન્ડર જુઓ',
     allCalendars: 'બધા કેલેન્ડર',
+    allObservances: 'બધા પર્વો',
     yesterday: 'ગઈકાલ',
     tomorrow: 'આવતીકાલ',
     start: 'શરૂઆત',
