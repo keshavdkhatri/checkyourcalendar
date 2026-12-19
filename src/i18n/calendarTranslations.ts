@@ -256,6 +256,34 @@ const vikramMonthsMap: Record<number, { en: string; hi: string; gu: string }> = 
   12: { en: 'Aaso', hi: 'आश्विन', gu: 'આસો' },
 };
 
+// Chinese zodiac animal localizations (matching English label in ChineseAdapter era)
+const chineseZodiacMap: Record<string, { hi: string; gu: string }> = {
+  Rat: { hi: 'चूहा', gu: 'ઉંદર' },
+  Ox: { hi: 'बैल', gu: 'બળદ' },
+  Tiger: { hi: 'बाघ', gu: 'વાઘ' },
+  Rabbit: { hi: 'खरगोश', gu: 'સસલું' },
+  Dragon: { hi: 'ड्रैगन', gu: 'ડ્રેગન' },
+  Snake: { hi: 'साँप', gu: 'સાપ' },
+  Horse: { hi: 'घोड़ा', gu: 'ઘોડો' },
+  Goat: { hi: 'बकरी', gu: 'બકરી' },
+  Monkey: { hi: 'बंदर', gu: 'વાંદરો' },
+  Rooster: { hi: 'मुर्गा', gu: 'મરઘો' },
+  Dog: { hi: 'कुत्ता', gu: 'કૂતરો' },
+  Pig: { hi: 'सूअर', gu: 'ભૂંડ' },
+};
+
+function formatChineseEraLocalized(era: string | undefined, locale: 'hi' | 'gu'): string {
+  if (!era) return '';
+  const match = era.match(/^([^\s]+)\s+\(Year of the (\w+)\)$/);
+  if (!match) return era;
+  const [, stemBranch, animalEn] = match;
+  const animalLoc = chineseZodiacMap[animalEn]?.[locale];
+  if (!animalLoc) return era;
+  return locale === 'hi'
+    ? `${stemBranch} (${animalLoc} वर्ष)`
+    : `${stemBranch} (${animalLoc} વર્ષ)`;
+}
+
 // Hindi Devanagari and Gujarati numerals conversion
 export function toIndicDigits(num: number | string, locale: Locale): string {
   const str = String(num);
@@ -319,7 +347,11 @@ export function formatLocalizedCalendarDate(date: CalendarDate, locale: Locale =
       return `${dStr} ${date.monthName || ''} ${yStr} ई.सी.`;
     }
     if (date.calendar === 'chinese') {
-      return `${date.monthName || ''}, दिन ${dStr} (${yStr})`;
+      const mStr = toIndicDigits(date.month, 'hi');
+      const monthLabel = date.isLeapMonth ? `अधिक मास ${mStr}` : `मास ${mStr}`;
+      const eraHi = formatChineseEraLocalized(date.era, 'hi');
+      const eraPrefix = eraHi ? `${eraHi} · ` : '';
+      return `${eraPrefix}${monthLabel}, दिन ${dStr} (${yStr})`;
     }
   }
 
@@ -345,8 +377,18 @@ export function formatLocalizedCalendarDate(date: CalendarDate, locale: Locale =
       return `${dStr} ${date.monthName || ''} ${yStr} ઈ.સી.`;
     }
     if (date.calendar === 'chinese') {
-      return `${date.monthName || ''}, દિવસ ${dStr} (${yStr})`;
+      const mStr = toIndicDigits(date.month, 'gu');
+      const monthLabel = date.isLeapMonth ? `અધિક માસ ${mStr}` : `માસ ${mStr}`;
+      const eraGu = formatChineseEraLocalized(date.era, 'gu');
+      const eraPrefix = eraGu ? `${eraGu} · ` : '';
+      return `${eraPrefix}${monthLabel}, દિવસ ${dStr} (${yStr})`;
     }
+  }
+
+  if (date.calendar === 'chinese') {
+    const monthLabel = date.monthName || (date.isLeapMonth ? `Leap Month ${date.month}` : `Month ${date.month}`);
+    const eraPrefix = date.era ? `${date.era} · ` : '';
+    return `${eraPrefix}${monthLabel}, Day ${date.day}`;
   }
 
   // Default English representation

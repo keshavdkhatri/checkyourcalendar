@@ -148,13 +148,142 @@ describe('Calendar Engine Verification', () => {
       expect(cny.year).toBe(2026);
       expect(cny.month).toBe(1);
       expect(cny.day).toBe(1);
-      expect(cny.era).toContain('丙午');
+      expect(cny.isLeapMonth).toBe(false);
+      expect(cny.era).toBe('丙午 (Year of the Horse)');
 
       // Mid-Autumn Festival 2026: Sept 25, 2026 (Month 8, Day 15)
       const midAutumnDate: GregorianDate = { year: 2026, month: 9, day: 25 };
       const midAutumn = CalendarRegistry.convert(midAutumnDate)['chinese'];
       expect(midAutumn.month).toBe(8);
       expect(midAutumn.day).toBe(15);
+      expect(midAutumn.isLeapMonth).toBe(false);
+    });
+
+    it('should match authoritative HKO 2027 Chinese New Year and Month 1 boundaries', () => {
+      const adapter = CalendarRegistry.getAdapter('chinese')!;
+      // Expected values independently verified from Hong Kong Observatory T2027e.txt
+      const cases: Array<{
+        g: GregorianDate;
+        year: number;
+        month: number;
+        day: number;
+        era: string;
+        dayOfWeek: number;
+      }> = [
+        { g: { year: 2027, month: 2, day: 5 }, year: 2026, month: 12, day: 29, era: '丙午 (Year of the Horse)', dayOfWeek: 5 },
+        { g: { year: 2027, month: 2, day: 6 }, year: 2027, month: 1, day: 1, era: '丁未 (Year of the Goat)', dayOfWeek: 6 },
+        { g: { year: 2027, month: 2, day: 7 }, year: 2027, month: 1, day: 2, era: '丁未 (Year of the Goat)', dayOfWeek: 0 },
+        { g: { year: 2027, month: 2, day: 19 }, year: 2027, month: 1, day: 14, era: '丁未 (Year of the Goat)', dayOfWeek: 5 },
+        { g: { year: 2027, month: 2, day: 20 }, year: 2027, month: 1, day: 15, era: '丁未 (Year of the Goat)', dayOfWeek: 6 },
+        { g: { year: 2027, month: 2, day: 21 }, year: 2027, month: 1, day: 16, era: '丁未 (Year of the Goat)', dayOfWeek: 0 },
+        { g: { year: 2027, month: 3, day: 7 }, year: 2027, month: 1, day: 30, era: '丁未 (Year of the Goat)', dayOfWeek: 0 },
+        { g: { year: 2027, month: 3, day: 8 }, year: 2027, month: 2, day: 1, era: '丁未 (Year of the Goat)', dayOfWeek: 1 },
+      ];
+
+      for (const c of cases) {
+        const res = adapter.fromGregorian(c.g);
+        expect(res.year, `${c.g.year}-${c.g.month}-${c.g.day} year`).toBe(c.year);
+        expect(res.month, `${c.g.year}-${c.g.month}-${c.g.day} month`).toBe(c.month);
+        expect(res.day, `${c.g.year}-${c.g.month}-${c.g.day} day`).toBe(c.day);
+        expect(res.isLeapMonth).toBe(false);
+        expect(res.era).toBe(c.era);
+        expect(res.dayOfWeek).toBe(c.dayOfWeek);
+      }
+    });
+
+    it('should accurately track zodiac transitions across 2025-2029', () => {
+      const adapter = CalendarRegistry.getAdapter('chinese')!;
+      const transitions: Array<{ g: GregorianDate; era: string }> = [
+        { g: { year: 2025, month: 1, day: 28 }, era: '甲辰 (Year of the Dragon)' },
+        { g: { year: 2025, month: 1, day: 29 }, era: '乙巳 (Year of the Snake)' },
+        { g: { year: 2026, month: 2, day: 16 }, era: '乙巳 (Year of the Snake)' },
+        { g: { year: 2026, month: 2, day: 17 }, era: '丙午 (Year of the Horse)' },
+        { g: { year: 2027, month: 2, day: 5 }, era: '丙午 (Year of the Horse)' },
+        { g: { year: 2027, month: 2, day: 6 }, era: '丁未 (Year of the Goat)' },
+        { g: { year: 2028, month: 1, day: 25 }, era: '丁未 (Year of the Goat)' },
+        { g: { year: 2028, month: 1, day: 26 }, era: '戊申 (Year of the Monkey)' },
+        { g: { year: 2029, month: 2, day: 12 }, era: '戊申 (Year of the Monkey)' },
+        { g: { year: 2029, month: 2, day: 13 }, era: '己酉 (Year of the Rooster)' },
+      ];
+
+      for (const t of transitions) {
+        const res = adapter.fromGregorian(t.g);
+        expect(res.era, `${t.g.year}-${t.g.month}-${t.g.day}`).toBe(t.era);
+      }
+    });
+
+    it('should distinguish leap months in 2025 (Leap 6) and 2028 (Leap 5)', () => {
+      const adapter = CalendarRegistry.getAdapter('chinese')!;
+
+      // 2025 Leap Month 6: July 25 - August 22, 2025 (29 days)
+      expect(adapter.fromGregorian({ year: 2025, month: 7, day: 24 })).toMatchObject({ year: 2025, month: 6, day: 30, isLeapMonth: false });
+      const leap6Start = adapter.fromGregorian({ year: 2025, month: 7, day: 25 });
+      expect(leap6Start).toMatchObject({ year: 2025, month: 6, day: 1, isLeapMonth: true });
+      expect(leap6Start.monthName).toContain('Leap Month 6');
+      expect(adapter.fromGregorian({ year: 2025, month: 8, day: 22 })).toMatchObject({ year: 2025, month: 6, day: 29, isLeapMonth: true });
+      expect(adapter.fromGregorian({ year: 2025, month: 8, day: 23 })).toMatchObject({ year: 2025, month: 7, day: 1, isLeapMonth: false });
+
+      // 2028 Leap Month 5: June 23 - July 21, 2028 (29 days)
+      expect(adapter.fromGregorian({ year: 2028, month: 6, day: 22 })).toMatchObject({ year: 2028, month: 5, day: 30, isLeapMonth: false });
+      const leap5Start = adapter.fromGregorian({ year: 2028, month: 6, day: 23 });
+      expect(leap5Start).toMatchObject({ year: 2028, month: 5, day: 1, isLeapMonth: true });
+      expect(leap5Start.monthName).toContain('Leap Month 5');
+      expect(adapter.fromGregorian({ year: 2028, month: 6, day: 27 })).toMatchObject({ year: 2028, month: 5, day: 5, isLeapMonth: true });
+      expect(adapter.fromGregorian({ year: 2028, month: 7, day: 21 })).toMatchObject({ year: 2028, month: 5, day: 29, isLeapMonth: true });
+      expect(adapter.fromGregorian({ year: 2028, month: 7, day: 22 })).toMatchObject({ year: 2028, month: 6, day: 1, isLeapMonth: false });
+    });
+
+    it('should support unambiguous reverse conversion, cross-year dates, and reject invalid inputs', () => {
+      const adapter = CalendarRegistry.getAdapter('chinese')!;
+
+      // Regular vs leap month reverse conversion
+      expect(adapter.toGregorian({ calendar: 'chinese', year: 2025, month: 6, day: 1, isLeapMonth: false })).toEqual({ year: 2025, month: 6, day: 25 });
+      expect(adapter.toGregorian({ calendar: 'chinese', year: 2025, month: 6, day: 1, isLeapMonth: true })).toEqual({ year: 2025, month: 7, day: 25 });
+      expect(adapter.toGregorian({ calendar: 'chinese', year: 2028, month: 5, day: 5, isLeapMonth: false })).toEqual({ year: 2028, month: 5, day: 28 });
+      expect(adapter.toGregorian({ calendar: 'chinese', year: 2028, month: 5, day: 5, isLeapMonth: true })).toEqual({ year: 2028, month: 6, day: 27 });
+
+      // Cross-Gregorian-year lunar dates (before 2025 window and across 2026->2027)
+      expect(adapter.toGregorian({ calendar: 'chinese', year: 2024, month: 12, day: 2, isLeapMonth: false })).toEqual({ year: 2025, month: 1, day: 1 });
+      expect(adapter.toGregorian({ calendar: 'chinese', year: 2026, month: 12, day: 29, isLeapMonth: false })).toEqual({ year: 2027, month: 2, day: 5 });
+
+      // Invalid lunar dates rejected
+      expect(() => adapter.toGregorian({ calendar: 'chinese', year: 2026, month: 12, day: 30, isLeapMonth: false })).toThrow(RangeError);
+      expect(() => adapter.toGregorian({ calendar: 'chinese', year: 2027, month: 5, day: 1, isLeapMonth: true })).toThrow(RangeError);
+      expect(() => adapter.toGregorian({ calendar: 'chinese', year: 2027, month: 13, day: 1, isLeapMonth: false })).toThrow(RangeError);
+      expect(() => adapter.toGregorian({ calendar: 'chinese', year: 2025, month: 6, day: 30, isLeapMonth: true })).toThrow(RangeError);
+
+      // Invalid Gregorian dates rejected
+      expect(() => adapter.fromGregorian({ year: 2026, month: 2, day: 29 })).toThrow(RangeError);
+      expect(() => adapter.fromGregorian({ year: 2026, month: 4, day: 31 })).toThrow(RangeError);
+      expect(() => adapter.fromGregorian({ year: 2027, month: 2, day: 6.5 })).toThrow(RangeError);
+    });
+
+    it('should round-trip all 1,461 Gregorian dates across 2025-2028 and handle historical dates', () => {
+      const adapter = CalendarRegistry.getAdapter('chinese')!;
+      let count = 0;
+      for (const y of [2025, 2026, 2027, 2028]) {
+        for (let m = 1; m <= 12; m++) {
+          const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+          for (let d = 1; d <= daysInMonth; d++) {
+            const g: GregorianDate = { year: y, month: m, day: d };
+            const lunar = adapter.fromGregorian(g);
+            const rt = adapter.toGregorian(lunar);
+            expect(rt).toEqual(g);
+            count++;
+          }
+        }
+      }
+      expect(count).toBe(1461);
+
+      // Historical & future dates outside 2025-2028 (e.g. 404.astro historical lookup)
+      expect(adapter.fromGregorian({ year: 1950, month: 2, day: 17 })).toMatchObject({ year: 1950, month: 1, day: 1, isLeapMonth: false });
+      expect(adapter.fromGregorian({ year: 2000, month: 2, day: 5 })).toMatchObject({ year: 2000, month: 1, day: 1, isLeapMonth: false });
+      expect(adapter.fromGregorian({ year: 2029, month: 2, day: 13 })).toMatchObject({ year: 2029, month: 1, day: 1, isLeapMonth: false });
+      expect(adapter.fromGregorian({ year: 2050, month: 1, day: 23 })).toMatchObject({ year: 2050, month: 1, day: 1, isLeapMonth: false });
+
+      // today(timezone) respects valid IANA timezone and rejects invalid timezone
+      expect(adapter.today('Asia/Hong_Kong').calendar).toBe('chinese');
+      expect(() => adapter.today('Invalid/Timezone')).toThrow(RangeError);
     });
 
     it('should correctly convert Coptic calendar dates in 2026', () => {

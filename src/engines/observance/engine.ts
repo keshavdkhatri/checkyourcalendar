@@ -192,7 +192,8 @@ export class ObservanceEngine {
         } else {
           const converted = conversions[dateRule.calendar];
           if (converted) {
-            if (converted.month === dateRule.calendarMonth && converted.day === dateRule.calendarDay) {
+            const isChineseLeap = dateRule.calendar === 'chinese' && Boolean(converted.isLeapMonth);
+            if (!isChineseLeap && converted.month === dateRule.calendarMonth && converted.day === dateRule.calendarDay) {
               matched.push(rule);
             }
           }
@@ -330,8 +331,10 @@ export class ObservanceEngine {
               for (let d = 1; d <= daysInMonth; d++) {
                 const gDate: GregorianDate = { year, month: m, day: d };
                 const converted = adapter.fromGregorian(gDate);
+                const isChineseLeap = calId === 'chinese' && Boolean(converted.isLeapMonth);
                 if (
                   converted &&
+                  !isChineseLeap &&
                   converted.month === rule.dateRule.calendarMonth &&
                   converted.day === rule.dateRule.calendarDay
                 ) {

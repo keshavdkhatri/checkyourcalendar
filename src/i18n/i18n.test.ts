@@ -61,6 +61,34 @@ describe('i18n Calendar Translations', () => {
     expect(formatLocalizedCalendarDate(dateVad, 'hi')).toContain('श्रावण कृष्ण पक्ष ८, २०८३ वि.सं.');
     expect(formatLocalizedCalendarDate(dateVad, 'gu')).toContain('શ્રાવણ વદ ૮, ૨૦૮૩ વિ.સં.');
   });
+
+  it('should format Chinese calendar dates with localized zodiac, leap-month labels, and numerals', () => {
+    const cny2027 = {
+      calendar: 'chinese',
+      year: 2027,
+      month: 1,
+      day: 1,
+      monthName: 'Month 1 (Zhengyue / 正月)',
+      era: '丁未 (Year of the Goat)',
+      isLeapMonth: false,
+    };
+    expect(formatLocalizedCalendarDate(cny2027, 'en')).toBe('丁未 (Year of the Goat) · Month 1 (Zhengyue / 正月), Day 1');
+    expect(formatLocalizedCalendarDate(cny2027, 'hi')).toBe('丁未 (बकरी वर्ष) · मास १, दिन १ (२०२७)');
+    expect(formatLocalizedCalendarDate(cny2027, 'gu')).toBe('丁未 (બકરી વર્ષ) · માસ ૧, દિવસ ૧ (૨૦૨૭)');
+
+    const leap2028 = {
+      calendar: 'chinese',
+      year: 2028,
+      month: 5,
+      day: 5,
+      monthName: 'Leap Month 5 (Run Wuyue / 闰五月)',
+      era: '戊申 (Year of the Monkey)',
+      isLeapMonth: true,
+    };
+    expect(formatLocalizedCalendarDate(leap2028, 'en')).toBe('戊申 (Year of the Monkey) · Leap Month 5 (Run Wuyue / 闰五月), Day 5');
+    expect(formatLocalizedCalendarDate(leap2028, 'hi')).toBe('戊申 (बंदर वर्ष) · अधिक मास ५, दिन ५ (२०२८)');
+    expect(formatLocalizedCalendarDate(leap2028, 'gu')).toBe('戊申 (વાંદરો વર્ષ) · અધિક માસ ૫, દિવસ ૫ (૨૦૨૮)');
+  });
 });
 
 describe('i18n URL & Path Helpers', () => {

@@ -710,6 +710,56 @@ describe('Observance Engine Verification', () => {
         expect(ObservanceEngine.getObservancesForDate({ year: 2028, month: 3, day: 27 }).some(o => o.id === 'gudi-padwa')).toBe(true);
       });
 
+      it('should match Chinese observances accurately across 2025-2028 with no leap-month duplicates', () => {
+        const years = [2025, 2026, 2027, 2028];
+        // Independently verified against Hong Kong Observatory tables (T2025e–T2028e)
+        const expected: Record<string, Record<number, GregorianDate[]>> = {
+          'chinese-new-year': {
+            2025: [{ year: 2025, month: 1, day: 29 }],
+            2026: [{ year: 2026, month: 2, day: 17 }],
+            2027: [{ year: 2027, month: 2, day: 6 }],
+            2028: [{ year: 2028, month: 1, day: 26 }],
+          },
+          'lantern-festival': {
+            2025: [{ year: 2025, month: 2, day: 12 }],
+            2026: [{ year: 2026, month: 3, day: 3 }],
+            2027: [{ year: 2027, month: 2, day: 20 }],
+            2028: [{ year: 2028, month: 2, day: 9 }],
+          },
+          'dragon-boat-festival': {
+            2025: [{ year: 2025, month: 5, day: 31 }],
+            2026: [{ year: 2026, month: 6, day: 19 }],
+            2027: [{ year: 2027, month: 6, day: 9 }],
+            2028: [{ year: 2028, month: 5, day: 28 }],
+          },
+          'mid-autumn-festival': {
+            2025: [{ year: 2025, month: 10, day: 6 }],
+            2026: [{ year: 2026, month: 9, day: 25 }],
+            2027: [{ year: 2027, month: 9, day: 15 }],
+            2028: [{ year: 2028, month: 10, day: 3 }],
+          },
+          'double-ninth-festival': {
+            2025: [{ year: 2025, month: 10, day: 29 }],
+            2026: [{ year: 2026, month: 10, day: 18 }],
+            2027: [{ year: 2027, month: 10, day: 8 }],
+            2028: [{ year: 2028, month: 10, day: 26 }],
+          },
+        };
+
+        for (const [slug, yearMap] of Object.entries(expected)) {
+          const actual = ObservanceEngine.getDatesForObservance(slug, years);
+          expect(actual, slug).toEqual(yearMap);
+        }
+
+        // Single-date positive and negative checks for reported 2027 dates & 2028 leap 5th month
+        expect(ObservanceEngine.getObservancesForDate({ year: 2027, month: 2, day: 6 }, 'chinese').some(o => o.id === 'chinese-new-year')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2027, month: 2, day: 7 }, 'chinese').some(o => o.id === 'chinese-new-year')).toBe(false);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2027, month: 2, day: 20 }, 'chinese').some(o => o.id === 'lantern-festival')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2027, month: 2, day: 21 }, 'chinese').some(o => o.id === 'lantern-festival')).toBe(false);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2028, month: 5, day: 28 }, 'chinese').some(o => o.id === 'dragon-boat-festival')).toBe(true);
+        expect(ObservanceEngine.getObservancesForDate({ year: 2028, month: 6, day: 27 }, 'chinese').some(o => o.id === 'dragon-boat-festival')).toBe(false);
+      });
+
       it('should ensure existing regional and cultural new years remain unchanged', () => {
         // Chinese New Year
         const cny = ObservanceEngine.getDatesForObservance('chinese-new-year', [2026]);

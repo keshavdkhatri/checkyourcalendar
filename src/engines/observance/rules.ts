@@ -1360,7 +1360,7 @@ export const observanceRules: Observance[] = [
         type: 'government'
       }
     ],
-    shortDescription: 'The most important traditional Chinese festival, marking the beginning of the lunar year (Year of the Horse in 2026) with family reunions, feasts, and dragon dances.',
+    shortDescription: 'The most important traditional Chinese festival, marking the beginning of the lunar year according to the 12-animal zodiac and 60-year sexagenary cycle with family reunions, feasts, and dragon dances.',
     tags: ['spring-festival', 'chinese-new-year', 'lunar-new-year', 'festival']
   },
   {

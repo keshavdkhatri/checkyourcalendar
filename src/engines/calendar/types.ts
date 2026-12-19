@@ -12,6 +12,7 @@ export interface CalendarDate {
   day: number;
   monthName?: string;
   dayOfWeek?: number; // 0-6 (0 = Sunday, 6 = Saturday)
+  isLeapMonth?: boolean;
   isProvisional?: boolean;
 }
 
